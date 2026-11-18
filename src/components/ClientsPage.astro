@@ -15,8 +15,8 @@ const T = en
   ? {
       kicker: 'Clients',
       title: 'Fifty years of creation with the greatest houses.',
-      lead: 'From Hermès leather goods to Samsung electronics, from Aston Martin to the CNRS, BrunierObadia shapes the expression of the most demanding brands.',
-      stats: [[totalBrands, 'brands'], [clients.length, 'sectors'], [50, 'years of experience']],
+      lead: 'From Hermès leather goods to Samsung electronics, from Aston Martin to the CNRS, Jean-Paul Brunier, Jonas Obadia and their partners have shaped the expression of the most demanding brands.',
+      stats: [[totalBrands, 'brands'], [clients.length, 'sectors'], [50, 'years of combined experience']],
       wall: 'Iconic houses',
       index: 'Our clients',
       indexText: 'A red dot marks a case study.',
@@ -29,8 +29,8 @@ const T = en
   : {
       kicker: 'Clients',
       title: 'Cinquante ans de création avec les plus grandes maisons.',
-      lead: 'De la maroquinerie d’Hermès à l’électronique de Samsung, d’Aston Martin au CNRS, BrunierObadia façonne l’expression des marques les plus exigeantes.',
-      stats: [[totalBrands, 'marques'], [clients.length, 'secteurs'], [50, 'ans d’expérience']],
+      lead: 'De la maroquinerie d’Hermès à l’électronique de Samsung, d’Aston Martin au CNRS, Jean-Paul Brunier, Jonas Obadia et leurs associés ont façonné l’expression des marques les plus exigeantes.',
+      stats: [[totalBrands, 'marques'], [clients.length, 'secteurs'], [50, 'ans d’expérience cumulée']],
       wall: 'Maisons emblématiques',
       index: 'Nos clients',
       indexText: 'Un point rouge signale une étude de cas.',
@@ -66,7 +66,7 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
 <header class="client-hero-head cl-hero">
     <p class="label">{T.kicker}</p>
     <h1>{T.title}</h1>
-    <p class="cl-lead">{T.lead}</p>
+    <p class="cl-lead">{T.lead.split('Jean-Paul Brunier').map((part, i) => <>{i > 0 && <a class="cl-jp" href={localizePath('/jean-paul-brunier', lang)}>Jean-Paul Brunier</a>}{part}</>)}</p>
 </header>
 
   <div class="cl-stats">
@@ -78,7 +78,7 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
   <section class="cl-sec" data-clients>
     <h2 class="cl-h2">{T.index} <sup>({totalBrands})</sup></h2>
     <div class="cl-filters" role="toolbar" aria-label={T.filter}>
-      <button type="button" class="cl-f is-on" data-f="all">{T.all} <em>{brands.length}</em></button>
+      <button type="button" class="cl-f is-on" data-f="all">{T.all} <em>{totalBrands}</em></button>
       {clients.map((sec) => (
         <button type="button" class="cl-f" data-f={sectorId(sec)}>{sec[lang].charAt(0) + sec[lang].slice(1).toLowerCase()} <em>{sec.brands.length}</em></button>
       ))}
@@ -88,7 +88,7 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
         const slug = caseOf.get(norm(b.name));
         const logo = logos[key(b.name)];
         const inner = logo
-          ? <img src={logo.src} alt={b.name} title={b.name} loading={i < 24 ? 'eager' : 'lazy'} decoding="async" class={logo.dark ? 'is-light' : ''} />
+          ? <><img src={logo.src} alt="" loading={i < 24 ? 'eager' : 'lazy'} decoding="async" class={logo.dark ? 'is-light' : ''} /><span class="cl-cap">{b.name}</span></>
           : <span class="cl-name">{b.name}</span>;
         return (
           <li data-s={b.sectors.join(' ')} class={slug ? 'has-case' : ''} style={`--i:${i}`}>
@@ -131,6 +131,8 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
   </section>
 
 <style>
+  .cl-jp { color: inherit; text-decoration: none; }
+  .cl-jp:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cl-stats, .cl-sec, .cl-end { font-family: var(--sans); }
   section.cl-sec, section.cl-end { border: 0; }
   .cl-hero h1 { font-family: var(--sans); font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem); letter-spacing: -0.045em; line-height: 0.98; max-width: 16ch; margin: 14px 0 0; }
@@ -164,6 +166,9 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
   .cl-grid li:hover img { filter: none; opacity: 1; transform: scale(1.04); }
   .cl-grid li:hover img.is-light { filter: brightness(0); }
   .cl-grid li.has-case::after { content: ''; position: absolute; top: 12px; right: 12px; width: 5px; height: 5px; border-radius: 50%; background: #ff4a4a; }
+  /* nom de la marque en texte sous chaque logo : lisible par Google et les IA, discret à l'œil */
+  .cl-cap { position: absolute; left: 8px; right: 8px; bottom: clamp(8px, 0.9vw, 14px); font-family: var(--sans); font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; color: #6b6b6b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; transition: color 300ms ease; }
+  .cl-grid li:hover .cl-cap { color: #2b2b2b; }
   .cl-name { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-align: center; color: #2b2b2b; }
   .cl-sec > .cl-note { margin-top: 18px; }
   /* au tri, les logos réapparaissent en cascade */

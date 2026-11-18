@@ -21,14 +21,14 @@ export const SITE = {
     en: 'Jonas Obadia, President',
   },
   host: {
-    name: 'Vercel Inc.',
-    address: '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis',
-    phone: '+1 (951) 383-6898',
-    url: 'https://vercel.com',
+    name: 'OVH SAS',
+    address: '2 rue Kellermann, 59100 Roubaix, France',
+    phone: '+33 9 72 10 10 07',
+    url: 'https://www.ovhcloud.com',
   },
   tagline: {
-    fr: 'Agence de communication créative, digital performance et brand transformation.',
-    en: 'Creative communication, digital performance and brand transformation agency.',
+    fr: 'Agence de branding et brand transformation, Paris',
+    en: 'Branding and brand transformation agency, Paris',
   },
   emails: ['jonasobadia@brunierobadia.com', 'jeanpaulbrunier@brunierobadia.com'],
   foundingDate: '2024',
@@ -39,11 +39,12 @@ export const SITE = {
 export { projects } from './projects.js';
 
 export const about = {
-  fr: "Nous sommes une agence agile, indépendante et pleine d'expérience. Brunier & Obadia réunit un stratège et un créatif d'exception : Jean-Paul Brunier (ancien président de Leo Burnett France et dirigeant chez Publicis) et Jonas Obadia. Nous maîtrisons toutes les disciplines de la communication créative et décloisonnons les compétences, avec nos pôles complémentaires BrunierObadia AI Endorsement (avec Tom Cottu) et BrunierObadia Brand Transformation (avec Christophe Attelé).",
-  en: "We are an agile, independent, and deeply experienced agency. Brunier & Obadia brings together an exceptional strategist and creative: Jean-Paul Brunier (former president of Leo Burnett France and Publicis Groupe executive) and Jonas Obadia. We master every discipline of creative communication, complemented by BrunierObadia AI Endorsement (with Tom Cottu) and BrunierObadia Brand Transformation (with Christophe Attelé).",
+  fr: "Nous sommes une agence agile, indépendante et pleine d'expérience. BrunierObadia réunit un stratège et un créatif : Jean-Paul Brunier (ancien président de Leo Burnett France, vingt-deux ans chez Publicis Groupe) et le directeur de création Jonas Obadia. Nous maîtrisons toutes les disciplines de la communication créative et décloisonnons les compétences, avec nos pôles complémentaires BrunierObadia AI Endorsement (avec Tom Cottu) et BrunierObadia Brand Transformation (avec Christophe Attelé).",
+  en: "We are an agile, independent, and deeply experienced agency. BrunierObadia brings together a strategist and a creative: Jean-Paul Brunier (former president of Leo Burnett France, twenty-two years at Publicis Groupe) and creative director Jonas Obadia. We master every discipline of creative communication, complemented by BrunierObadia AI Endorsement (with Tom Cottu) and BrunierObadia Brand Transformation (with Christophe Attelé).",
   stats: [
-    { value: '50', label: { fr: "ans d'expérience", en: 'years of experience' } },
-    { value: '200', label: { fr: 'marques', en: 'brands' } },
+    // chiffres vérifiables : 147 = marques listées sur la page Clients ; 50 = expérience cumulée des associés
+    { value: '50', label: { fr: "ans d'expérience cumulée", en: 'years of combined experience' } },
+    { value: '147', label: { fr: 'marques accompagnées', en: 'brands served' } },
     { value: '21', label: { fr: 'secteurs', en: 'sectors' } },
     { value: '3', label: { fr: 'métiers', en: 'disciplines' } },
   ],
@@ -81,7 +82,7 @@ export const offers = [
     accent: '#e6ff00',
     fr: {
       title: 'Création & Direction artistique',
-      text: "Brunier et Obadia : direction artistique, identité, campagne, édition et fabrication d'exception.",
+      text: "BrunierObadia : direction artistique, identité, campagne, édition et fabrication d'exception.",
       scope: 'Haute Façon & Direction Artistique',
       lead: 'Jonas Obadia & Jean-Paul Brunier',
       deliverables: [
@@ -97,7 +98,7 @@ export const offers = [
     },
     en: {
       title: 'Creation & Art Direction',
-      text: 'Brunier and Obadia: art direction, brand identity, campaigns, publishing and collector production.',
+      text: 'BrunierObadia: art direction, brand identity, campaigns, publishing and collector production.',
       scope: 'Haute Façon & Art Direction',
       lead: 'Jonas Obadia & Jean-Paul Brunier',
       deliverables: [

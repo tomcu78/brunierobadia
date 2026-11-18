@@ -1,0 +1,152 @@
+---
+// Page de référence sur Jean-Paul Brunier : celle que Google et les IA trouvent quand on demande qui il est.
+// Chaque fait est sourcé (05_Equipe/02_Jean-Paul-Brunier_presence-web.md) et la source est liée en bas de page.
+// Direction artistique reprise de la bande bordeaux de la page Studios.
+import { JP, MEDIA, MEDIA_LABELS, mediaCount } from '../data/jeanPaul.js';
+const { lang = 'fr' } = Astro.props;
+const fr = lang === 'fr';
+const L = (p) => (fr ? p : '/en' + p);
+
+const T = JP[fr ? 'fr' : 'en'];
+const M = MEDIA_LABELS[fr ? 'fr' : 'en'];
+const yearOf = (d) => (d ? d.slice(0, 4) : '');
+---
+<article class="jp">
+  <header class="jp-head">
+    <figure class="jp-portrait">
+      <img src="/equipe/jean-paul-brunier.webp" alt={T.alt} width="500" height="500" fetchpriority="high" decoding="async" />
+    </figure>
+    <div class="jp-intro">
+      <p class="jp-kicker">{T.kicker}</p>
+      <h1 class="jp-name">Jean-Paul Brunier</h1>
+      <p class="jp-role">{T.role}</p>
+      <p class="jp-lead">{T.lead}</p>
+    </div>
+  </header>
+
+  <section class="jp-facts" aria-labelledby="jp-facts-t">
+    <h2 id="jp-facts-t" class="jp-kicker">{T.factsTitle}</h2>
+    <dl>
+      {T.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </section>
+
+  <div class="jp-body">
+    {T.sections.map((s) => (
+      <section class="jp-sec">
+        <h2>{s.h}</h2>
+        <div>
+          {s.p.map((p) => <p>{p}</p>)}
+          {s.links && <ul class="jp-links">{s.links.map(([t, h]) => <li><a href={L(h)}>{t} <i class="arw arw--right" aria-hidden="true"></i></a></li>)}</ul>}
+        </div>
+      </section>
+    ))}
+
+    <section class="jp-sec">
+      <h2>{T.brandsTitle}</h2>
+      <div>
+        <ul class="jp-brands">
+          {T.brands.map(([b, d, h]) => (
+            <li>{h ? <a href={L(h)}><b>{b}</b><span>{d}</span></a> : <><b>{b}</b><span>{d}</span></>}</li>
+          ))}
+        </ul>
+        <p class="jp-more"><a href={L('/clients')}>{T.allBrands} <i class="arw arw--right" aria-hidden="true"></i></a></p>
+      </div>
+    </section>
+
+    <section class="jp-sec">
+      <h2>{T.faqTitle}</h2>
+      <div class="jp-faq">
+        {T.faq.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}
+      </div>
+    </section>
+
+    <section class="jp-sec jp-sources" id="medias">
+      <h2>{M.title} <sup>({mediaCount})</sup></h2>
+      <div>
+        {Object.entries(MEDIA).map(([k, list]) => (
+          <div class="jp-media-group">
+            <h3 class="jp-kicker">{M[k]}</h3>
+            <ol>
+              {list.map(([d, m, t, u]) => <li><a href={u} target="_blank" rel="noopener noreferrer"><span>{[yearOf(d), m].filter(Boolean).join(' · ')}</span><b>{t}</b></a></li>)}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <nav class="jp-foot">
+      <a href={L('/studios')}>← {T.back}</a>
+      <a class="jp-cta" href="mailto:jeanpaulbrunier@brunierobadia.com">{T.cta} <i class="arw arw--diag" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</article>
+
+<style>
+  .jp { font-family: var(--sans); }
+  /* bande bordeaux, comme la section Jean-Paul de la page Studios */
+  .jp-head {
+    border-image: conic-gradient(var(--bordeaux) 0 0) fill 0 // 0 100vmax;
+    background-color: var(--bordeaux); /* même couleur : rend le fond lisible par les outils d'accessibilité */
+    color: #fff;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: center;
+    padding: clamp(56px, 7vw, 120px) 0;
+  }
+  .jp-portrait { margin: 0; max-width: 460px; overflow: hidden; }
+  .jp-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .jp-kicker { font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  .jp-head .jp-kicker { color: rgba(255, 255, 255, 0.6); }
+  .jp-name { font-family: var(--sans); font-weight: 400; font-size: clamp(40px, 4.6vw, 72px); letter-spacing: -0.05em; line-height: 0.95; margin: 0; color: #fff; }
+  .jp-role { margin: 14px 0 0; font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff8f8f; }
+  .jp-lead { margin: 28px 0 0; max-width: 52ch; font-size: clamp(15px, 1.12vw, 17px); line-height: 1.5; color: rgba(255, 255, 255, 0.88); text-wrap: pretty; }
+
+  .jp-facts { padding: clamp(48px, 5vw, 80px) 0 0; }
+  .jp-facts dl { margin: 0; border-top: 1px solid var(--ink); }
+  .jp-facts dl > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .jp-facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .jp-facts dd { margin: 0; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.4; }
+
+  .jp-body { padding: clamp(24px, 3vw, 48px) 0 clamp(80px, 8vw, 140px); }
+  .jp-sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px; padding: clamp(40px, 4vw, 64px) 0; border-bottom: 1px solid var(--line); }
+  .jp-sec h2 { margin: 0; font-family: var(--sans); font-weight: 400; font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.035em; line-height: 1.05; }
+  .jp-sec p { margin: 0 0 14px; max-width: 62ch; font-size: clamp(15px, 1.12vw, 17px); line-height: 1.55; color: #2b2b2b; text-wrap: pretty; }
+  .jp-links, .jp-brands, .jp-sources ol { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .jp-links li a, .jp-brands li > *, .jp-brands li { text-decoration: none; color: inherit; }
+  .jp-links li a { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .jp-brands li { display: block; border-bottom: 1px solid var(--line); }
+  .jp-brands li, .jp-brands li a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px; padding: 12px 0; }
+  .jp-brands li:has(a) { display: block; padding: 0; }
+  .jp-brands b { font-weight: 400; font-size: 16px; }
+  .jp-brands span { color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .jp-brands a:hover b, .jp-links a:hover, .jp-more a:hover { color: var(--bordeaux); }
+  .jp-more { margin-top: 18px !important; }
+  .jp-more a { display: inline-flex; gap: 10px; align-items: center; color: inherit; text-decoration: none; font-size: 15px; }
+  .jp-faq > div { padding: 0 0 22px; }
+  .jp-faq h3 { margin: 0 0 8px; font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
+  .jp-media-group + .jp-media-group { margin-top: 36px; }
+  .jp-media-group .jp-kicker { margin: 0 0 12px; }
+  .jp-sec h2 sup { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; color: var(--muted); vertical-align: super; }
+  .jp-sources ol { margin-top: 0; }
+  .jp-sources ol li a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .jp-sources span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--muted); padding-top: 3px; }
+  .jp-sources b { font-weight: 400; font-size: 14px; line-height: 1.4; }
+  .jp-sources a:hover b { color: var(--bordeaux); }
+  .jp-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: clamp(40px, 4vw, 64px); }
+  .jp-foot a { color: inherit; text-decoration: none; font-size: 15px; }
+  .jp-cta { display: inline-flex; gap: 10px; align-items: center; }
+  .arw { width: 14px; }
+
+  @media (max-width: 820px) {
+    .jp-head { grid-template-columns: minmax(0, 1fr); }
+    .jp-portrait { max-width: 320px; }
+    .jp-sec, .jp-facts dl > div, .jp-brands li, .jp-brands li a, .jp-media-group + .jp-media-group { margin-top: 36px; }
+  .jp-media-group .jp-kicker { margin: 0 0 12px; }
+  .jp-sec h2 sup { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; color: var(--muted); vertical-align: super; }
+  .jp-sources ol { margin-top: 0; }
+  .jp-sources ol li a { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .jp-foot { flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,5 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { projects } from './src/data/projects.js';
+
+// images de chaque projet, déclarées dans le sitemap (Google Images et moteurs IA multimodaux)
+const SITE_URL = 'https://www.brunierobadia.com';
+const projectImages = Object.fromEntries(projects.map((p) => [p.slug, (p.allImages?.length ? p.allImages : [p.image]).map((src) => ({ url: SITE_URL + src, title: `${p.client} – ${p.name_fr}` }))]));
 
 export default defineConfig({
   site: 'https://www.brunierobadia.com',
@@ -23,6 +28,10 @@ export default defineConfig({
         },
       },
       serialize(item) {
+        // date de mise à jour : signal de fraîcheur pour Google et les IA
+        item.lastmod = new Date().toISOString();
+        const slug = item.url.match(/\/projets\/([^/]+)\/?$/)?.[1];
+        if (slug && projectImages[slug]) item.img = projectImages[slug];
         if (item.url !== 'https://www.brunierobadia.com/' && item.url.endsWith('/')) {
           item.url = item.url.slice(0, -1);
         }

@@ -1,4 +1,5 @@
 ---
+import { projectStories } from '../data/projectStories.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -46,7 +47,12 @@ if (pending.length) {
   if (last && last.length === 2) last.push(...pending); else rows.push(pending);
 }
 
-const paragraphs = (k('long') || k('desc') || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+// texte de la fiche : le récit complet du projet (projectStories.js) quand il existe, sinon le texte d'origine de la base
+const story = projectStories[project.slug]?.[lang === 'en' ? 'en' : 'fr'];
+const original = (k('long') || k('desc') || '').split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p && !/lorem ipsum/i.test(p) && p.replace(/[.…\s]/g, '').length > 3);
+const paragraphs = story?.length ? story : original;
+// texte alternatif des images : client, projet, discipline et agence (invisible, lu par Google Images et les IA)
+const altBase = () => [project.client, k('name'), k('sector')].filter(Boolean).join(', ') + ' – BrunierObadia';
 const title = project.client.toLowerCase() === (k('name') || '').toLowerCase() ? project.client : `${project.client} – ${k('name')}`;
 let n = 1;
 ---
@@ -63,7 +69,7 @@ let n = 1;
 
   <div class="wrap">
     <figure class="cs-cover" style={`--r:${cover.r.toFixed(4)}`}>
-      <img src={cover.src} srcset={srcset(cover)} sizes="(max-width: 1440px) 92vw, 1320px" alt={title} width={cover.w} height={cover.h} fetchpriority="high" decoding="async" />
+      <img src={cover.src} srcset={srcset(cover)} sizes="(max-width: 1440px) 92vw, 1320px" alt={altBase()} width={cover.w} height={cover.h} fetchpriority="high" decoding="async" />
       {/* même film que sur l'accueil : il joue en boucle, sans le son, posé sur l'image (qui reste en attendant) */}
       {project.video && (
         <video class="cs-cover-video" src={project.video} poster={cover.src} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
@@ -90,7 +96,7 @@ let n = 1;
             <div class={`cs-row${row.length === 1 ? ' is-single' : ''}`} style={`--sum:${sum.toFixed(4)}`} data-cs-reveal>
               {row.map((s) => (
                 <figure style={`--r:${s.r.toFixed(4)}`}>
-                  <img src={s.src} srcset={srcset(s)} sizes={row.length === 1 ? '(max-width: 1440px) 92vw, 1320px' : '(max-width: 760px) 92vw, 50vw'} alt={`${title} (${++n})`} width={s.w} height={s.h} loading="lazy" decoding="async" />
+                  <img src={s.src} srcset={srcset(s)} sizes={row.length === 1 ? '(max-width: 1440px) 92vw, 1320px' : '(max-width: 760px) 92vw, 50vw'} alt={`${altBase()} (${++n})`} width={s.w} height={s.h} loading="lazy" decoding="async" />
                 </figure>
               ))}
             </div>

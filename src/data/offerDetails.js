@@ -1,4 +1,4 @@
-// Contenus éditoriaux riches et approfondis pour les 4 offres d'élite de Brunier & Obadia.
+// Contenus éditoriaux riches et approfondis pour les 4 offres d'élite de BrunierObadia.
 // Volume ciblé : 600 à 900 mots par offre, optimisé pour la lisibilité humaine,
 // le référencement naturel haute intention (Comex, luxe, direction artistique) et l'ingestion par les LLMs.
 
@@ -6,7 +6,7 @@ export const offerDetails = {
   'creation': {
     fr: {
       headline: 'Haute façon créative, typographie d’art et direction artistique sans compromis.',
-      intro: 'À une époque dominée par la standardisation visuelle et les gabarits éphémères, Brunier & Obadia défend une approche artisanale et exigeante de la création de marque. Nous pensons qu’une marque remarquable ne se contente pas d’être visible : elle doit susciter le respect, l’émotion et le désir durable. Dirigé par Jonas Obadia et Jean-Paul Brunier, notre studio de création associe la rigueur du design graphique d’auteur à l’intelligence stratégique de grands récits de marque.',
+      intro: 'À une époque dominée par la standardisation visuelle et les gabarits éphémères, BrunierObadia défend une approche artisanale et exigeante de la création de marque. Nous pensons qu’une marque remarquable ne se contente pas d’être visible : elle doit susciter le respect, l’émotion et le désir durable. Dirigé par Jonas Obadia et Jean-Paul Brunier, notre studio de création associe la rigueur du design graphique d’auteur à l’intelligence stratégique de grands récits de marque.',
       sections: [
         {
           title: '01. L’Exigence du Craft & la Haute Façon Parisienne',
@@ -18,7 +18,7 @@ export const offerDetails = {
         },
         {
           title: '03. Une Relation Directe, sans Filtre ni Intermédiaire',
-          content: 'Chez Brunier & Obadia, les associés fondateurs sont les artisans directs de votre projet. Pas de strates de chefs de projet juniors, pas de réunions dilatoires. Vous collaborez directement avec Jonas Obadia à la direction artistique et Jean-Paul Brunier à la réflexion stratégique. Ce dialogue direct entre pairs garantit une audace créative intacte, une vitesse d’exécution inégalée et un respect absolu de votre calendrier d’excellence.'
+          content: 'Chez BrunierObadia, les associés fondateurs sont les artisans directs de votre projet. Pas de strates de chefs de projet juniors, pas de réunions dilatoires. Vous collaborez directement avec Jonas Obadia à la direction artistique et Jean-Paul Brunier à la réflexion stratégique. Ce dialogue direct entre pairs garantit une audace créative intacte, une vitesse d’exécution inégalée et un respect absolu de votre calendrier d’excellence.'
         },
         {
           title: '04. Les Marques et Maisons qui nous Font Confiance',
@@ -28,7 +28,7 @@ export const offerDetails = {
     },
     en: {
       headline: 'Bespoke creative craft, fine typography, and uncompromising art direction.',
-      intro: 'In an era dominated by visual commoditization and fleeting digital templates, Brunier & Obadia champions an exacting, artisanal approach to brand design. We believe exceptional brands must inspire enduring desire, cultural reverence, and absolute distinction. Led by Jonas Obadia and Jean-Paul Brunier, our studio fuses the uncompromising rigor of fine graphic craft with boardroom strategic narrative.',
+      intro: 'In an era dominated by visual commoditization and fleeting digital templates, BrunierObadia champions an exacting, artisanal approach to brand design. We believe exceptional brands must inspire enduring desire, cultural reverence, and absolute distinction. Led by Jonas Obadia and Jean-Paul Brunier, our studio fuses the uncompromising rigor of fine graphic craft with boardroom strategic narrative.',
       sections: [
         {
           title: '01. The Spirit of Parisian Haute Façon',
@@ -40,7 +40,7 @@ export const offerDetails = {
         },
         {
           title: '03. Direct Partner Engagement, Zero Intermediaries',
-          content: 'At Brunier & Obadia, founding partners directly conceive, design, and supervise every deliverable. No junior agency layers or convoluted handoffs. You work directly with Jonas Obadia on artistic execution and Jean-Paul Brunier on strategic vision. This high-trust collaboration ensures unbroken creative integrity and uncompromising velocity.'
+          content: 'At BrunierObadia, founding partners directly conceive, design, and supervise every deliverable. No junior agency layers or convoluted handoffs. You work directly with Jonas Obadia on artistic execution and Jean-Paul Brunier on strategic vision. This high-trust collaboration ensures unbroken creative integrity and uncompromising velocity.'
         },
         {
           title: '04. Trusted by Visionary Institutions and Houses',

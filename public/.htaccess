@@ -1,68 +1,110 @@
-# brunierobadia.com — Redirections SEO & Hardening Cybersécurité (Apache / OVH)
-RewriteEngine On
+# brunierobadia.com : hébergement OVH (Apache), site statique Astro
+# Le contenu du dossier dist/ se dépose à la racine du dossier www/ de l'hébergement.
 
-# 1) Désactivation de l'exploration de répertoires (Anti-Directory Listing)
-Options -Indexes
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+# Les adresses du site sont sans barre finale (/studios, pas /studios/) : Apache ne doit pas en ajouter une
+DirectorySlash Off
 
-# 2) Domaine canonique : forcer HTTPS et www
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^brunierobadia\.com$ [NC]
-RewriteRule ^(.*)$ https://www.brunierobadia.com/$1 [L,R=301]
+AddDefaultCharset utf-8
+AddCharset utf-8 .html .css .js .mjs .json .txt .xml .svg .webmanifest
 
-# 3) Ancienne route SPA
-Redirect 301 /projects /projets
-Redirect 301 /projects/ /projets
+# Types de fichiers récents, au cas où l'hébergement ne les connaît pas
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType video/webm .webm
+  AddType video/mp4 .mp4
+  AddType font/woff2 .woff2
+  AddType font/ttf .ttf
+  AddType image/svg+xml .svg
+  AddType text/javascript .js .mjs
+  AddType application/manifest+json .webmanifest
+  AddType text/plain .txt
+</IfModule>
 
-# 4) Anciennes URLs de projet (identifiants Airtable) vers les nouveaux slugs
-Redirect 301 /projects/recZzPj9iTg5HjR6Y /projets/balenciaga-global-retail-meeting-2023
-Redirect 301 /projects/rec0rpOFhndq98pX5 /projets/mad-paris-metal-design
-Redirect 301 /projects/recN9TWrc0Vbeu2gj /projets/nissan-x-trail-escapes
-Redirect 301 /projects/recLM4DMmgoK1BXIe /projets/museum-of-natural-history-london-life-s-journey
-Redirect 301 /projects/recigOtE2JCnuUEcv /projets/archistorm-refonte-mise-en-page-magazine
-Redirect 301 /projects/recBk6zb8yAozVpry /projets/merci-raymond-pour-des-villes-plus-vertes
-Redirect 301 /projects/recSwSlFQvSUsucOS /projets/penninghen-creation-site-web
-Redirect 301 /projects/rec4VaKRk1mH1VCA0 /projets/micro-macro-cnrs
-
-# 5) Page 404 dans le style du site
 ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
 
-# 6) En-têtes de Sécurité HTTP (Recommandations Addy Osmani / OWASP Top 10)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1) Une seule adresse officielle : https://www.brunierobadia.com
+  #    (HTTPS vérifié de deux façons, pour ne jamais boucler derrière la passerelle OVH)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://www.brunierobadia.com%{REQUEST_URI} [L,R=301,NE]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^brunierobadia\.com$ [NC]
+  RewriteRule ^ https://www.brunierobadia.com%{REQUEST_URI} [L,R=301,NE]
+
+  # 2) Anciennes adresses de l'ancien site (identifiants Airtable) vers les nouvelles pages
+  RewriteRule ^projects/recZzPj9iTg5HjR6Y/?$ https://www.brunierobadia.com/projets/balenciaga-global-retail-meeting-2023 [L,R=301]
+  RewriteRule ^projects/rec0rpOFhndq98pX5/?$ https://www.brunierobadia.com/projets/mad-paris-metal-design [L,R=301]
+  RewriteRule ^projects/recN9TWrc0Vbeu2gj/?$ https://www.brunierobadia.com/projets/nissan-x-trail-escapes [L,R=301]
+  RewriteRule ^projects/recLM4DMmgoK1BXIe/?$ https://www.brunierobadia.com/projets/museum-of-natural-history-london-life-s-journey [L,R=301]
+  RewriteRule ^projects/recigOtE2JCnuUEcv/?$ https://www.brunierobadia.com/projets/archistorm-refonte-mise-en-page-magazine [L,R=301]
+  RewriteRule ^projects/recBk6zb8yAozVpry/?$ https://www.brunierobadia.com/projets/merci-raymond-pour-des-villes-plus-vertes [L,R=301]
+  RewriteRule ^projects/recSwSlFQvSUsucOS/?$ https://www.brunierobadia.com/projets/penninghen-creation-site-web [L,R=301]
+  RewriteRule ^projects/rec4VaKRk1mH1VCA0/?$ https://www.brunierobadia.com/projets/micro-macro-cnrs [L,R=301]
+  RewriteRule ^projects(/.*)?$ https://www.brunierobadia.com/projets [L,R=301]
+
+  # 3) Offre remplacée : Performance digitale -> Brand transformation
+  RewriteRule ^(en/)?offres/performance-digitale/?$ https://www.brunierobadia.com/$1offres/brand-transformation [L,R=301]
+
+  # 4) Adresses propres : /index.html et /page/index.html renvoient vers /page
+  RewriteCond %{THE_REQUEST} \s/+(.*?)/?index\.html[\s?] [NC]
+  RewriteRule ^ https://www.brunierobadia.com/%1 [L,R=301,NE]
+
+  # 5) Barre finale retirée : /studios/ -> /studios (la racine / reste telle quelle)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.+)/$ https://www.brunierobadia.com/$1 [L,R=301,NE]
+
+  # 6) /studios sert studios/index.html sans changer l'adresse
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
+</IfModule>
+
+# Compression (texte uniquement : les images et vidéos sont déjà compressées)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/json application/xml application/manifest+json image/svg+xml font/ttf
+</IfModule>
+
 <IfModule mod_headers.c>
-  # Protection contre le Clickjacking (interdire l'iframe dans un tiers)
   Header always set X-Frame-Options "DENY"
-
-  # Protection contre le MIME Sniffing
   Header always set X-Content-Type-Options "nosniff"
-
-  # Contrôle des fuites de Referrer
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-
-  # Restriction stricte des permissions matérielles
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-
-  # Forcer le chiffrement HSTS (1 an + sous-domaines + preload)
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-
-  # Content Security Policy (CSP) robuste pour site statique
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:;"
-
-  # Isolation inter-origines (anti cross-origin leak)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-</IfModule>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:;"
+  Header unset ETag
+  Header append Vary Accept-Encoding env=!dont-vary
 
-# 7) Protection des fichiers sensibles et cachés (Git, Env, Logs, Backups)
-<FilesMatch "(^\.|\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist|env)|~)$">
-  Order allow,deny
-  Deny from all
+  # Pages : toujours revérifiées, pour que chaque mise en ligne soit visible tout de suite
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  # Fichiers lus par Google et les IA : une heure
+  <FilesMatch "^(robots\.txt|llms\.txt|llms-full\.txt|sitemap.*\.xml|site\.webmanifest)$">
+    Header set Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+  </FilesMatch>
+  # Images, vidéos, polices, scripts : un an
+  <FilesMatch "\.(js|mjs|css|webp|avif|jpe?g|png|gif|svg|ico|webm|mp4|woff2?|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+FileETag None
+
+# Fichiers sensibles ou cachés : jamais servis
+<FilesMatch "(^\.|\.(bak|config|sql|psd|ini|log|sh|inc|swp|env)$|~$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
 </FilesMatch>
-
-# 8) Mise en cache des assets statiques hashés
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType font/ttf "access plus 1 year"
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType text/javascript "access plus 1 year"
-</IfModule>

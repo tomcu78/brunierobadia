@@ -11,12 +11,12 @@ const t = ui[lang];
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Marques clientes de BrunierObadia',
+  name: 'Marques accompagnées par les associés de BrunierObadia',
   numberOfItems: totalBrands,
   itemListElement: clients
     .filter((c) => c.brands.length)
     .flatMap((c) => c.brands)
-    .map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b })),
+    .map((b, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Organization', name: b } })),
 };
 
 const breadcrumb = {
@@ -32,8 +32,8 @@ const breadcrumb = {
 <Base
   lang={lang}
   path="/clients"
-  title="Clients"
-  description={`${totalBrands} marques et maisons accompagnées par BrunierObadia en 50 ans : Hermès, Balenciaga, Aston Martin, Jeep, Samsung, Cartier, Dior, CNRS, TotalEnergies.`}
+  title="Clients : Hermès, Balenciaga, Cartier, Aston Martin, Renault…"
+  description={`${totalBrands} marques accompagnées par Jean-Paul Brunier, Jonas Obadia et leurs associés : Hermès, Balenciaga, Cartier, Dior, Aston Martin, Renault, Samsung, CNRS.`}
   jsonLd={[itemList, breadcrumb]}
 >
   <div class="wrap">

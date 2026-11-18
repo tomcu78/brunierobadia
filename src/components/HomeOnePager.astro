@@ -29,7 +29,7 @@ const T = fr
       h1a: 'Créer des marques.',
       h1b: 'En bousculer d’autres.',
       sub: ['Branding, création', 'direction artistique.'],
-      desc: "L'alliance singulière d'un stratège et d'un créatif. Nous concevons des marques remarquables, de la définition de leur singularité jusqu'à l'exécution de leurs campagnes, plateformes et objets éditoriaux.",
+      desc: "BrunierObadia, agence de branding et de brand transformation à Paris, réunit Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia. Nous concevons des marques remarquables, de la définition de leur singularité jusqu'à l'exécution de leurs campagnes, plateformes et objets éditoriaux.",
       cta1: "Parler d'un projet",
       cta2: 'Explorer le portfolio',
       projects: 'Nos projets',
@@ -44,7 +44,7 @@ const T = fr
       h1a: 'Creating brands.',
       h1b: 'Shaking up others.',
       sub: ['Branding, creation', 'art direction.'],
-      desc: 'The rare union of a strategist and a creative director. We shape remarkable brands, from defining what makes them singular to executing their campaigns, platforms and editorial objects.',
+      desc: 'BrunierObadia, a branding and brand transformation agency in Paris, brings together Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia. We shape remarkable brands, from defining what makes them singular to executing their campaigns, platforms and editorial objects.',
       cta1: 'Start a project',
       cta2: 'Explore portfolio',
       projects: 'Our projects',
@@ -153,7 +153,10 @@ const ballOf = (slug) => {
 const MOVES = Array(slots.length).fill('orb'); // entrée en cercle, depuis la couleur de l'offre du projet
 // couleur et nom de l'offre de chaque projet (0 corail, 1 rose, 2 rouge ; -1 : aucune offre → bordeaux)
 const ORB_COLOR = ['#e73530', '#e20066', '#960003'];
-const offerOf = (slug) => offers.filter((o) => o.slug in BALL_OF_OFFER && o.caseSlugs?.includes(slug)).pop();
+// libellé affiché (et lu par les IA) : le vrai métier du projet. Tous les projets de la sélection relèvent de la création,
+// sauf les repositionnements de marque. La chorégraphie des boules (BALL_OF_OFFER) n'en dépend pas.
+const TRANSFO_CASES = ['milleis-milleis-nouvelle-banque-privee'];
+const offerOf = (slug) => offers.find((o) => o.slug === (TRANSFO_CASES.includes(slug) ? 'brand-transformation' : 'creation'));
 // origine du cercle : un coin différent par carte
 const ORIGINS = [['0%', '100%'], ['100%', '0%'], ['100%', '100%'], ['0%', '0%']];
 const DEPTHS = [0.35, 0.95, 0.55, 1.25, 0.7, 0.45, 1.05, 0.8, 0.6, 0.9, 0.5];
@@ -196,7 +199,7 @@ const stats = about.stats.slice(0, 3);
         <span class="op-title-b"><span style="--l:2">{T.sub[0]}</span></span>
         <span class="op-title-b"><span style="--l:3">{T.sub[1]}</span></span>
       </h1>
-      <p class="op-desc">{T.desc}</p>
+      <p class="op-desc">{T.desc.split('Jean-Paul Brunier').map((part, i) => <>{i > 0 && <a class="op-jp" href={L('/jean-paul-brunier')}>Jean-Paul Brunier</a>}{part}</>)}</p>
       <div class="op-actions">
         <a class="op-btn op-btn--fill" href={L('/contact')}>
           <span>{T.cta1}</span><i class="arw arw--diag" aria-hidden="true"></i>
@@ -218,7 +221,7 @@ const stats = about.stats.slice(0, 3);
     <div class="op-frame">
       <h2 class="op-h2 op-projects-title" data-reveal="chars">
         <a href={L('/projets')} aria-label={T.projects}>
-          {T.projects.split('').map((ch, i) => <span class="op-ch" aria-hidden="true" style={`--c:${i}`}>{ch === ' ' ? '\u00a0' : ch}</span>)}
+          <span data-split="op-ch">{T.projects}</span>
         </a>
         <span class="op-count" aria-hidden="true">({String(collage.length).padStart(2, '0')})</span>
       </h2>
@@ -283,7 +286,7 @@ const stats = about.stats.slice(0, 3);
           </a>
           <span class="op-cap" aria-hidden="true">
             <span class="op-cap-l"><span class="op-cap-k">{[offerOf(s.p.slug)?.[fr ? 'fr' : 'en'].title, fr ? s.p.sector_fr : s.p.sector_en].filter(Boolean).join(' · ')}<i>{String(s.k + 1).padStart(2, '0')} / {String(collage.length).padStart(2, '0')}</i></span></span>
-            <span class="op-cap-l"><b>{(() => { let c = 0; return s.p.client.split(' ').map((word) => <span class="op-cap-w">{[...word].map((ch) => <span class="op-cap-ch" style={`--c:${c++}`}>{ch}</span>)}</span>); })()}</b></span>
+            <span class="op-cap-l"><b data-split="op-cap">{s.p.client}</b></span>
             <span class="op-cap-l"><span class="op-cap-n">{fr ? s.p.name_fr : s.p.name_en}</span></span>
           </span>
           </div>
@@ -294,7 +297,7 @@ const stats = about.stats.slice(0, 3);
         {byK.map((s) => (
           <div class="op-credit" data-credit>
             <span class="op-credit-k"><i>{String(s.k + 1).padStart(2, '0')}</i> / {String(collage.length).padStart(2, '0')}<em>{[offerOf(s.p.slug)?.[fr ? 'fr' : 'en'].title, fr ? s.p.sector_fr : s.p.sector_en].filter(Boolean).join(' · ')}</em></span>
-            <b>{(() => { let c = 0; return s.p.client.split(' ').map((word) => <span class="op-credit-w">{[...word].map((ch) => <span class="op-credit-ch" style={`--c:${c++}`}>{ch}</span>)}</span>); })()}</b>
+            <b data-split="op-credit">{s.p.client}</b>
             <span class="op-credit-n">{fr ? s.p.name_fr : s.p.name_en}</span>
           </div>
         ))}
@@ -362,7 +365,7 @@ const stats = about.stats.slice(0, 3);
         {stats.map((s) => (
           <div class="op-stat">
             <div>
-              <b><span data-count={s.value}>{s.value}</span>{s.value === '200' ? '+' : ''}</b>
+              <b><span data-count={s.value}>{s.value}</span></b>
               <span>{s.label[lang]}</span>
             </div>
           </div>
@@ -394,7 +397,40 @@ const stats = about.stats.slice(0, 3);
   // - révélation en rideau à l'entrée, curseur « Voir le projet »
   let cleanup = null;
 
+  // Les mots animés lettre par lettre sont écrits en clair dans le HTML (c'est ce que lisent Google et les IA),
+  // puis découpés ici au chargement, avant toute animation : rendu identique à l'écran.
+  function splitLetters(root = document) {
+    root.querySelectorAll('[data-split]').forEach((el) => {
+      const kind = el.dataset.split;
+      const text = el.textContent;
+      // styles du composant limités par Astro : chaque lettre créée reçoit le même attribut que son parent
+      const cid = [...el.attributes].find((at) => at.name.startsWith('data-astro-cid'))?.name;
+      const mk = (cls) => { const sp = document.createElement('span'); sp.className = cls; if (cid) sp.setAttribute(cid, ''); return sp; };
+      el.removeAttribute('data-split');
+      el.textContent = '';
+      if (kind === 'op-ch') {
+        [...text].forEach((ch, i) => {
+          const sp = mk('op-ch'); sp.setAttribute('aria-hidden', 'true'); sp.style.setProperty('--c', i);
+          sp.textContent = ch === ' ' ? '\u00a0' : ch;
+          el.append(sp);
+        });
+        return;
+      }
+      let c = 0;
+      text.split(' ').forEach((word) => {
+        const w = mk(kind + '-w');
+        [...word].forEach((ch) => {
+          const sp = mk(kind + '-ch'); sp.style.setProperty('--c', c++);
+          sp.textContent = ch;
+          w.append(sp);
+        });
+        el.append(w);
+      });
+    });
+  }
+
   function init() {
+    splitLetters();
     cleanup?.();
     const collage = document.querySelector('[data-collage]');
     if (!collage) return;
@@ -885,6 +921,8 @@ const stats = about.stats.slice(0, 3);
   .op-title-a { font-size: calc(51.7 * var(--u)); font-weight: 700; }
   .op-title-b { font-size: calc(43.5 * var(--u)); font-weight: 250; line-height: 0.95; } /* Thin, comme la maquette */
   .op-title-a + .op-title-b { margin-top: calc(4 * var(--u)); }
+  .op-jp { color: inherit; text-decoration: none; }
+  .op-jp:hover { text-decoration: underline; text-underline-offset: 3px; }
   .op-desc {
     position: absolute;
     left: calc(21 * var(--u));

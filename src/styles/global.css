@@ -1874,6 +1874,8 @@ section:first-of-type { border-top: 0; }
 }
 .site-foot .foot-kicker { font-weight: 400; letter-spacing: 0.42em; margin: 0 0 18px; }
 .site-foot .foot-tagline { max-width: 34ch; font-size: 0.9rem; color: #fff; }
+.site-foot .foot-jp { color: inherit; text-decoration: none; }
+.site-foot .foot-jp:hover { text-decoration: underline; text-underline-offset: 3px; }
 .site-foot a { color: #fff; }
 .site-foot a:hover { border-bottom: 1px solid #fff; }
 .site-foot .foot-bottom {

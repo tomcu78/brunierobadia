@@ -10,7 +10,7 @@ const {
   lang = 'fr',
   path = '/',
   title,
-  description = SITE.tagline[lang],
+  description: rawDescription = SITE.tagline[lang],
   ogType = 'website',
   image = lang === 'en' ? '/assets/og-en.png' : '/assets/og.png',
   jsonLd = [],
@@ -23,7 +23,10 @@ const t = ui[lang];
 const canonical = abs(localizePath(path, lang));
 const altFr = abs(localizePath(path, 'fr'));
 const altEn = abs(localizePath(path, 'en'));
-const pageTitle = title ? `${title} – ${SITE.name}` : `${SITE.name} – ${SITE.tagline[lang]}`;
+// titre : la marque en suffixe tant que l'ensemble tient en 70 caractères (au-delà, Google le coupe)
+const pageTitle = !title ? `${SITE.name} – ${SITE.tagline[lang]}` : title.includes(SITE.name) || title.length + SITE.name.length + 3 > 70 ? title : `${title} – ${SITE.name}`;
+// description : 160 caractères au plus, coupée sur un mot (au-delà, Google tronque au hasard)
+const description = rawDescription.length <= 160 ? rawDescription : rawDescription.slice(0, 157).replace(/[\s,;:–-]+\S*$/, '') + '…';
 const ogImage = image.startsWith('http') ? image : abs(image);
 const home = localizePath('/', lang);
 const nav = [
@@ -38,12 +41,14 @@ const org = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'ProfessionalService'],
   '@id': abs('/') + '#organization',
-  name: SITE.legalName,
+  name: SITE.name,
   alternateName: ['Brunier & Obadia', 'BrunierObadia', 'Brunier Obadia Studios'],
   url: abs('/'),
   logo: abs('/assets/logo-480.png'),
   image: ogImage,
-  description: SITE.tagline.fr,
+  description: "BrunierObadia est une agence parisienne de branding, de direction artistique et de transformation de marque, qui aide aussi les marques à être recommandées par les IA. Elle a été fondée en 2024 par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia.",
+  slogan: 'Branding, création et brand transformation',
+  legalName: SITE.legalName,
   foundingDate: SITE.foundingDate,
   email: SITE.emails,
   telephone: SITE.phone,
@@ -56,15 +61,23 @@ const org = {
     addressCountry: SITE.address.country,
   },
   areaServed: ['FR', 'Worldwide'],
+  // tous les métiers de l'agence, tels que les projets du site les montrent
   knowsAbout: [
-    'Communication créative',
-    'Direction artistique',
-    'Performance digitale',
-    'Brand transformation',
-    'AI Endorsement (recommandation des marques par les IA)',
-    'Édition de luxe',
-    'Architecture de marque'
+    'Branding', 'Identité visuelle', 'Direction artistique', 'Création de logo', 'Typographie',
+    'Édition d’art et beaux livres', 'Scénographie', 'Photographie', 'Campagne publicitaire', 'Film publicitaire', 'Motion design 3D',
+    'Création de site web', 'Naming', 'Plateforme de marque', 'Brand transformation', 'Architecture de marque', 'Conduite du changement',
+    'Generative Engine Optimization (GEO)', 'Visibilité des marques dans les IA'
   ],
+  // les trois offres, reliées aux pages qui les détaillent
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Offres BrunierObadia',
+    itemListElement: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Création & direction artistique', url: abs('/offres/creation') } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Brand transformation', url: abs('/offres/brand-transformation') } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Endorsement : recommandation des marques par les IA', url: abs('/offres/la-marque-dans-les-ia') } }
+    ]
+  },
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
@@ -85,11 +98,32 @@ const org = {
       jobTitle: 'Co-fondateur et stratège, BrunierObadia · Ancien président de Leo Burnett France',
       description: 'Président de Leo Burnett France à partir de 2008, vingt-deux ans chez Publicis Groupe (2000-2022), puis global client leader du groupe. Ancien président du pôle Société de l’AACC et administrateur de l’ARPP. Co-fondateur de BrunierObadia.',
       image: abs('/equipe/jean-paul-brunier.jpg'),
-      url: abs('/studios') + '#jean-paul-brunier',
+      // page de référence sur lui
+      url: abs('/jean-paul-brunier'),
+      mainEntityOfPage: abs('/jean-paul-brunier'),
       worksFor: { '@id': abs('/') + '#organization' },
+      // parcours daté : chaque rôle est vérifiable (LinkedIn, presse) — sources dans 05_Equipe/02_Jean-Paul-Brunier_presence-web.md
       alumniOf: [
-        { '@type': 'Organization', name: 'Leo Burnett France' },
-        { '@type': 'Organization', name: 'Publicis Groupe', sameAs: 'https://fr.wikipedia.org/wiki/Publicis_Groupe' }
+        {
+          '@type': 'OrganizationRole',
+          roleName: 'Président de Leo Burnett France',
+          startDate: '2008',
+          alumniOf: { '@type': 'Organization', name: 'Leo Burnett France', parentOrganization: { '@type': 'Organization', name: 'Leo Burnett Worldwide', sameAs: 'https://en.wikipedia.org/wiki/Leo_Burnett_Worldwide' } }
+        },
+        {
+          '@type': 'OrganizationRole',
+          roleName: 'Dirigeant, puis global client leader (2018)',
+          startDate: '2000',
+          endDate: '2022',
+          alumniOf: { '@type': 'Organization', name: 'Publicis Groupe', sameAs: 'https://fr.wikipedia.org/wiki/Publicis_Groupe' }
+        }
+      ],
+      // ses tribunes publiées : ce que les IA retrouvent quand elles vérifient qui il est
+      subjectOf: [
+        { '@type': 'Article', headline: 'Marketing et communication des marques : la mort du benchmark', publisher: { '@type': 'Organization', name: 'Influencia' }, datePublished: '2025', url: 'https://www.influencia.net/articles/marketing-et-communication-des-marques-la-mort-du-benchmark', author: { '@id': abs('/studios') + '#jean-paul-brunier' } },
+        { '@type': 'Article', headline: 'Ces technologies de pointe qui permettent de prédire le succès d’une publicité', publisher: { '@type': 'Organization', name: 'Atlantico' }, datePublished: '2022', url: 'https://atlantico.fr/article/decryptage/ces-technologies-de-pointe-qui-permettent-de-predire-le-succes-d-une-publicite-audience-consommateurs-clients-reussite-opinion-tests-jean-paul-brunier', author: { '@id': abs('/studios') + '#jean-paul-brunier' } },
+        { '@type': 'Article', headline: 'Pub pendant les programmes pour enfants : l’impossible débat', publisher: { '@type': 'Organization', name: 'Atlantico' }, datePublished: '2015', url: 'https://atlantico.fr/article/decryptage/pub-pendant-les-programmes-pour-les-enfants-petits-consommateurs-ou-petites-victimes-l-impossible-debat-entre-psys-et-publicitaires-jean-paul-brunier-serge-tisseron', author: { '@id': abs('/studios') + '#jean-paul-brunier' } },
+        { '@type': 'Article', headline: 'Nous sommes tous des fils de pub ! (Cannes Lions 2011)', publisher: { '@type': 'Organization', name: 'Atlantico' }, datePublished: '2011', url: 'https://atlantico.fr/article/decryptage/publicite-cannes-lion-leo-burnett', author: { '@id': abs('/studios') + '#jean-paul-brunier' } }
       ],
       memberOf: [
         { '@type': 'Organization', name: 'AACC – Association des agences-conseils en communication', sameAs: 'https://fr.wikipedia.org/wiki/Association_des_agences-conseils_en_communication' },
@@ -98,7 +132,9 @@ const org = {
       sameAs: [
         'https://www.linkedin.com/in/jean-paul-brunier-b8b7321',
         'https://atlantico.fr/author/jean-paul-brunier-1500532',
-        'https://www.crunchbase.com/person/jean-paul-brunier'
+        'https://www.crunchbase.com/person/jean-paul-brunier',
+        // fiche Wikidata existante (publicitaire, né en 1961) : relie l'entité du site au graphe de connaissances
+        'https://www.wikidata.org/wiki/Q33113453'
       ],
       knowsAbout: ['Stratégie de marque', 'Publicité', 'Conseil aux directions générales', 'Régulation de la publicité', 'Communication responsable']
     },
@@ -130,6 +166,22 @@ const org = {
     },
     { '@type': 'Person', '@id': abs('/studios') + '#christophe-attele', name: 'Christophe Attelé', jobTitle: 'Partner Brand Transformation' },
   ],
+};
+// Fiche de la page : qui l'édite, de quoi elle parle, quand elle a été mise à jour (fraîcheur lue par Google et les IA)
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical + '#webpage',
+  url: canonical,
+  name: pageTitle,
+  description,
+  inLanguage: lang,
+  isPartOf: { '@id': abs('/') + '#website' },
+  about: { '@id': abs('/') + '#organization' },
+  mentions: [{ '@id': abs('/studios') + '#jean-paul-brunier' }, { '@id': abs('/studios') + '#jonas-obadia' }],
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+  dateModified: BUILD_DATE,
 };
 const website = {
   '@context': 'https://schema.org',
@@ -186,6 +238,7 @@ const website = {
 
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   <script type="application/ld+json" set:html={JSON.stringify(website)} />
+  {!noindex && <script type="application/ld+json" set:html={JSON.stringify(webPage)} />}
   {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
 </head>
 <body>
@@ -220,7 +273,7 @@ const website = {
         <div class="foot-grid">
           <div>
             <p class="foot-col-title foot-kicker">{lang === 'fr' ? 'Agence de communication créative' : 'Creative communication agency'}</p>
-            <p class="foot-tagline">{lang === 'fr' ? "50 ans d'expérience, plus de 200 marques." : '50 years of experience, over 200 brands.'}</p>
+            <p class="foot-tagline">{lang === 'fr' ? 'Fondée par ' : 'Founded by '}<a class="foot-jp" href={localizePath('/jean-paul-brunier', lang)}>Jean-Paul Brunier</a>{lang === 'fr' ? " et Jonas Obadia. 50 ans d'expérience cumulée, 147 marques accompagnées." : ' and Jonas Obadia. 50 years of combined experience, 147 brands served.'}</p>
           </div>
           <div>
             <p class="foot-col-title">{lang === 'fr' ? 'Navigation' : 'Navigation'}</p>

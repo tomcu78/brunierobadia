@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import JeanPaulPage from '../../components/JeanPaulPage.astro';
+import { JP, MEDIA } from '../../data/jeanPaul.js';
+import { abs, localizePath } from '../../lib/seo.js';
+
+const lang = 'en';
+const T = JP[lang];
+const url = abs(localizePath('/jean-paul-brunier', lang));
+// page de profil : la personne principale est Jean-Paul Brunier, même identifiant que dans tout le site
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url,
+  name: 'Jean-Paul Brunier',
+  inLanguage: lang,
+  dateModified: new Date().toISOString().slice(0, 10),
+  mainEntity: { '@id': abs('/studios') + '#jean-paul-brunier' },
+  about: { '@id': abs('/studios') + '#jean-paul-brunier' },
+};
+// la personne, avec ses tribunes (dont il est l'auteur) et les articles qui parlent de lui
+const JPID = abs('/studios') + '#jean-paul-brunier';
+const art = ([d, m, t, u], authored) => ({ '@type': authored ? 'Article' : 'NewsArticle', headline: t, url: u, publisher: { '@type': 'Organization', name: m }, ...(d ? { datePublished: d } : {}), ...(authored ? { author: { '@id': JPID } } : { about: { '@id': JPID } }) });
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': JPID,
+  name: 'Jean-Paul Brunier',
+  url,
+  jobTitle: lang === 'fr' ? 'Co-fondateur de BrunierObadia, ancien président de Leo Burnett France' : 'Co-founder of BrunierObadia, former president of Leo Burnett France',
+  worksFor: { '@id': abs('/') + '#organization' },
+  nationality: { '@type': 'Country', name: 'France' },
+  subjectOf: [...MEDIA.tribunes.map((a) => art(a, true)), ...MEDIA.entretiens.map((a) => art(a, false)), ...MEDIA.nominations.map((a) => art(a, false))],
+  sameAs: MEDIA.profils.map((p) => p[3]).filter((u) => !u.endsWith('.pdf')),
+};
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: T.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: abs(localizePath('/', lang)) },
+  { '@type': 'ListItem', position: 2, name: 'The Studios', item: abs(localizePath('/studios', lang)) },
+  { '@type': 'ListItem', position: 3, name: 'Jean-Paul Brunier', item: url },
+] };
+---
+<Base lang={lang} path="/jean-paul-brunier" title={lang === 'fr' ? 'Jean-Paul Brunier, ancien président de Leo Burnett France' : 'Jean-Paul Brunier, former president of Leo Burnett France'} description={T.lead.slice(0, 158).replace(/\s\S*$/, '') + '…'} image="/equipe/jean-paul-brunier.jpg" ogType="profile" jsonLd={[profile, person, faq, breadcrumb]}>
+  <div class="wrap">
+    <JeanPaulPage lang={lang} />
+  </div>
+</Base>

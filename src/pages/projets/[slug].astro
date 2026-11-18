@@ -1,4 +1,6 @@
 ---
+import { projectStories } from '../../data/projectStories.js';
+import { projectSeo } from '../../data/projectSeo.js';
 import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
 import { projects, ui } from '../../data/site.js';
@@ -15,14 +17,25 @@ export function getStaticPaths() {
 }
 
 const { project, next, prev } = Astro.props;
-const text = project.long_fr || project.desc_fr;
-const description = `${project.client} – ${project.name_fr}. ${project.desc_fr || ''} Projet réalisé par BrunierObadia, agence de communication créative à Paris.`.slice(0, 300);
+const text = projectStories[project.slug]?.fr?.join(' ') || project.long_fr || project.desc_fr;
+const descBase = `${project.client} – ${project.name_fr}. ${(project.desc_fr || '').trim()}`.replace(/\s+/g, ' ').trim();
+const descSuffix = "BrunierObadia, l'agence de Jean-Paul Brunier et Jonas Obadia à Paris.";
+// la question du projet d'abord ; l'agence et ses fondateurs ensuite, si l'ensemble tient en 160 caractères
+const description = descBase.length + descSuffix.length + 1 <= 160 ? `${descBase} ${descSuffix}` : descBase;
 const creativeWork = {
   '@context': 'https://schema.org', '@type': 'CreativeWork',
-  name: project.name_fr, headline: `${project.client} – ${project.name_fr}`, about: project.client,
-  genre: project.tags_fr, keywords: project.tags_fr.join(', '),
-  image: abs(project.image), url: abs(`/projets/${project.slug}`),
-  creator: { '@id': abs('/') + '#organization' }, inLanguage: 'fr',
+  name: project.name_fr, headline: `${project.client} – ${project.name_fr}`,
+  // le client est une organisation nommée : c'est ce qui relie la marque cliente à BrunierObadia
+  about: { '@type': 'Organization', name: project.client },
+  description: text || undefined,
+  genre: project.tags_fr, keywords: [project.client, ...project.tags_fr, 'BrunierObadia'].join(', '),
+  image: (project.allImages?.length ? project.allImages : [project.image]).map((i) => abs(i)),
+  url: abs(`/projets/${project.slug}`),
+  creator: { '@id': abs('/') + '#organization' },
+  publisher: { '@id': abs('/') + '#organization' },
+  isPartOf: { '@id': abs('/') + '#website' },
+  inLanguage: 'fr',
+  ...(project.video ? { video: { '@type': 'VideoObject', name: `${project.client} – ${project.name_fr}`, description: text || project.name_fr, thumbnailUrl: abs(project.image), contentUrl: abs(project.video) } } : {}),
 };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Accueil', item: abs('/') },
@@ -30,6 +43,6 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
   { '@type': 'ListItem', position: 3, name: project.client, item: abs(`/projets/${project.slug}`) },
 ] };
 ---
-<Base lang={lang} path={`/projets/${project.slug}`} title={`${project.client} – ${project.name_fr}`} description={description} image={project.image} ogType="article" jsonLd={[creativeWork, breadcrumb]}>
+<Base lang={lang} path={`/projets/${project.slug}`} title={projectSeo[project.slug]?.fr || `${project.client} – ${project.name_fr}`} description={description} image={project.image} ogType="article" jsonLd={[creativeWork, breadcrumb]}>
   <CaseStudy project={project} prev={prev} next={next} lang={lang} />
 </Base>
