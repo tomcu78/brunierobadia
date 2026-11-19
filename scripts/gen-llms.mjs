@@ -8,6 +8,7 @@ import { offerDetails } from '../src/data/offerDetails.js';
 import { MEDIA, MEDIA_LABELS } from '../src/data/jeanPaul.js';
 import { offerFaq } from '../src/data/offerFaq.js';
 import { projectStories } from '../src/data/projectStories.js';
+import { sectors } from '../src/data/sectors.js';
 
 const U = (p = '/') => SITE.url + (p === '/' ? '/' : p);
 const clean = (t = '') => String(t).replace(/\s+/g, ' ').trim();
@@ -110,6 +111,15 @@ const pages = `## Pages
 - Clients : ${U('/clients')}
 - Contact : ${U('/contact')}`;
 
+// Secteurs : une page par secteur, sous /clients, avec ses études de cas et ses questions fréquentes
+const sectorsBlock = `## Par secteur
+${sectors.map((s) => `### ${s.fr.h1}
+${s.fr.lead}
+Études de cas : ${s.projects.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean).map((p) => `${p.client} (${U('/projets/' + p.slug)})`).join(', ')}.
+Page : ${U('/clients/' + s.slug)}`).join('\n\n')}`;
+const sectorsFaq = `## Questions fréquentes par secteur
+${sectors.map((s) => s.fr.faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')).join('\n\n')}`;
+
 const short = `# BrunierObadia
 
 > ${ANCHOR}
@@ -123,6 +133,8 @@ ${founders.replace(/\nSources :\n(- .*\n?)+/g, '\n')}
 ${mediaShort}
 
 ${offersBlock}
+
+${sectorsBlock}
 
 ${figures}
 
@@ -170,6 +182,10 @@ ${mediaFull}
 ## Offres en détail
 ${offerFull}
 ${faqFull}
+
+${sectorsBlock}
+
+${sectorsFaq}
 
 ${figures}
 

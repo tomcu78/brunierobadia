@@ -1,0 +1,209 @@
+---
+// Page secteur (FR / EN), sous-page de Clients : même bandeau, mêmes chiffres, même grille de logos,
+// puis les études de cas du secteur, ce que fait l'agence pour lui, et ses questions fréquentes.
+import { clients, projects, offers } from '../data/site.js';
+import { sectors } from '../data/sectors.js';
+import logos from '../data/clientLogos.json';
+import { rankOf } from '../data/clientRank.js';
+import { localizePath } from '../lib/seo.js';
+
+const { lang, sector } = Astro.props;
+const en = lang === 'en';
+const S = sector[lang];
+const L = (p) => localizePath(p, lang);
+const T = en
+  ? { kicker: 'Clients', projects: 'Case studies', what: 'What we do', brands: 'Brands our partners have worked with', all: 'See all clients', faq: 'Frequently asked questions', others: 'Other sectors', endTitle: 'Your brand has a story. Let’s give it scale.', endText: 'Talk directly with Jonas Obadia and Jean-Paul Brunier.', cta: 'Contact the partners', more: 'Discover the offer', stats: ['brands', 'case studies', 'years of combined experience'] }
+  : { kicker: 'Clients', projects: 'Études de cas', what: 'Ce que nous faisons', brands: 'Marques accompagnées par les associés', all: 'Voir tous les clients', faq: 'Questions fréquentes', others: 'Autres secteurs', endTitle: 'Votre marque a une histoire. Donnons-lui de l’envergure.', endText: 'Échangez directement avec Jonas Obadia et Jean-Paul Brunier.', cta: 'Contacter les associés', more: 'Découvrir l’offre', stats: ['marques', 'études de cas', 'ans d’expérience cumulée'] };
+
+const key = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const sectorId = (sec) => key(sec.fr).toLowerCase();
+// marques du secteur, dédoublonnées par logo, les plus grandes d'abord (même ordre que la page Clients)
+const seen = new Map();
+clients.filter((sec) => sector.filters.includes(sectorId(sec))).forEach((sec) => sec.brands.forEach((name) => {
+  const k = logos[key(name)]?.src || key(name);
+  if (!seen.has(k)) seen.set(k, { name, order: seen.size });
+}));
+const brands = [...seen.values()].sort((a, b) => rankOf(a.name) - rankOf(b.name) || a.order - b.order);
+const cases = sector.projects.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
+const offerTitle = (slug) => offers.find((o) => o.slug === slug)?.[lang]?.title || '';
+---
+<header class="client-hero-head cl-hero">
+  <p class="label"><a class="sc-back" href={L('/clients')}>{T.kicker}</a> · {S.nav}</p>
+  <h1>{S.h1}</h1>
+  <p class="cl-lead">{S.lead.split('Jean-Paul Brunier').map((part, i) => <>{i > 0 && <a class="cl-jp" href={L('/jean-paul-brunier')}>Jean-Paul Brunier</a>}{part}</>)}</p>
+</header>
+
+<div class="cl-stats">
+  <div><b>{brands.length}</b><span>{T.stats[0]}</span></div>
+  <div><b>{cases.length}</b><span>{T.stats[1]}</span></div>
+  <div><b>50</b><span>{T.stats[2]}</span></div>
+</div>
+
+<section class="sc-sec">
+  <h2 class="cl-h2">{T.projects} <sup>({cases.length})</sup></h2>
+  <div class="work-grid sc-work">
+    {cases.map((p) => {
+      const name = en ? p.name_en : p.name_fr;
+      const img = p.image.replace('.jpg', '.webp');
+      return (
+        <a class="work" href={L(`/projets/${p.slug}`)}>
+          <figure>
+            <img src={img} srcset={`${img.replace('.webp', '-800w.webp')} 800w, ${img} 1920w`} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" alt={`${p.client} – ${name}`} width="1920" height="1280" loading="lazy" decoding="async" />
+            <div class="work-meta-overlay">
+              <div class="work-head">
+                <span class="customer">{p.client}</span>
+                <span class="name">{name}</span>
+              </div>
+              <span class="work-tag-hover">{en ? p.sector_en : p.sector_fr} ↗</span>
+            </div>
+          </figure>
+        </a>
+      );
+    })}
+  </div>
+</section>
+
+<section class="sc-sec sc-what">
+  <h2 class="sc-h2">{T.what}</h2>
+  <ol class="sc-list">
+    {S.what.map(([offer, title, text], i) => (
+      <li>
+        <span class="sc-num">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <a class="sc-more" href={L(`/offres/${offer}`)}>{T.more} : {offerTitle(offer)} →</a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="sc-sec">
+  <h2 class="cl-h2">{T.brands} <sup>({brands.length})</sup></h2>
+  <ul class="cl-grid sc-grid">
+    {brands.map((b) => {
+      const logo = logos[key(b.name)];
+      return (
+        <li>{logo
+          ? <><img src={logo.src} alt="" loading="lazy" decoding="async" class={logo.dark ? 'is-light' : ''} /><span class="cl-cap">{b.name}</span></>
+          : <span class="cl-name">{b.name}</span>}
+        </li>
+      );
+    })}
+  </ul>
+  <p class="cl-note"><a href={L('/clients')}>{T.all} →</a></p>
+</section>
+
+<section class="sc-sec sc-faq">
+  <h2 class="sc-h2">{T.faq}</h2>
+  <div class="sc-faq-list">
+    {S.faq.map(([q, a], i) => (
+      <details open={i === 0}>
+        <summary><h3>{q}</h3><span class="sc-ico" aria-hidden="true"></span></summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<nav class="sc-others" aria-label={T.others}>
+  <span>{T.others}</span>
+  {sectors.filter((s) => s.slug !== sector.slug).map((s) => <a href={L(`/clients/${s.slug}`)}>{s[lang].nav}</a>)}
+</nav>
+
+<section class="cl-end">
+  <h2>{T.endTitle}</h2>
+  <p>{T.endText}</p>
+  <a class="cl-btn" href={L('/contact')}><span>{T.cta}</span><i class="arw arw--right" aria-hidden="true"></i></a>
+</section>
+
+<style>
+  .sc-back { color: inherit; text-decoration: none; }
+  .sc-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cl-jp { color: inherit; text-decoration: none; }
+  .cl-jp:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cl-stats, .sc-sec, .sc-others, .cl-end { font-family: var(--sans); }
+  section.sc-sec, section.cl-end { border: 0; }
+  .cl-hero h1 { font-family: var(--sans); font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem); letter-spacing: -0.045em; line-height: 0.98; max-width: 16ch; margin: 14px 0 0; }
+  .cl-lead { margin: 26px 0 0 !important; max-width: 62ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; }
+
+  .cl-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 1fr; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .cl-stats div { padding: 28px 28px 30px 0; border-right: 1px solid var(--line); }
+  .cl-stats div + div { padding-left: 28px; }
+  .cl-stats b { display: block; font-weight: 700; font-size: clamp(38px, 3.4vw, 49px); letter-spacing: -0.04em; line-height: 1; }
+  .cl-stats span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .sc-sec { padding-top: clamp(80px, 9vw, 140px) !important; }
+  .cl-h2 { font-family: var(--sans); font-weight: 400; text-align: center; font-size: clamp(19px, 1.6vw, 23px); letter-spacing: -0.051em; line-height: 1; margin: 0; }
+  .cl-h2 sup { font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; vertical-align: top; margin-left: 2px; color: var(--muted); }
+  .sc-work { margin-top: clamp(32px, 3.4vw, 52px); }
+
+  /* ce que nous faisons : trois colonnes numérotées entre filets */
+  .sc-h2 { margin: 0; font-weight: 400; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.04em; line-height: 1; }
+  .sc-list { list-style: none; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .sc-list li { display: flex; flex-direction: column; padding: 24px clamp(16px, 2vw, 32px) 4px 0; border-right: 1px solid var(--line); }
+  .sc-list li + li { padding-left: clamp(16px, 2vw, 32px); }
+  .sc-list li:last-child { border-right: 0; }
+  .sc-num { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: var(--bordeaux); }
+  .sc-list h3 { margin: 14px 0 0; font-weight: 500; font-size: clamp(17px, 1.3vw, 20px); letter-spacing: -0.02em; line-height: 1.2; }
+  .sc-list p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #2b2b2b; flex: 1; }
+  .sc-more { margin-top: 18px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+  .sc-more:hover { color: var(--bordeaux); }
+
+  /* logos : même grille que la page Clients */
+  .cl-grid { list-style: none; margin: clamp(32px, 3.4vw, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .cl-grid li { position: relative; display: grid; place-items: center; height: clamp(92px, 9vw, 140px); padding: 0 16%; overflow: hidden; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; transition: background 300ms ease; }
+  .cl-grid img { width: auto; height: auto; max-width: 100%; max-height: clamp(28px, 3.2vw, 50px); object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: filter 400ms ease, opacity 400ms ease; }
+  .cl-grid img.is-light { filter: brightness(0); opacity: 0.62; }
+  .cl-grid li:hover { background: #faf9f5; }
+  .cl-grid li:hover img { filter: none; opacity: 1; }
+  .cl-grid li:hover img.is-light { filter: brightness(0); }
+  .cl-cap { position: absolute; left: 8px; right: 8px; bottom: clamp(8px, 0.9vw, 14px); font-family: var(--sans); font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; color: #6b6b6b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+  .cl-name { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-align: center; color: #2b2b2b; }
+  .cl-note { text-align: center; margin: 18px 0 0; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .cl-note a { color: var(--ink); text-decoration: none; }
+  .cl-note a:hover { color: var(--bordeaux); }
+
+  /* questions fréquentes : même dessin que les pages d'offre */
+  .sc-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px clamp(24px, 4vw, 64px); }
+  .sc-faq-list { border-top: 1px solid var(--ink); }
+  .sc-faq details { border-bottom: 1px solid var(--line); }
+  .sc-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 0; cursor: pointer; list-style: none; }
+  .sc-faq summary::-webkit-details-marker { display: none; }
+  .sc-faq h3 { margin: 0; font-weight: 400; font-size: clamp(16px, 1.25vw, 19px); letter-spacing: -0.02em; line-height: 1.3; }
+  .sc-ico { position: relative; flex: none; width: 12px; height: 12px; }
+  .sc-ico::before, .sc-ico::after { content: ''; position: absolute; left: 0; top: 50%; width: 12px; height: 1px; background: currentColor; transition: transform 300ms cubic-bezier(.16, 1, .3, 1); }
+  .sc-ico::after { transform: rotate(90deg); }
+  .sc-faq details[open] .sc-ico::after { transform: rotate(0deg); }
+  .sc-faq details p { margin: 0 0 22px; max-width: 62ch; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; color: #2b2b2b; }
+  .sc-faq summary:hover h3 { color: var(--bordeaux); }
+
+  /* autres secteurs : une ligne de liens soulignés, comme les filtres Clients */
+  .sc-others { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; margin-top: clamp(80px, 9vw, 140px); padding-top: 24px; border-top: 1px solid var(--line); }
+  .sc-others span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .sc-others a { font-size: 14px; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 3px; transition: border-color 200ms ease; }
+  .sc-others a:hover { border-bottom-color: #ff4a4a; }
+
+  .cl-end { padding: clamp(80px, 9vw, 140px) 0 clamp(24px, 3vw, 48px) !important; }
+  .cl-end h2 { font-family: var(--sans); font-weight: 400; font-size: clamp(30px, 3vw, 43px); letter-spacing: -0.035em; line-height: 1; max-width: 20ch; margin: 0; }
+  .cl-end p { margin: 22px 0 0; font-size: 16px; color: #2b2b2b; }
+  .cl-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 260px; height: 41px; margin-top: 28px; padding: 0 20px; border: 1px solid var(--ink); color: var(--ink); font-family: var(--sans-a); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 220ms ease, color 220ms ease; }
+  .cl-btn .arw { width: 17px; transition: transform 220ms ease; }
+  .cl-btn:hover { background: var(--ink); color: #fff; }
+  .cl-btn:hover .arw { transform: translateX(3px); }
+
+  @media (max-width: 900px) {
+    .cl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cl-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sc-list { grid-template-columns: minmax(0, 1fr); }
+    .sc-list li, .sc-list li + li { padding: 22px 0 18px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .sc-faq { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .cl-stats div { padding: 20px 10px 22px 0; }
+    .cl-stats div + div { padding-left: 12px; }
+    .cl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cl-grid li { padding: 0 12%; height: 84px; }
+    .cl-grid img { max-height: 28px; }
+    .cl-btn { width: 100%; }
+  }
+</style>

@@ -4,10 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { localizePath } from '../lib/seo.js';
+import { sectors } from '../data/sectors.js';
 
 const { project, prev, next, lang } = Astro.props;
 const en = lang === 'en';
 const k = (field) => project[`${field}_${lang}`];
+// page secteur du projet (lien vers /clients/<secteur>), s'il y en a une
+const sectorPage = sectors.find((s) => s.projects.includes(project.slug));
 const base = en ? '/en/projets' : '/projets';
 const L = en
   ? { back: 'All projects', client: 'Client', sector: 'Sector', disc: 'Disciplines', cta: 'Start a project', prev: 'Previous project', next: 'Next project', nav: 'Project navigation', fallback: 'A project led by BrunierObadia, from strategy to delivery.' }
@@ -79,6 +82,7 @@ let n = 1;
     <section class="cs-intro">
       <dl class="cs-facts">
         <div><dt>{L.client}</dt><dd>{project.client}</dd></div>
+        {sectorPage && <div><dt>{L.sector}</dt><dd><a href={localizePath(`/clients/${sectorPage.slug}`, lang)} style="color:inherit">{sectorPage[lang].nav}</a></dd></div>}
         {k('client_type') && !/^(client|customer)$/i.test(k('client_type')) && <div><dt>{L.sector}</dt><dd>{k('client_type')}</dd></div>}
         {k('tags')?.length > 0 && <div><dt>{L.disc}</dt><dd>{k('tags').join(' · ')}</dd></div>}
       </dl>
