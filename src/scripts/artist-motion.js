@@ -406,11 +406,10 @@ export function initArtistMotion(root) {
           }
           // STUDIOS : trio dans la disposition exacte du logo, au centre du vide à droite du texte
           if (stRect && ws > 0) {                                        // (aussi point de départ de l'atterrissage final)
-            const D = bw * 0.5, L = LOGO[i], d = DEPTH[i] * 0.6;
+            const D = bw * 0.5, L = LOGO[i], d = 0.08;                  // même profondeur pour les trois : le logo bouge d'un bloc, sans se déformer
             const cx = W * 0.5, cy = stRect.top + stRect.height * 0.34;
             const tx = cx + ((L[0] - 0.5) / (2 * L[2])) * D - mouse.x * 120 * d;
-            let ty = cy + ((L[1] - 0.5) / (2 * L[2])) * D;
-            ty = ty - (ty - H * 0.5) * d - mouse.y * 80 * d;
+            const ty = cy - (cy - H * 0.5) * d - mouse.y * 80 * d + ((L[1] - 0.5) / (2 * L[2])) * D; // parallaxe sur le centre du groupe : pas d'écrasement vertical
             if (k < 0) { x = tx; yy = ty + bw * 0.35; s = (D / bw) * 0.55; o = smooth(0, 0.45, ws); } // la rose monte doucement à sa place
             const tw = outBack(smooth(0, 1, ws), 0.6);                  // part en douceur, se pose en dépassant à peine
             [x, yy] = arc(x, yy, tx, ty, tw, 0.12);                       // au plus court, en arc, derrière le texte
