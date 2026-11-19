@@ -1680,8 +1680,8 @@ const HOME_ROWS = [
     .op-projects .op-collage::-webkit-scrollbar { display: none; }
     .op-projects .op-collage > .op-slot { flex: 0 0 82% !important; width: 82% !important; aspect-ratio: 4 / 5 !important; scroll-snap-align: center; }
     .op-projects .op-collage > .op-slot--more { display: none !important; }
-    /* six projets à l'écran : pas de « / 11 » ni de « (11) » qui laisseraient croire qu'il en manque */
-    .op-projects .op-card-index i, .op-projects .op-projects-title .op-count { display: none !important; }
+    /* carrousel mobile : pas de numéro sur les cartes ni de « (11) » à côté du titre */
+    .op-projects .op-card-index, .op-projects .op-projects-title .op-count { display: none !important; }
     @supports (animation-timeline: view()) {
       .op-projects .op-collage > .op-slot {
         scale: var(--mcs) !important;
