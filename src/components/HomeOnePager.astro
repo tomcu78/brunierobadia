@@ -563,18 +563,18 @@ const HOME_ROWS = [
     const startDecode = () => cards.forEach((c) => dio.observe(c));
     if (document.readyState === 'complete') startDecode(); else addEventListener('load', startDecode, { once: true });
 
-    // Vidéos des cartes : chacune joue dès qu'elle est à l'écran et s'arrête dès qu'elle en sort. Elles ne se chargent
-    // qu'à leur arrivée (preload="none") : rien de plus au chargement de la page, et jamais plus de deux ou trois à la fois.
+    // Vidéos des cartes : elles ne se chargent qu'à leur arrivée (preload="none") ; la plus visible joue.
     const cardVideos = [...collage.querySelectorAll('video[data-card-video]')];
     let vio = null;
     if (cardVideos.length && !reduce) {
+      // une seule vidéo décodée à la fois (la plus visible) : plusieurs en même temps font ramer le défilement du collage
+      const seen = new Map();
       vio = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          const v = e.target;
-          if (e.isIntersecting && e.intersectionRatio > 0.15) { if (v.paused) v.play().catch(() => {}); }
-          else if (!v.paused) v.pause();
-        });
-      }, { threshold: [0, 0.15, 0.5] });
+        entries.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+        let best = null, bestR = 0.15;
+        seen.forEach((r, v) => { if (r > bestR) { best = v; bestR = r; } });
+        cardVideos.forEach((v) => { if (v === best) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); });
+      }, { threshold: [0, 0.15, 0.3, 0.5, 0.75, 1] });
       cardVideos.forEach((v) => {
         v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
         vio.observe(v);
