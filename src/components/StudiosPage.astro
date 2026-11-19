@@ -18,7 +18,8 @@ const T = {
     kicker: 'Le studio · Paris',
     title: 'Un stratège et un créatif.',
     lead: 'BrunierObadia réunit Jean-Paul Brunier, stratège et ancien président de Leo Burnett France, et Jonas Obadia, directeur de création, que plus de trente ans séparent. Un studio léger, à Paris, où ceux que vous rencontrez sont ceux qui font.',
-    statement: 'Nous décloisonnons les métiers : la stratégie, la création et la fabrication sont pensées ensemble, par les associés eux-mêmes, du premier rendez-vous au dernier détail.',
+    statementK: 'Notre manière de faire',
+    statement: ['Nous décloisonnons les métiers\u00a0: ', ['la stratégie', 'rose'], ', ', ['la création', 'corail'], ' et ', ['la fabrication', 'rouge'], ' sont pensées ensemble, par les associés eux-mêmes, du premier rendez-vous au dernier détail.'],
     jp: {
       kicker: 'Co-fondateur · Stratégie',
       name: 'Jean-Paul Brunier',
@@ -79,7 +80,8 @@ const T = {
     kicker: 'The studio · Paris',
     title: 'A strategist and a creative.',
     lead: 'BrunierObadia brings together Jean-Paul Brunier, strategist and former president of Leo Burnett France, and Jonas Obadia, creative director, more than thirty years apart. A light studio in Paris, where the people you meet are the people who do the work.',
-    statement: 'We break down silos: strategy, creation and making are thought through together, by the partners themselves, from the first meeting to the last detail.',
+    statementK: 'How we work',
+    statement: ['We break down silos: ', ['strategy', 'rose'], ', ', ['creation', 'corail'], ' and ', ['making', 'rouge'], ' are thought through together, by the partners themselves, from the first meeting to the last detail.'],
     jp: {
       kicker: 'Co-founder · Strategy',
       name: 'Jean-Paul Brunier',
@@ -156,7 +158,12 @@ const pad = (i) => String(i + 1).padStart(2, '0');
 </header>
 
 <section class="st-intro" data-st-reveal>
-  <p class="st-statement">{T.statement}</p>
+  <p class="st-statement-k">{T.statementK}</p>
+  <p class="st-statement">
+    {T.statement.map((seg, i) => typeof seg === 'string' ? seg : (
+      <span class="st-metier" style={`--d:${i * 90}ms`}><img src={`/brand/sphere-${seg[1]}-jour.webp`} alt="" width="64" height="64" loading="lazy" decoding="async" />{seg[0]}</span>
+    ))}
+  </p>
 </section>
 
 <!-- Jean-Paul Brunier -->
@@ -280,8 +287,14 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   .st-bio p { margin: 0 0 14px; font-size: clamp(15px, 1.12vw, 17px); line-height: 1.5; color: #2b2b2b; text-wrap: pretty; }
 
   /* 2. manifeste et chiffres */
-  .st-intro { padding: clamp(24px, 3vw, 48px) 0 clamp(100px, 10vw, 170px) !important; }
-  .st-statement { max-width: 30ch; margin: 0; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -0.035em; line-height: 1.15; }
+  .st-intro { padding: clamp(72px, 8vw, 140px) 0 clamp(110px, 11vw, 190px) !important; }
+  /* le manifeste : très grand, les trois métiers en bordeaux, chacun précédé d'une boule du logo */
+  .st-statement-k { display: flex; align-items: center; gap: 18px; margin: 0 0 clamp(28px, 3vw, 44px); font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .st-statement-k::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .st-statement { max-width: none; margin: 0; font-size: clamp(32px, 4.6vw, 72px); letter-spacing: -0.05em; line-height: 1.04; text-wrap: pretty; color: var(--ink); }
+  .st-metier { color: var(--bordeaux); white-space: nowrap; }
+  .st-metier img { display: inline-block; width: 0.78em; height: 0.78em; margin: 0 0.16em 0 0.04em; vertical-align: -0.06em; scale: 1; transition: scale 900ms cubic-bezier(.34, 1.56, .64, 1) calc(500ms + var(--d)); }
+  .is-pending:not(.is-in) .st-metier img { scale: 0; }
 
   /* 3. Jean-Paul Brunier : bande bordeaux */
   .st-jp {
