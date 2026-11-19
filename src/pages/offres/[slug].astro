@@ -1,11 +1,10 @@
 ---
 import { offerFaq } from '../../data/offerFaq.js';
 // boule de chaque offre dans le bandeau (même couleur que sur l'accueil)
-const ORBS = { creation: '/brand/sphere-rouge.svg', 'brand-transformation': '/brand/vectors/sphere-rose.svg', 'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp' };
+const ORBS = { creation: '/brand/sphere-rouge.svg', 'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp' };
 import Base from '../../layouts/Base.astro';
 import OfferAI from '../../components/OfferAI.astro';
 import OfferCreation from '../../components/OfferCreation.astro';
-import OfferTransformation from '../../components/OfferTransformation.astro';
 import { offers, projects, SITE } from '../../data/site.js';
 import { offerDetails } from '../../data/offerDetails.js';
 import { abs, localizePath } from '../../lib/seo.js';
@@ -21,8 +20,7 @@ const details = offerDetails[offer.slug]?.[lang];
 const isAI = offer.slug === 'la-marque-dans-les-ia';
 // Création a aussi sa propre mise en page, qui inclut sa sélection de réalisations
 const isCreation = offer.slug === 'creation';
-const isTransfo = offer.slug === 'brand-transformation';
-const relatedProjects = (isAI || isCreation || isTransfo ? [] : offer.caseSlugs || [])
+const relatedProjects = (isAI || isCreation ? [] : offer.caseSlugs || [])
   .map((s: string) => projects.find((p) => p.slug === s))
   .filter(Boolean)
   .slice(0, 4);
@@ -34,12 +32,6 @@ const SEO = {
     title: 'Agence de branding et de direction artistique à Paris',
     desc: "Branding, identité visuelle et direction artistique à Paris, par Jonas Obadia et Jean-Paul Brunier, ancien président de Leo Burnett France. Hermès, Balenciaga, MAD Paris.",
     type: 'Direction artistique et identité de marque',
-  },
-  'brand-transformation': {
-    lead: 'BrunierObadia accompagne directions générales et comités exécutifs : positionnement, plateforme de marque, naming et conduite du changement, menés par Jean-Paul Brunier, ancien président de Leo Burnett France, et Christophe Attelé. Références : Milleis, Sopalin, Atlantic.',
-    title: 'Brand transformation : plateforme de marque et conduite du changement',
-    desc: 'Positionnement, plateforme de marque, ateliers Comex et conduite du changement, menés par Jean-Paul Brunier, ancien président de Leo Burnett France, et Christophe Attelé.',
-    type: 'Transformation de marque',
   },
   'la-marque-dans-les-ia': {
     lead: "Ne soyez pas seulement trouvé par l'IA. Soyez recommandé. AI Endorsement, l'offre de BrunierObadia menée par Jean-Paul Brunier, ancien président de Leo Burnett France, mesure ce que ChatGPT, Gemini et Perplexity disent de votre marque et la fait passer de la mention à la recommandation, avec des preuves.",
@@ -93,7 +85,7 @@ const service = {
         </div>
       </div>
 
-      {isAI ? <OfferAI lang={lang} /> : isCreation ? <OfferCreation lang={lang} /> : isTransfo ? <OfferTransformation lang={lang} /> : (
+      {isAI ? <OfferAI lang={lang} /> : isCreation ? <OfferCreation lang={lang} /> : (
         <>
         <!-- Périmètre d'intervention & Livrables -->
         {offer.fr.deliverables && offer.fr.deliverables.length > 0 && (

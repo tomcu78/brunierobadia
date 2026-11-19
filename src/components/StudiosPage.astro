@@ -5,7 +5,7 @@
 //  3. Jean-Paul Brunier, sur bande bordeaux : portrait, biographie, parcours daté, tribunes (faits sourcés, voir
 //     05_Equipe/02_Jean-Paul-Brunier_presence-web.md) ;
 //  4. Jonas Obadia : biographie et projets signature ;
-//  4 à 6. Jonas Obadia, Tom Cottu, Christophe Attelé : chacun présenté comme Jean-Paul (portrait, texte, détail) ;
+//  4 et 5. Jonas Obadia, Tom Cottu : chacun présenté comme Jean-Paul (portrait, texte, détail) ;
 //  6. la méthode.
 // Chaque personne porte un identifiant (#jean-paul-brunier…) repris par les données structurées du site.
 import { localizePath } from '../lib/seo.js';
@@ -51,22 +51,6 @@ const T = {
       ],
       focus: 'Direction artistique · typographie · édition · scénographie',
       worksTitle: 'Projets signature',
-    },
-    christophe: {
-      kicker: 'Partner · Brand Transformation',
-      name: 'Christophe Attelé',
-      role: 'Stratégie et transformation des organisations',
-      bio: [
-        'Ancien dirigeant d’entreprise, diplômé d’un MBA, Christophe Attelé a construit son parcours entre marketing, communication et transformation.',
-        'Spécialiste de la transformation culturelle des grandes organisations, il relie stratégie d’entreprise, engagement des équipes et force de la marque : faire de la marque le moteur du changement, du comité de direction jusqu’aux équipes.',
-      ],
-      focus: 'Comités de direction · culture d’entreprise · conduite du changement',
-      extraTitle: 'Ce qu’il apporte',
-      extra: [
-        ['Aligner la direction', 'Une conviction partagée au sommet, traduite en principes d’action pour toute l’entreprise.'],
-        ['Écrire la marque', 'Plateforme, raison d’être et récit : ce que l’entreprise portera pendant dix ans.'],
-        ['Faire vivre le changement', 'Ateliers, rituels de management et mesure de l’adhésion, au quotidien.'],
-      ],
     },
     tom: {
       kicker: 'Partner · AI Endorsement',
@@ -129,22 +113,6 @@ const T = {
       ],
       focus: 'Art direction · typography · publishing · scenography',
       worksTitle: 'Signature projects',
-    },
-    christophe: {
-      kicker: 'Partner · Brand Transformation',
-      name: 'Christophe Attelé',
-      role: 'Strategy and organisational transformation',
-      bio: [
-        'A former company executive with an MBA, Christophe Attelé has built his career across marketing, communication and transformation.',
-        'A specialist in the cultural transformation of large organisations, he connects corporate strategy, team engagement and brand strength: making the brand the engine of change, from the board to the teams.',
-      ],
-      focus: 'Executive boards · corporate culture · change management',
-      extraTitle: 'What he brings',
-      extra: [
-        ['Aligning leadership', 'A shared conviction at the top, turned into principles of action for the whole company.'],
-        ['Writing the brand', 'Platform, purpose and narrative: what the company will carry for ten years.'],
-        ['Bringing change to life', 'Workshops, management rituals and buy-in measurement, every day.'],
-      ],
     },
     tom: {
       kicker: 'Partner · AI Endorsement',
@@ -267,32 +235,6 @@ const pad = (i) => String(i + 1).padStart(2, '0');
       <p class="st-kicker">{T.tom.toolsTitle}</p>
       <ol>
         {T.tom.tools.map(([n, d], i) => (
-          <li style={`--i:${i}`}>
-            <span class="st-num">{pad(i)}</span>
-            <h3>{n}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- Christophe Attelé -->
-<section class="st-person" id="christophe-attele" data-st-reveal>
-  <figure class="st-photo st-photo--orb" aria-hidden="true"><img src="/brand/sphere-rose-jour.webp" alt="" width="480" height="480" loading="lazy" decoding="async" /></figure>
-  <div class="st-person-copy">
-    <p class="st-kicker">{T.christophe.kicker}</p>
-    <h2 class="st-name">{T.christophe.name}</h2>
-    <p class="st-role">{T.christophe.role}</p>
-    <div class="st-bio">{T.christophe.bio.map((b) => <p>{b}</p>)}</div>
-    <p class="st-focus">{T.christophe.focus}</p>
-  </div>
-  <div class="st-person-extra">
-    <div class="st-tools">
-      <p class="st-kicker">{T.christophe.extraTitle}</p>
-      <ol>
-        {T.christophe.extra.map(([n, d], i) => (
           <li style={`--i:${i}`}>
             <span class="st-num">{pad(i)}</span>
             <h3>{n}</h3>

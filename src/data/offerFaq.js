@@ -1,4 +1,4 @@
-// Questions fréquentes des trois offres : les questions que posent les acheteurs à Google et aux IA,
+// Questions fréquentes des deux offres : les questions que posent les acheteurs à Google et aux IA,
 // avec une réponse directe en tête (format repris tel quel par les moteurs de réponse).
 // Chaque réponse reprend uniquement des faits déjà présents sur le site.
 export const offerFaq = {
@@ -10,6 +10,8 @@ export const offerFaq = {
       ['Qui travaille sur le projet ?', 'Les deux associés eux-mêmes : Jonas Obadia dessine, Jean-Paul Brunier pense la stratégie. Ils suivent le projet du premier rendez-vous au bon à tirer, sans chef de projet entre le client et la création.'],
       ['Comment se déroule un projet de création ?', 'En trois temps. D’abord, ce que la marque a de singulier, ce qu’elle doit dire et à qui. Ensuite, des pistes créatives, puis une direction affinée jusqu’au détail. Enfin, le suivi de chaque support, chez l’imprimeur comme à l’écran.'],
       ['Où est située l’agence ?', 'Au 84 rue d’Aboukir, dans le 2e arrondissement de Paris. L’agence se concentre sur le marché français. Contact : 01 89 71 33 00.'],
+      ['L’agence crée-t-elle aussi le nom d’une marque ?', 'Oui. Le projet Milleis, présenté sur le site, en est un exemple : ex-Barclays France reprise par le fonds AnaCap, la nouvelle banque privée a reçu en neuf mois son nom, sa promesse et son identité, déployée sur les cartes, le site, la papeterie et les brochures.'],
+      ['Pourquoi un studio plutôt qu’un grand réseau ou un freelance ?', 'Parce que les associés font eux-mêmes le travail. Jean-Paul Brunier a présidé Leo Burnett France, au sein de Publicis Groupe : le client garde l’expérience d’un grand réseau, sans ses intermédiaires, et la proximité d’un indépendant, avec des associés qui ont travaillé pour 147 marques.'],
       ['Comment démarrer un projet avec BrunierObadia ?', 'En contactant directement les associés, au 01 89 71 33 00 ou par la page contact. Le premier échange sert à comprendre la marque et sa question ; une proposition suit, portée par les associés qui mèneront le projet.'],
       ['Combien coûte un projet de création ?', 'Chaque projet est construit sur mesure : il n’y a pas de grille tarifaire. Le budget est établi après un premier échange avec les associés, selon le périmètre et les supports à créer.'],
     ],
@@ -20,30 +22,10 @@ export const offerFaq = {
       ['Who works on the project?', 'The two partners themselves: Jonas Obadia designs, Jean-Paul Brunier shapes the strategy. They follow the project from the first meeting to the final proof, with no project manager between the client and the work.'],
       ['How does a creation project run?', 'In three stages. First, what makes the brand singular, what it must say and to whom. Then creative routes, followed by one direction refined down to the detail. Finally, every piece is followed through, at the printer as on screen.'],
       ['Where is the agency based?', 'At 84 rue d’Aboukir, in the 2nd arrondissement of Paris. The agency focuses on the French market. Phone: +33 1 89 71 33 00.'],
+      ['Does the agency also create brand names?', 'Yes. The Milleis project, presented on the site, is one example: formerly Barclays France, acquired by the AnaCap fund, the new private bank received its name, promise and identity in nine months, rolled out across cards, website, stationery and brochures.'],
+      ['Why a studio rather than a large network or a freelancer?', 'Because the partners do the work themselves. Jean-Paul Brunier led Leo Burnett France within Publicis Groupe: clients keep the experience of a large network without its layers, and the closeness of an independent, with partners who have worked for 147 brands.'],
       ['How do I start a project with BrunierObadia?', 'By contacting the partners directly, on +33 1 89 71 33 00 or through the contact page. The first conversation is about understanding the brand and its question; a proposal follows, carried by the partners who will lead the project.'],
       ['How much does a creation project cost?', 'Every project is tailor-made: there is no price list. The budget is set after a first conversation with the partners, depending on the scope and the pieces to create.'],
-    ],
-  },
-  'brand-transformation': {
-    fr: [
-      ['Qu’est-ce que la brand transformation ?', 'C’est la transformation d’une entreprise par sa marque : redéfinir son positionnement, écrire sa plateforme et son récit, puis faire vivre la marque au quotidien, du comité de direction aux équipes. Chez BrunierObadia, elle est menée par Jean-Paul Brunier, ancien président de Leo Burnett France, et Christophe Attelé.'],
-      ['Quelle agence pour repenser la marque d’une grande entreprise ?', 'BrunierObadia accompagne directions générales et comités exécutifs : positionnement, plateforme et récit de marque, ateliers de comité exécutif, architecture de marque et conduite du changement. Les associés ont travaillé pour 147 marques, dans 21 secteurs.'],
-      ['Comment se déroule une mission de brand transformation ?', 'En trois temps : écouter (dirigeants, équipes, clients, pour trouver la vérité de l’entreprise), écrire (la plateforme et le récit que l’entreprise portera dix ans), rallier (faire vivre la marque au quotidien, du comité de direction aux équipes).'],
-      ['L’agence crée-t-elle aussi le nom d’une marque ?', 'Oui, quand la transformation l’exige. Le projet Milleis, présenté sur le site, en est un exemple : ex-Barclays France reprise par le fonds AnaCap, la nouvelle banque privée a reçu en neuf mois son nom, sa promesse et son identité, déployée sur les cartes, le site, la papeterie et les brochures.'],
-      ['Quels types de transformation l’agence a-t-elle menés ?', 'Donner naissance à une nouvelle banque privée en neuf mois (Milleis : nom, promesse et identité), relancer une marque devenue un nom commun (Sopalin), faire ré-émerger une marque face aux marques de distributeur (Le Trèfle), ou faire adopter une innovation plus chère à l’achat (Atlantic).'],
-      ['Qui sont les associés de la brand transformation ?', 'Jean-Paul Brunier, vingt-deux ans chez Publicis Groupe et président de Leo Burnett France à partir de 2008, et Christophe Attelé, ancien dirigeant d’entreprise, spécialiste de la transformation des organisations.'],
-      ['Pourquoi un studio plutôt qu’un grand réseau ou un freelance ?', 'Parce que les associés font eux-mêmes le travail. Jean-Paul Brunier a présidé Leo Burnett France, au sein de Publicis Groupe : le client garde l’expérience d’un grand réseau, sans ses intermédiaires, et la proximité d’un indépendant, avec des associés qui ont travaillé pour 147 marques.'],
-      ['Combien coûte une mission de brand transformation ?', 'Chaque mission est construite sur mesure, selon l’entreprise, son organisation et l’ampleur de la transformation. Le budget est établi après un premier échange avec les associés.'],
-    ],
-    en: [
-      ['What is brand transformation?', 'Transforming a company through its brand: redefining its positioning, writing its platform and story, then bringing the brand to life every day, from the board to the teams. At BrunierObadia it is led by Jean-Paul Brunier, former president of Leo Burnett France, and Christophe Attelé.'],
-      ['Which agency can rethink a large company’s brand?', 'BrunierObadia works with chief executives and executive committees: positioning, brand platform and story, executive committee workshops, brand architecture and change management. Its partners have served 147 brands across 21 sectors.'],
-      ['How does a brand transformation project run?', 'In three stages: listen (leaders, teams, customers, to find the truth of the company), write (the platform and story the company will carry for ten years), rally (bringing the brand to life every day, from the board to the teams).'],
-      ['Does the agency also create brand names?', 'Yes, when the transformation calls for it. The Milleis project, presented on the site, is one example: formerly Barclays France, acquired by the AnaCap fund, the new private bank received its name, promise and identity in nine months, rolled out across cards, website, stationery and brochures.'],
-      ['What kinds of transformation has the agency led?', 'Giving birth to a new private bank in nine months (Milleis: name, promise and identity), reviving a brand that became a common noun (Sopalin), bringing a brand back against private labels (Le Trèfle), or getting people to adopt an innovation that costs more (Atlantic).'],
-      ['Who are the brand transformation partners?', 'Jean-Paul Brunier, twenty-two years at Publicis Groupe and president of Leo Burnett France from 2008, and Christophe Attelé, a former company executive specialised in organisational transformation.'],
-      ['Why a studio rather than a large network or a freelancer?', 'Because the partners do the work themselves. Jean-Paul Brunier led Leo Burnett France within Publicis Groupe: clients keep the experience of a large network without its layers, and the closeness of an independent, with partners who have worked for 147 brands.'],
-      ['How much does a brand transformation project cost?', 'Every project is tailor-made, depending on the company, its organisation and the scale of the transformation. The budget is set after a first conversation with the partners.'],
     ],
   },
   'la-marque-dans-les-ia': {

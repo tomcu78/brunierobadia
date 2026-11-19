@@ -8,7 +8,6 @@
 // droite. Navigateurs sans View Transitions, ou « réduire les animations » : navigation normale.
 const ORBS = {
   creation: '/brand/sphere-rouge.svg',
-  'brand-transformation': '/brand/vectors/sphere-rose.svg',
   'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp',
 };
 const KEY = 'bo-ball-from';

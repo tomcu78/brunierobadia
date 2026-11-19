@@ -1,6 +1,6 @@
 // Mouvement de la page d'accueil (ordinateur uniquement).
 // La mise en page est celle de la maquette. Les trois boules du hero sont les trois offres de l'agence
-// (rouge = Création & Direction artistique, rose = Brand transformation, corail = AI Endorsement) :
+// (rouge = Création & Direction artistique, corail = AI Endorsement) :
 //
 //   HERO      la maquette exacte : les boules flottent à leur place (physique de HomeOnePager).
 //   PROJETS   en quittant le hero, chaque boule rejoint en arc les projets de son offre et roule le long du bord
@@ -219,9 +219,9 @@ export function initArtistMotion(root) {
       const DEPTH = [0.14, 0.2, 0.1];                                // parallaxe : profondeur derrière les cartes
       const BEND = [0.16, -0.14, 0.18];                              // courbure des trajectoires (côté et amplitude)
       const HUE = ['253,74,73', '254,0,115', '180,0,1'];
-      // offre de chaque boule (corail → AI Endorsement, rose → Brand transformation, rouge → Création), retrouvée par le lien
+      // offre de chaque boule (corail → AI Endorsement, rouge → Création ; la rose n'a plus d'offre), retrouvée par le lien
       // de la ligne : une offre absente de l'accueil laisse sa boule hors de l'écran pendant la séquence des offres
-      const BALL_SLUG = ['la-marque-dans-les-ia', 'brand-transformation', 'creation'];
+      const BALL_SLUG = ['la-marque-dans-les-ia', null, 'creation'];
       const ROW = BALL_SLUG.map((slug) => rows.findIndex((o) => (o.getAttribute('href') || '').endsWith('/' + slug)));
       // place de chaque boule dans le logo jaune (fractions de la signature : x, y, rayon) : corail en bas à droite,
       // rose en bas à gauche, rouge en haut à gauche — même ordre que la colonne des offres (rouge en haut)

@@ -1,50 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { offers, SITE } from '../../data/site.js';
+import OffersIndex from '../../components/OffersIndex.astro';
+import { offers } from '../../data/site.js';
 import { abs, localizePath } from '../../lib/seo.js';
 
 const lang = 'fr';
-
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Offres BrunierObadia',
-  itemListElement: offers.map((o, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    url: abs(`/offres/${o.slug}`),
-    name: o.fr.title,
-  })),
+  itemListElement: offers.map((o, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(localizePath(`/offres/${o.slug}`, lang)), name: o[lang].title })),
+};
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Accueil', item: abs(localizePath('/', lang)) },
+    { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Services' : 'Offres', item: abs(localizePath('/offres', lang)) },
+  ],
 };
 ---
-<Base lang={lang} path="/offres" title="Offres : direction artistique, brand transformation, AI Endorsement" description="Les trois offres de BrunierObadia, l'agence de Jean-Paul Brunier, ancien président de Leo Burnett France, et Jonas Obadia : direction artistique et identité, brand transformation, recommandation par les IA." jsonLd={[itemList]}>
-  <div class="wrap" style="padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(60px,8vw,120px)">
-    <div class="sec-head">
-      <div>
-        <span class="label" style="display:block;margin-bottom:8px">Expertises</span>
-        <h1>Nos trois offres</h1>
-      </div>
-      <span class="label">Du positionnement à l'exécution chirurgicale</span>
-    </div>
-    <p class="lead">Trois disciplines complémentaires pour concevoir et faire grandir des marques, portées par Jean-Paul Brunier, ancien président de Leo Burnett France, le directeur de création Jonas Obadia, Christophe Attelé et Tom Cottu.</p>
-
-    <div class="offers-list">
-      {offers.map((o) => (
-        <a class="offer-row" href={localizePath(`/offres/${o.slug}`, lang)}>
-          <h2>{o.fr.title}</h2>
-          <p>{o.fr.text}</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-      ))}
-    </div>
+<Base lang={lang} path="/offres" title="Offres : création, direction artistique et AI Endorsement" description="Deux offres : création et direction artistique (identité, campagnes, édition, sites, films) et AI Endorsement pour être recommandé par les IA. Agence de l'ex-président de Leo Burnett France." jsonLd={[itemList, breadcrumb]}>
+  <div class="wrap">
+    <OffersIndex lang={lang} />
   </div>
-
-  <section class="cta-band">
-    <div class="ghost" aria-hidden="true">
-      <span>brunier obadia · brunier obadia · brunier obadia ·&nbsp;</span>
-    </div>
-    <div class="wrap">
-      <a class="mail" href={`mailto:${SITE.emails[0]}`}>{SITE.emails[0]}</a>
-    </div>
-  </section>
 </Base>

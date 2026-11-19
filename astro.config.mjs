@@ -10,10 +10,12 @@ export default defineConfig({
   site: 'https://www.brunierobadia.com',
   trailingSlash: 'never',
   devToolbar: { enabled: false },
-  // Brand transformation a remplacé Performance digitale : l'ancienne adresse mène à la nouvelle offre
+  // anciennes offres retirées (Performance digitale, puis Brand transformation) : leurs adresses mènent à la page Offres
   redirects: {
-    '/offres/performance-digitale': '/offres/brand-transformation',
-    '/en/offres/performance-digitale': '/en/offres/brand-transformation',
+    '/offres/performance-digitale': '/offres',
+    '/en/offres/performance-digitale': '/en/offres',
+    '/offres/brand-transformation': '/offres',
+    '/en/offres/brand-transformation': '/en/offres',
   },
   build: { inlineStylesheets: 'always' },
   // NOMIN=1 : construction non compressée, pour lire les traces de performance

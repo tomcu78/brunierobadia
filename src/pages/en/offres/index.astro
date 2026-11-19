@@ -1,50 +1,27 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { offers, SITE } from '../../../data/site.js';
+import OffersIndex from '../../../components/OffersIndex.astro';
+import { offers } from '../../../data/site.js';
 import { abs, localizePath } from '../../../lib/seo.js';
 
 const lang = 'en';
-
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'BrunierObadia Services',
-  itemListElement: offers.map((o, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    url: abs(`/en/offres/${o.slug}`),
-    name: o.en.title,
-  })),
+  name: 'BrunierObadia services',
+  itemListElement: offers.map((o, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(localizePath(`/offres/${o.slug}`, lang)), name: o[lang].title })),
+};
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Accueil', item: abs(localizePath('/', lang)) },
+    { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Services' : 'Offres', item: abs(localizePath('/offres', lang)) },
+  ],
 };
 ---
-<Base lang={lang} path="/offres" title="Services: art direction, brand transformation, AI Endorsement" description="The three services of BrunierObadia, the agency of Jean-Paul Brunier, former president of Leo Burnett France, and Jonas Obadia: art direction and identity, brand transformation, AI recommendation." jsonLd={[itemList]}>
-  <div class="wrap" style="padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(60px,8vw,120px)">
-    <div class="sec-head">
-      <div>
-        <span class="label" style="display:block;margin-bottom:8px">Practices</span>
-        <h1>Our three services</h1>
-      </div>
-      <span class="label">From positioning to precision execution</span>
-    </div>
-    <p class="lead">Three complementary disciplines to build and grow brands, led by Jean-Paul Brunier, former president of Leo Burnett France, creative director Jonas Obadia, Christophe Attelé and Tom Cottu.</p>
-
-    <div class="offers-list">
-      {offers.map((o) => (
-        <a class="offer-row" href={localizePath(`/offres/${o.slug}`, lang)}>
-          <h2>{o.en.title}</h2>
-          <p>{o.en.text}</p>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-      ))}
-    </div>
+<Base lang={lang} path="/offres" title="Services: creation, art direction and AI Endorsement" description="Two offers: creation and art direction (identity, campaigns, publishing, websites, films) and AI Endorsement to get recommended by AI. Agency of the former head of Leo Burnett France." jsonLd={[itemList, breadcrumb]}>
+  <div class="wrap">
+    <OffersIndex lang={lang} />
   </div>
-
-  <section class="cta-band">
-    <div class="ghost" aria-hidden="true">
-      <span>brunier obadia · brunier obadia · brunier obadia ·&nbsp;</span>
-    </div>
-    <div class="wrap">
-      <a class="mail" href={`mailto:${SITE.emails[0]}`}>{SITE.emails[0]}</a>
-    </div>
-  </section>
 </Base>

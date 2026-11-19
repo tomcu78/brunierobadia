@@ -50,8 +50,8 @@ ErrorDocument 403 /404.html
   RewriteRule ^projects/rec4VaKRk1mH1VCA0/?$ https://www.brunierobadia.com/projets/micro-macro-cnrs [L,R=301]
   RewriteRule ^projects(/.*)?$ https://www.brunierobadia.com/projets [L,R=301]
 
-  # 3) Offre remplacée : Performance digitale -> Brand transformation
-  RewriteRule ^(en/)?offres/performance-digitale/?$ https://www.brunierobadia.com/$1offres/brand-transformation [L,R=301]
+  # 3) Offres retirées (Performance digitale, Brand transformation) -> page Offres
+  RewriteRule ^(en/)?offres/(performance-digitale|brand-transformation)/?$ https://www.brunierobadia.com/$1offres [L,R=301]
 
   # 4) Adresses propres : /index.html et /page/index.html renvoient vers /page
   RewriteCond %{THE_REQUEST} \s/+(.*?)/?index\.html[\s?] [NC]

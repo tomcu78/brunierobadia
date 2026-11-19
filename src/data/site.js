@@ -27,8 +27,8 @@ export const SITE = {
     url: 'https://www.ovhcloud.com',
   },
   tagline: {
-    fr: 'Agence de branding et brand transformation, Paris',
-    en: 'Branding and brand transformation agency, Paris',
+    fr: 'Agence de branding et de direction artistique, Paris',
+    en: 'Branding and art direction agency, Paris',
   },
   emails: ['jonasobadia@brunierobadia.com', 'jeanpaulbrunier@brunierobadia.com'],
   foundingDate: '2024',
@@ -120,51 +120,8 @@ export const offers = [
     ]
   },
   {
-    slug: 'brand-transformation',
-    code: 'DISCIPLINE // 02',
-    accent: '#ff8a00',
-    fr: {
-      title: 'Brand transformation',
-      text: 'BrunierObadia Brand Transformation, avec Christophe Attelé : positionnement, marque, conduite du changement.',
-      scope: 'Stratégie & Culture de Marque',
-      lead: 'Christophe Attelé & Jean-Paul Brunier',
-      deliverables: [
-        'Plateforme & Récit de marque singulier',
-        'Manifeste d’entreprise & Raison d’être',
-        'Ateliers ComEx & Direction générale',
-        'Playbook d’activation culturelle interne',
-        'Architecture de portefeuille & Offre',
-        'Baromètre d’adhésion & Gouvernance'
-      ],
-      steps: ['01. Immersion dirigeants & Parties prenantes', '02. Écriture du Brand Narrative', '03. Conduite du changement & Ralliement'],
-      standard: 'Pérennité stratégique garantie à 10 ans',
-    },
-    en: {
-      title: 'Brand Transformation',
-      text: 'BrunierObadia Brand Transformation, with Christophe Attelé: positioning, brand, change management.',
-      scope: 'Brand Strategy & Culture',
-      lead: 'Christophe Attelé & Jean-Paul Brunier',
-      deliverables: [
-        'Singular Brand Platform & Narrative',
-        'Corporate Manifesto & Purpose',
-        'Board & Executive Leadership Workshops',
-        'Internal Culture Activation Playbook',
-        'Portfolio Architecture & Offer Hierarchy',
-        'Stakeholder Alignment & Governance'
-      ],
-      steps: ['01. Leadership & Stakeholder Immersion', '02. Brand Narrative Authoring', '03. Change Management & Alignment'],
-      standard: '10-Year Guaranteed Strategic Resilience',
-    },
-    caseSlugs: [
-      'archistorm-refonte-mise-en-page-magazine',
-      'micro-macro-cnrs',
-      'museum-of-natural-history-london-life-s-journey',
-      'jeep-jeep-animaux'
-    ]
-  },
-  {
     slug: 'la-marque-dans-les-ia',
-    code: 'DISCIPLINE // 03',
+    code: 'DISCIPLINE // 02',
     accent: '#b800ff',
     fr: {
       title: 'AI Endorsement',

@@ -141,10 +141,10 @@ const inkRing = (() => {
   d += ` A${R.toFixed(1)} ${R.toFixed(1)} 0 1 1 ${(SPHERE.x + R).toFixed(1)} ${sy.toFixed(1)} A${R.toFixed(1)} ${R.toFixed(1)} 0 1 1 ${sx.toFixed(1)} ${sy.toFixed(1)}`;
   return d;
 })();
-// Boule de chaque projet = son offre (données des offres) : rouge = Création, rose = Brand transformation,
+// Boule de chaque projet = son offre (données des offres) : rouge = Création,
 // corail = AI Endorsement. Un projet cité par plusieurs offres va à la plus spécifique (la dernière de la liste).
 // Index des boules : 0 corail, 1 rose, 2 rouge.
-const BALL_OF_OFFER = { creation: 2, 'brand-transformation': 1, 'la-marque-dans-les-ia': 0 };
+const BALL_OF_OFFER = { creation: 2, 'la-marque-dans-les-ia': 0 };
 const ballOf = (slug) => {
   const hits = offers.filter((o) => o.slug in BALL_OF_OFFER && o.caseSlugs?.includes(slug));
   return hits.length ? BALL_OF_OFFER[hits[hits.length - 1].slug] : -1;
@@ -153,10 +153,8 @@ const ballOf = (slug) => {
 const MOVES = Array(slots.length).fill('orb'); // entrée en cercle, depuis la couleur de l'offre du projet
 // couleur et nom de l'offre de chaque projet (0 corail, 1 rose, 2 rouge ; -1 : aucune offre → bordeaux)
 const ORB_COLOR = ['#e73530', '#e20066', '#960003'];
-// libellé affiché (et lu par les IA) : le vrai métier du projet. Tous les projets de la sélection relèvent de la création,
-// sauf les repositionnements de marque. La chorégraphie des boules (BALL_OF_OFFER) n'en dépend pas.
-const TRANSFO_CASES = ['milleis-milleis-nouvelle-banque-privee'];
-const offerOf = (slug) => offers.find((o) => o.slug === (TRANSFO_CASES.includes(slug) ? 'brand-transformation' : 'creation'));
+// libellé affiché (et lu par les IA) : le vrai métier du projet. Tous les projets de la sélection relèvent de la création. La chorégraphie des boules (BALL_OF_OFFER) n'en dépend pas.
+const offerOf = () => offers.find((o) => o.slug === 'creation');
 // origine du cercle : un coin différent par carte
 const ORIGINS = [['0%', '100%'], ['100%', '0%'], ['100%', '100%'], ['0%', '0%']];
 const DEPTHS = [0.35, 0.95, 0.55, 1.25, 0.7, 0.45, 1.05, 0.8, 0.6, 0.9, 0.5];
@@ -184,8 +182,8 @@ const rowA = marquee.filter((_, i) => i % 2 === 0);
 const rowB = marquee.filter((_, i) => i % 2 === 1);
 
 const stats = about.stats.slice(0, 3);
-// offres présentées sur l'accueil : Création et AI Endorsement (Brand transformation reste sur les pages Offres et Studios)
-const HOME_OFFERS = offers.filter((o) => o.slug !== 'brand-transformation');
+// offres présentées sur l'accueil : Création et AI Endorsement
+const HOME_OFFERS = offers;
 const HOME_OFFER_TEXT = {
   'la-marque-dans-les-ia': {
     fr: { title: 'BrunierObadia AI Endorsement', text: "Ne soyez pas seulement trouvé par l'IA. Soyez recommandé. Nous mesurons ce que les IA disent de votre marque et nous la faisons passer de la mention à la recommandation, avec des preuves, pour des résultats." },

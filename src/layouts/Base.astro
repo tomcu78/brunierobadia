@@ -46,8 +46,8 @@ const org = {
   url: abs('/'),
   logo: abs('/assets/logo-480.png'),
   image: ogImage,
-  description: "BrunierObadia est une agence parisienne de branding, de direction artistique et de transformation de marque, qui aide aussi les marques à être recommandées par les IA. Elle a été fondée en 2024 par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia.",
-  slogan: 'Branding, création et brand transformation',
+  description: "BrunierObadia est une agence parisienne de branding et de direction artistique, qui aide aussi les marques à être recommandées par les IA. Elle a été fondée en 2024 par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia.",
+  slogan: 'Branding, création et direction artistique',
   legalName: SITE.legalName,
   foundingDate: SITE.foundingDate,
   email: SITE.emails,
@@ -65,16 +65,15 @@ const org = {
   knowsAbout: [
     'Branding', 'Identité visuelle', 'Direction artistique', 'Création de logo', 'Typographie',
     'Édition d’art et beaux livres', 'Scénographie', 'Photographie', 'Campagne publicitaire', 'Film publicitaire', 'Motion design 3D',
-    'Création de site web', 'Naming', 'Plateforme de marque', 'Brand transformation', 'Architecture de marque', 'Conduite du changement',
+    'Création de site web', 'Naming',
     'Generative Engine Optimization (GEO)', 'Visibilité des marques dans les IA'
   ],
-  // les trois offres, reliées aux pages qui les détaillent
+  // les deux offres, reliées aux pages qui les détaillent
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Offres BrunierObadia',
     itemListElement: [
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Création & direction artistique', url: abs('/offres/creation') } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Brand transformation', url: abs('/offres/brand-transformation') } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Endorsement : recommandation des marques par les IA', url: abs('/offres/la-marque-dans-les-ia') } }
     ]
   },
@@ -164,7 +163,6 @@ const org = {
       worksFor: { '@id': abs('/') + '#organization' },
       knowsAbout: ['Generative Engine Optimization (GEO)', 'Architectures LLM', 'Agents autonomes', 'Visibilité des marques dans les IA']
     },
-    { '@type': 'Person', '@id': abs('/studios') + '#christophe-attele', name: 'Christophe Attelé', jobTitle: 'Partner Brand Transformation' },
   ],
 };
 // Fiche de la page : qui l'édite, de quoi elle parle, quand elle a été mise à jour (fraîcheur lue par Google et les IA)
@@ -288,7 +286,6 @@ const website = {
             <p class="foot-col-title">{t.nav.offres}</p>
             <ul>
               <li><a href={localizePath('/offres/creation', lang)}>{lang === 'fr' ? 'Création' : 'Creation'}</a></li>
-              <li><a href={localizePath('/offres/brand-transformation', lang)}>Brand transformation</a></li>
               <li><a href={localizePath('/offres/la-marque-dans-les-ia', lang)}>AI Endorsement</a></li>
             </ul>
           </div>

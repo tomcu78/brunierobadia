@@ -1,4 +1,4 @@
-// Contenus éditoriaux riches et approfondis pour les 4 offres d'élite de BrunierObadia.
+// Contenus éditoriaux riches et approfondis pour les offres de BrunierObadia.
 // Volume ciblé : 600 à 900 mots par offre, optimisé pour la lisibilité humaine,
 // le référencement naturel haute intention (Comex, luxe, direction artistique) et l'ingestion par les LLMs.
 
@@ -45,53 +45,6 @@ export const offerDetails = {
         {
           title: '04. Trusted by Visionary Institutions and Houses',
           content: 'Our work is exemplified across landmark commissions: Balenciaga for their global retail summit, Hermès for fine horology art publications and podium scenography, the Musée des Arts Décoratifs (MAD Paris), the Al Thani Collection at Hôtel de la Marine, and iconic houses such as Aston Martin, Safilo Group, and Archistorm.'
-        }
-      ]
-    }
-  },
-
-  'brand-transformation': {
-    fr: {
-      headline: 'Alignement stratégique des dirigeants, récit fédérateur et transformation par la marque.',
-      intro: 'La marque n’est pas un simple logo : c’est l’actif le plus stratégique d’une entreprise, son gouvernail en période de mutation et le socle de sa cohésion humaine. BrunierObadia Brand Transformation, mené par Christophe Attelé et Jean-Paul Brunier, accompagne les comités de direction, conseils d’administration et directions générales pour transformer la marque en moteur vivant d’alignement et de croissance pérenne.',
-      sections: [
-        {
-          title: '01. Aligner la Vision du Comex avec la Réalité du Terrain',
-          content: 'Dans les grandes organisations comme dans les entreprises en forte accélération, le décalage entre la vision du comité de direction et le quotidien des équipes constitue le premier frein à l’exécution stratégique. Notre intervention comble ce fossé. Nous faisons émerger une conviction partagée au sommet et la traduisons en principes d’action concrets et inspirants pour l’ensemble des collaborateurs.'
-        },
-        {
-          title: '02. Les Étapes d’une Transformation de Marque Réussie',
-          content: 'Notre accompagnement stratégique s’articule autour de six chantiers structurants :\n\n• Diagnostic Narratif & Découverte de Singularité : Immersion auprès des dirigeants, des clients et des parties prenantes pour identifier la vérité fondamentale de l’entreprise.\n• Plateforme de Marque & Raison d’Être : Formalisation d’une vision pérenne à 10 ans, articulation de la mission d’entreprise et rédaction d’un manifeste fédérateur.\n• Récit d’Entreprise (Brand Narrative) : Écriture de l’histoire que l’entreprise raconte au monde, claire, différenciante et impossible à copier par la concurrence.\n• Ateliers Comex & Facilitation Stratégique : Sessions de travail confidentielles pour lever les arbitrages complexes, unifier les discours et engager la gouvernance.\n• Architecture de Portefeuille & Clarté d’Offre : Structuration des marques mères, filles et lignes de produits pour faciliter la lisibilité client et l’intégration de futures acquisitions.\n• Playbook Culturel & Conduite du Changement : Outils d’activation interne pour faire vivre la marque au quotidien dans les rituels de management, le recrutement et l’expérience client.'
-        },
-        {
-          title: '03. L’Expérience des Plus Grandes Gouvernances',
-          content: 'Jean-Paul Brunier a passé vingt-deux ans chez Publicis Groupe, dont il a présidé l’agence Leo Burnett France à partir de 2008, avant d’en devenir global client leader en 2018. Il conseille directions générales et comités exécutifs sur leur stratégie de marque. Christophe Attelé, ancien dirigeant d’entreprise, apporte sa pratique de la transformation des organisations.'
-        },
-        {
-          title: '04. Un Actif Pérenne et Protecteur de Valeur',
-          content: 'Une marque stratégiquement articulée protège les marges de l’entreprise, fidélise les meilleurs talents, valorise le capital lors des opérations de marché et renforce la résilience face aux crises.'
-        }
-      ]
-    },
-    en: {
-      headline: 'Boardroom strategic alignment, corporate narrative, and organization transformation through brand.',
-      intro: 'A brand is not merely an ornament: it is an organization’s most valuable intangible asset, its compass during structural shifts, and the living foundation of internal culture. BrunierObadia Brand Transformation, led by Christophe Attelé and Jean-Paul Brunier, partners with chairpersons, boards of directors, and executive leadership teams to position brand as the primary engine of organizational alignment and sustainable market power.',
-      sections: [
-        {
-          title: '01. Bridging Boardroom Vision and Operational Reality',
-          content: 'Across large corporations and rapid-growth ventures, the disconnect between executive vision and daily employee reality remains the greatest obstacle to strategic execution. Our advisory bridges this divide. We forge absolute consensus at the leadership level and translate it into clear, inspiring principles of action that galvanize entire workforces.'
-        },
-        {
-          title: '02. Core Workstreams of Brand Transformation',
-          content: 'Our strategic methodology unfolds across six decisive pillars:\n\n• Narrative Diagnostic & Singularity Discovery: Deep-dive interviews with executives, key clients, and stakeholders to uncover the organization’s foundational truth.\n• Brand Platform & Core Purpose: Codifying a 10-year strategic horizon, articulating corporate purpose, and crafting an authoritative corporate manifesto.\n• Unifying Corporate Narrative: Authoring the story the enterprise presents to the world—clear, compelling, and impossible for competitors to emulate.\n• Board & C-Suite Strategic Workshops: Confidential executive facilitation to resolve conflicting priorities and align leadership voice.\n• Portfolio Architecture & Offer Rationalization: Structuring parent brands, subsidiaries, and product lines to simplify customer journeys and facilitate future M&A integration.\n• Culture Activation Playbook & Change Management: Operational tools that embed brand values directly into management rituals, talent acquisition, and client service.'
-        },
-        {
-          title: '03. Decades of Boardroom Advisory Leadership',
-          content: 'Jean-Paul Brunier spent twenty-two years at Publicis Groupe, where he became president of Leo Burnett France in 2008 and global client leader in 2018. He advises chief executives and executive committees on brand strategy. Christophe Attelé, a former company executive, brings his practice of organisational transformation.'
-        },
-        {
-          title: '04. Building Resilient Enterprise Value',
-          content: 'A strategically fortified brand protects operating margins, attracts world-class leadership talent, commands premium valuation during liquidity events, and creates lasting corporate resilience.'
         }
       ]
     }
