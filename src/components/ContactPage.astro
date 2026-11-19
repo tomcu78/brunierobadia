@@ -1,6 +1,6 @@
 ---
-// Page Contact (FR / EN), dans la direction artistique de l'accueil : les deux associés en grand,
-// puis l'adresse, le téléphone et les offres entre filets.
+// Page Contact (FR / EN), dans la direction artistique de l'accueil : un formulaire (envoyé à tous les associés par
+// /contact.php, hébergement OVH), puis l'adresse, le téléphone et les offres entre filets.
 import { SITE, offers } from '../data/site.js';
 import { localizePath } from '../lib/seo.js';
 
@@ -9,12 +9,11 @@ const T = {
   fr: {
     kicker: 'Contact · Paris',
     title: 'Parlons de votre marque.',
-    lead: 'Un projet, une marque à construire, ou une question sur sa place dans les réponses des IA : écrivez directement aux associés.',
-    people: [
-      { name: 'Jonas Obadia', role: 'Directeur de création, associé fondateur', email: SITE.emails[0] },
-      { name: 'Jean-Paul Brunier', role: 'Stratège, associé fondateur', email: SITE.emails[1] },
-    ],
-    write: 'Écrire',
+    lead: 'Un projet, une marque à construire, ou une question sur sa place dans les réponses des IA : votre message arrive directement chez les associés.',
+    form: { k: 'Écrire aux associés', name: 'Nom', company: 'Société', email: 'E-mail', phone: 'Téléphone', subject: 'Sujet', message: 'Votre message', optional: 'facultatif', send: 'Envoyer le message', sending: 'Envoi…',
+      subjects: ['Création & direction artistique', 'AI Endorsement', 'Autre demande'],
+      to: 'Votre message est envoyé à Jonas Obadia, Jean-Paul Brunier et Tom Cottu. Vos coordonnées servent uniquement à vous répondre.',
+      ok: 'Merci, votre message a bien été envoyé aux associés.', ko: 'L’envoi a échoué. Appelez-nous au 01 89 71 33 00.' },
     address: 'Adresse',
     phone: 'Téléphone',
     offers: 'Nos offres',
@@ -22,12 +21,11 @@ const T = {
   en: {
     kicker: 'Contact · Paris',
     title: 'Let’s talk about your brand.',
-    lead: 'A project, a brand to build, or a question about its place in AI answers: write directly to the partners.',
-    people: [
-      { name: 'Jonas Obadia', role: 'Creative director, founding partner', email: SITE.emails[0] },
-      { name: 'Jean-Paul Brunier', role: 'Strategist, founding partner', email: SITE.emails[1] },
-    ],
-    write: 'Write',
+    lead: 'A project, a brand to build, or a question about its place in AI answers: your message goes straight to the partners.',
+    form: { k: 'Write to the partners', name: 'Name', company: 'Company', email: 'E-mail', phone: 'Phone', subject: 'Subject', message: 'Your message', optional: 'optional', send: 'Send message', sending: 'Sending…',
+      subjects: ['Creation & art direction', 'AI Endorsement', 'Other request'],
+      to: 'Your message is sent to Jonas Obadia, Jean-Paul Brunier and Tom Cottu. Your details are only used to reply to you.',
+      ok: 'Thank you, your message has been sent to the partners.', ko: 'Sending failed. Please call us at +33 1 89 71 33 00.' },
     address: 'Address',
     phone: 'Phone',
     offers: 'Our offers',
@@ -42,15 +40,27 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
   <p class="ct-lead">{T.lead}</p>
 </header>
 
-<section class="ct-people">
-  {T.people.map((p) => (
-    <a class="ct-person" href={`mailto:${p.email}?subject=${encodeURIComponent(lang === 'fr' ? 'Projet' : 'Project')}`}>
-      <span class="ct-role">{p.role}</span>
-      <b>{p.name}</b>
-      <span class="ct-mail">{p.email}</span>
-      <span class="ct-go">{T.write} <i class="arw arw--diag" aria-hidden="true"></i></span>
-    </a>
-  ))}
+<section class="ct-form-wrap" id="formulaire">
+  <p class="ct-k">{T.form.k}</p>
+  <form class="ct-form" action="/contact.php" method="post" data-contact>
+    <input type="hidden" name="lang" value={lang} />
+    <input type="hidden" name="t" value="" data-t />
+    <div class="ct-hp" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
+    <label class="ct-field"><span>{T.form.name}</span><input type="text" name="nom" required autocomplete="name" maxlength="120" /></label>
+    <label class="ct-field"><span>{T.form.company} <em>{T.form.optional}</em></span><input type="text" name="societe" autocomplete="organization" maxlength="160" /></label>
+    <label class="ct-field"><span>{T.form.email}</span><input type="email" name="email" required autocomplete="email" maxlength="200" /></label>
+    <label class="ct-field"><span>{T.form.phone} <em>{T.form.optional}</em></span><input type="tel" name="telephone" autocomplete="tel" maxlength="40" /></label>
+    <fieldset class="ct-field ct-field--full ct-subjects">
+      <legend>{T.form.subject}</legend>
+      {T.form.subjects.map((sj, i) => <label class="ct-chip"><input type="radio" name="sujet" value={sj} checked={i === 0} /><span>{sj}</span></label>)}
+    </fieldset>
+    <label class="ct-field ct-field--full"><span>{T.form.message}</span><textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+    <div class="ct-actions ct-field--full">
+      <p class="ct-to">{T.form.to}</p>
+      <button class="ct-send" type="submit" data-label={T.form.send} data-sending={T.form.sending}><span>{T.form.send}</span><i class="arw arw--right" aria-hidden="true"></i></button>
+    </div>
+    <p class="ct-status ct-field--full" role="status" aria-live="polite" data-status data-ok={T.form.ok} data-ko={T.form.ko}></p>
+  </form>
 </section>
 
 <section class="ct-info">
@@ -72,20 +82,66 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
   </div>
 </section>
 
+<script>
+  // envoi sans recharger la page (fetch) ; sans JavaScript, le formulaire s'envoie normalement et /contact.php redirige
+  const initContact = () => {
+    const f = document.querySelector('[data-contact]');
+    if (!f || f.dataset.ready) return;
+    f.dataset.ready = '1';
+    const st = f.querySelector('[data-status]'), btn = f.querySelector('.ct-send'), lbl = btn.querySelector('span');
+    f.querySelector('[data-t]').value = String(Date.now());
+    const q = new URLSearchParams(location.search);
+    if (q.has('envoye')) { st.textContent = st.dataset.ok; st.className = 'ct-status ct-field--full is-ok'; }
+    if (q.has('erreur')) { st.textContent = st.dataset.ko; st.className = 'ct-status ct-field--full is-ko'; }
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true; lbl.textContent = btn.dataset.sending; st.textContent = ''; st.className = 'ct-status ct-field--full';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => null);
+        if (r.ok && j && j.ok) { f.reset(); st.textContent = j.message || st.dataset.ok; st.classList.add('is-ok'); }
+        else { st.textContent = (j && j.message) || st.dataset.ko; st.classList.add('is-ko'); }
+      } catch { st.textContent = st.dataset.ko; st.classList.add('is-ko'); }
+      btn.disabled = false; lbl.textContent = btn.dataset.label;
+    });
+  };
+  document.addEventListener('astro:page-load', initContact);
+</script>
+
 <style>
-  section.ct-people, section.ct-info { border: 0; font-family: var(--sans); }
+  section.ct-form-wrap { border: 0; font-family: var(--sans); padding: clamp(24px, 3vw, 48px) 0 clamp(80px, 8vw, 130px) !important; }
+  .ct-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); margin-top: 14px; border-top: 1px solid var(--ink); }
+  .ct-field { display: grid; gap: 10px; padding: 22px 0 14px; border: 0; border-bottom: 1px solid var(--line); margin: 0; min-width: 0; }
+  .ct-field--full { grid-column: 1 / -1; }
+  .ct-field > span, .ct-field legend { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 0; }
+  .ct-field em { font-style: normal; opacity: 0.6; text-transform: none; letter-spacing: 0.04em; }
+  .ct-field input, .ct-field textarea { width: 100%; border: 0; padding: 4px 0 6px; background: transparent; font-family: var(--sans); font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.02em; color: var(--ink); outline: none; border-radius: 0; }
+  .ct-field textarea { resize: vertical; min-height: 140px; line-height: 1.45; }
+  .ct-field:focus-within { border-bottom-color: var(--bordeaux); }
+  .ct-field:focus-within > span, .ct-field:focus-within legend { color: var(--bordeaux); }
+  .ct-subjects { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ct-subjects legend { margin-bottom: 12px; float: left; width: 100%; }
+  .ct-chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .ct-chip span { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); font-size: 15px; letter-spacing: -0.01em; cursor: pointer; transition: border-color 200ms ease, background 200ms ease, color 200ms ease; }
+  .ct-chip input:checked + span { background: var(--bordeaux); border-color: var(--bordeaux); color: #fff; }
+  .ct-chip input:focus-visible + span { outline: 2px solid var(--bordeaux); outline-offset: 2px; }
+  .ct-actions { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 28px; }
+  .ct-to { margin: 0; max-width: 52ch; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .ct-send { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 240px; height: 52px; padding: 0 22px; border: 0; background: var(--bordeaux); color: #fff; font-family: var(--sans-a); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 220ms ease; }
+  .ct-send .arw { width: 17px; transition: transform 220ms ease; }
+  .ct-send:hover { background: #a43636; }
+  .ct-send:hover .arw { transform: translateX(3px); }
+  .ct-send:disabled { opacity: 0.6; cursor: wait; }
+  .ct-status { margin: 18px 0 0; min-height: 1.4em; font-size: 15px; }
+  .ct-status.is-ok { color: #1f7a3d; }
+  .ct-status.is-ko { color: var(--bordeaux); }
+  .ct-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 800px) { .ct-form { grid-template-columns: minmax(0, 1fr); } .ct-send { width: 100%; } }
+
+  section.ct-info { border: 0; font-family: var(--sans); }
   .ct-hero h1 { font-family: var(--sans); font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.4rem); letter-spacing: -0.05em; line-height: 0.95; margin: 14px 0 0; }
   .ct-lead { margin: 26px 0 0 !important; max-width: 56ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; }
 
-  .ct-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 96px); padding: clamp(24px, 3vw, 48px) 0 clamp(80px, 8vw, 130px) !important; }
-  .ct-person { display: grid; gap: 14px; padding-top: 22px; border-top: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
-  .ct-role { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .ct-person b { font-weight: 400; font-size: clamp(32px, 3.2vw, 48px); letter-spacing: -0.045em; line-height: 1; }
-  .ct-mail { justify-self: start; font-size: clamp(15px, 1.2vw, 18px); letter-spacing: -0.02em; border-bottom: 1px solid #ff4a4a; padding-bottom: 2px; }
-  .ct-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-family: var(--sans-a); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .ct-go .arw { width: 15px; transition: transform 220ms cubic-bezier(.16, 1, .3, 1); }
-  .ct-person:hover .ct-go .arw { transform: translate(3px, -3px); }
-  .ct-person:hover b { color: var(--bordeaux); }
 
   .ct-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: clamp(24px, 3vw, 48px); }
   .ct-info > div { padding: 26px 28px 30px 0; border-right: 1px solid var(--line); }
@@ -101,7 +157,7 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
   .ct-info li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
   @media (max-width: 800px) {
-    .ct-people, .ct-info { grid-template-columns: 1fr; }
+    .ct-info { grid-template-columns: 1fr; }
     .ct-info > div, .ct-info > div + div { padding: 22px 0; border-right: 0; }
     .ct-info > div + div { border-top: 1px solid var(--line); }
   }

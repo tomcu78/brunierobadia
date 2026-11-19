@@ -25,7 +25,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 // découpe en lignes masquées, avec de la marge sous chaque cache : sans elle, le masque coupe les jambages (g, q, p, y)
 const splitLines = (el) => {
   const st = SplitText.create(el, { type: 'lines', mask: 'lines' });
-  (st.masks || []).forEach((m) => { m.style.paddingBottom = '0.2em'; m.style.marginBottom = '-0.2em'; });
+  (st.masks || []).forEach((m) => { m.style.paddingBottom = '0.32em'; m.style.marginBottom = '-0.32em'; });
   return st;
 };
 

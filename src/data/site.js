@@ -42,9 +42,9 @@ export const about = {
   fr: "Nous sommes une agence agile, indépendante et pleine d'expérience. BrunierObadia réunit un stratège et un créatif : Jean-Paul Brunier (ancien président de Leo Burnett France, vingt-deux ans chez Publicis Groupe) et le directeur de création Jonas Obadia. Nous maîtrisons toutes les disciplines de la communication créative et décloisonnons les compétences, avec notre pôle complémentaire BrunierObadia AI Endorsement (avec Tom Cottu).",
   en: "We are an agile, independent, and deeply experienced agency. BrunierObadia brings together a strategist and a creative: Jean-Paul Brunier (former president of Leo Burnett France, twenty-two years at Publicis Groupe) and creative director Jonas Obadia. We master every discipline of creative communication, complemented by BrunierObadia AI Endorsement (with Tom Cottu).",
   stats: [
-    // chiffres vérifiables : 147 = marques listées sur la page Clients ; 50 = expérience cumulée des associés
+    // chiffres vérifiables : 146 = marques listées sur la page Clients ; 50 = expérience cumulée des associés
     { value: '50', label: { fr: "ans d'expérience cumulée", en: 'years of combined experience' } },
-    { value: '147', label: { fr: 'marques accompagnées', en: 'brands served' } },
+    { value: '146', label: { fr: 'marques accompagnées', en: 'brands served' } },
     { value: '21', label: { fr: 'secteurs', en: 'sectors' } },
     { value: '3', label: { fr: 'métiers', en: 'disciplines' } },
   ],
@@ -64,7 +64,7 @@ export const clients = [
   { fr: 'ENSEIGNEMENT', en: 'EDUCATION', brands: ['E-ARTSUP', 'IONIS EDUCATION GROUP', 'EPITECH', 'EPITECH DIGITAL SCHOOL'] },
   { fr: 'TÉLÉCOMMUNICATIONS', en: 'TELECOMMUNICATIONS', brands: ['ALTICE', 'SFR', 'NUMERICABLE', 'CISCO'] },
   { fr: 'JEUX', en: 'GAMBLING', brands: ['PMU', 'FRANÇAISE DES JEUX', 'BETFAIR'] },
-  { fr: 'SPORTS', en: 'SPORTS', brands: ['PSG', 'FÉDÉRATION FRANÇAISE DE RUGBY', 'NIKE', 'ADIDAS', 'OLYMPIQUE LYONNAIS', 'OL GROUPE', 'JORDAN', 'GO SPORT'] },
+  { fr: 'SPORTS', en: 'SPORTS', brands: ['PSG', 'FÉDÉRATION FRANÇAISE DE RUGBY', 'NIKE', 'ADIDAS', 'OLYMPIQUE LYONNAIS', 'JORDAN', 'GO SPORT'] },
   { fr: 'JOAILLERIE', en: 'JEWELRY', brands: ['PIAGET', 'CARTIER', 'BULGARI', 'CHAUMET', 'JAEGER-LECOULTRE'] },
   { fr: 'LUXE', en: 'LUXURY', brands: ['DIOR', 'HERMÈS', 'BALENCIAGA', 'BARBARA BUI', 'CHANEL', 'GIVENCHY', 'MAISON ULLENS'] },
   { fr: 'CULTURE / RECHERCHE', en: 'CULTURE / RESEARCH', brands: ['CNRS', 'NATURAL HISTORY MUSEUM', 'CENTRE POMPIDOU', 'AL THANI COLLECTION'] },

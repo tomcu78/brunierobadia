@@ -54,7 +54,7 @@ export const JP = {
         ['Fondation Mimi Ullens', '« Ne serait-ce qu’une seconde », Cannes Lions 2014', '/projets/ullens-foundation-if-only-for-a-second'],
         ['Sanofi', 'Global client leader, Publicis Groupe (CB News, 2018)'],
       ],
-      allBrands: 'Les 147 marques accompagnées par les associés',
+      allBrands: 'Les 146 marques accompagnées par les associés',
       faqTitle: 'Questions fréquentes',
       faq: [
         ['Qui est Jean-Paul Brunier ?', 'Un publicitaire français, ancien président de Leo Burnett France (à partir de 2008) et dirigeant chez Publicis Groupe de 2000 à 2022. Il a co-fondé l’agence BrunierObadia à Paris en 2024.'],
@@ -120,7 +120,7 @@ export const JP = {
         ['Mimi Ullens Foundation', '“If only for a second”, Cannes Lions 2014', '/projets/ullens-foundation-if-only-for-a-second'],
         ['Sanofi', 'Global client leader, Publicis Groupe (CB News, 2018)'],
       ],
-      allBrands: 'All 147 brands served by the partners',
+      allBrands: 'All 146 brands served by the partners',
       faqTitle: 'Frequently asked questions',
       faq: [
         ['Who is Jean-Paul Brunier?', 'A French advertising executive, former president of Leo Burnett France (from 2008) and a Publicis Groupe executive from 2000 to 2022. He co-founded the BrunierObadia agency in Paris in 2024.'],

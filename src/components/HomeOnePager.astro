@@ -178,8 +178,19 @@ const marquee = await Promise.all(ranked.map(async (b) => {
   } catch {}
   return { name: b, src: lg.src, dark: !!lg.dark, lh, w, h };
 }));
-const rowA = marquee.filter((_, i) => i % 2 === 0);
-const rowB = marquee.filter((_, i) => i % 2 === 1);
+// trois rangées : réparties dans l'ordre (les plus grandes marques en tête de chaque rangée), puis, dans chaque
+// rangée, deux marques du même secteur ne se suivent jamais (mélange : pas deux médias ou deux banques côte à côte)
+const sectorOf = (b) => clients.find((c) => c.brands.includes(b))?.fr || '';
+const mix = (row) => {
+  const left = [...row], out = [];
+  while (left.length) {
+    const prev = out[out.length - 1];
+    const k = left.findIndex((b) => !prev || sectorOf(b.name) !== sectorOf(prev.name));
+    out.push(left.splice(k < 0 ? 0 : k, 1)[0]);
+  }
+  return out;
+};
+const rows = [0, 1, 2].map((r) => mix(marquee.filter((_, i) => i % 3 === r)));
 
 const stats = about.stats.slice(0, 3);
 const HOME_OFFER_TEXT = {
@@ -241,11 +252,6 @@ const HOME_ROWS = [
       <div class="op-stage" data-stage>
       <div class="op-cam" data-cam>
       <div class="op-collage" data-collage style={`--ch:${(collageBottom + 30).toFixed(1)}`}>
-        <svg class="op-ink" data-ink viewBox={`0 0 1440 ${collageH}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          {inkSegs.map((d) => <path d={d} />)}
-          <path class="op-ink-ring" d={inkRing} />
-        </svg>
-        <div class="op-globe" data-globe aria-hidden="true" style={`--gx:${SPHERE.x};--gy:${SPHERE.y};--gr:${SPHERE.r}`}></div>
         {collage.map((s, i) => (
           <div class={`op-slot mv-${MOVES[i]} cap-${s.cap}${i >= 6 ? ' op-slot--more' : ''}`} data-slot data-ball={ballOf(s.p.slug)} style={`--x:${s.x};--y:${s.y};--w:${s.w};--h:${s.h};--bg:${s.bg};--i:${i};--d:${DEPTHS[i]};--sp:${SPEEDS[i]};--k:${s.k ?? i};--rd:${i % 2 ? -1 : 1};--orb:${ballOf(s.p.slug) >= 0 ? ORB_COLOR[ballOf(s.p.slug)] : '#510000'};--ox:${ORIGINS[i % 4][0]};--oy:${ORIGINS[i % 4][1]}`}>
           <a
@@ -332,20 +338,15 @@ const HOME_ROWS = [
   <!-- MARQUES & MAISONS -->
   <section class="op-clients">
     <h2 class="op-h2" data-reveal>{T.clients}</h2>
-    <div class="op-marquee">
-      <div class="op-track">
-        {[...rowA, ...rowA].map((b, i) => (
-          <span class="op-logo" title={b.name} style={`--lh:${b.lh}`}><img src={b.src} alt={i < rowA.length ? b.name : ''} class={b.dark ? 'is-light' : ''} width={b.w} height={b.h} style={`aspect-ratio:${b.w}/${b.h}`} loading="lazy" decoding="async" /></span>
-        ))}
+    {rows.map((row, r) => (
+      <div class={`op-marquee op-marquee--${'abc'[r]}`}>
+        <div class="op-track">
+          {[...row, ...row].map((b, i) => (
+            <span class="op-logo" title={b.name} style={`--lh:${b.lh}`}><img src={b.src} alt={i < row.length ? b.name : ''} class={b.dark ? 'is-light' : ''} width={b.w} height={b.h} style={`aspect-ratio:${b.w}/${b.h}`} loading="lazy" decoding="async" /></span>
+          ))}
+        </div>
       </div>
-    </div>
-    <div class="op-marquee op-marquee--b">
-      <div class="op-track">
-        {[...rowB, ...rowB].map((b, i) => (
-          <span class="op-logo" title={b.name} style={`--lh:${b.lh}`}><img src={b.src} alt={i < rowB.length ? b.name : ''} class={b.dark ? 'is-light' : ''} width={b.w} height={b.h} style={`aspect-ratio:${b.w}/${b.h}`} loading="lazy" decoding="async" /></span>
-        ))}
-      </div>
-    </div>
+    ))}
   </section>
 
   <!-- NOS TROIS OFFRES -->
@@ -1254,11 +1255,13 @@ const HOME_ROWS = [
   .op-clients { padding-top: calc(35.5 * var(--u)) !important; color: var(--ink); }
   .op-clients .op-h2 { margin-bottom: calc(60 * var(--u)); }
   .op-marquee { overflow: hidden; height: calc(46 * var(--u)); min-height: 40px; }
-  .op-marquee--b { margin-top: calc(46 * var(--u)); margin-bottom: calc(111 * var(--u)); }
+  .op-marquee--b, .op-marquee--c { margin-top: calc(40 * var(--u)); }
+  .op-marquee--c { margin-bottom: calc(111 * var(--u)); }
   /* l'écart est une marge à droite de chaque logo (pas un gap) : la bande vaut exactement deux fois la série,
      le recul de 50 % retombe pile sur le début de la copie, sans saut à chaque tour */
   .op-track { display: flex; align-items: center; width: max-content; height: 100%; animation: op-scroll 240s linear infinite; }
-  .op-marquee--b .op-track { animation-duration: 260s; } /* même sens que la 1re rangée : les grandes marques arrivent d'abord */
+  .op-marquee--b .op-track { animation-duration: 260s; }
+  .op-marquee--c .op-track { animation-duration: 225s; } /* même sens que la 1re rangée : les grandes marques arrivent d'abord */
   .op-track { will-change: transform; }
   .op-logo { flex: none; height: 100%; margin-right: calc(110 * var(--u)); display: flex; align-items: center; font-family: var(--mono); font-size: max(10px, calc(12 * var(--u))); letter-spacing: 0.12em; color: var(--muted); }
   /* hauteur optique propre à chaque logo (--lh, calculée au build) : surfaces visuelles équivalentes */
@@ -1581,7 +1584,7 @@ const HOME_ROWS = [
     .op-clients { padding: 44px 0 !important; }
     .op-clients .op-h2 { margin-bottom: 24px; padding: 0 16px; font-size: 24px; }
     .op-marquee { height: 40px; }
-    .op-marquee--b { margin-top: 20px; padding: 0; }
+    .op-marquee--b, .op-marquee--c { margin-top: 20px; padding: 0; }
     .op-logo { margin-right: 36px; }
     .op-logo { font-size: 11px; }
     .op-logo img { height: calc(var(--lh, 24) * 0.78px); min-height: 12px; max-height: none; width: auto; max-width: none; }

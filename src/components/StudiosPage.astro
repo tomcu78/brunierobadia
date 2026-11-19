@@ -5,8 +5,7 @@
 //  3. Jean-Paul Brunier, sur bande bordeaux : portrait, biographie, parcours daté, tribunes (faits sourcés, voir
 //     05_Equipe/02_Jean-Paul-Brunier_presence-web.md) ;
 //  4. Jonas Obadia : biographie et projets signature ;
-//  4. Jonas Obadia, présenté comme Jean-Paul (portrait, texte, détail) ;
-//  5. Tom Cottu, associé : un bloc plus compact, sous les deux fondateurs ;
+//  4 et 5. Jonas Obadia et Tom Cottu, côte à côte sous Jean-Paul (texte, projets ou outils) ;
 //  6. la méthode.
 // Chaque personne porte un identifiant (#jean-paul-brunier…) repris par les données structurées du site.
 import { localizePath } from '../lib/seo.js';
@@ -195,50 +194,33 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   </div>
 </section>
 
-<!-- Jonas Obadia -->
-<section class="st-person" id="jonas-obadia" data-st-reveal>
-  <figure class="st-photo st-photo--card"><img src="/equipe/jonas-obadia.webp" alt="Jonas Obadia Studio, Art Direction" width="450" height="450" loading="lazy" decoding="async" /></figure>
-  <div class="st-person-copy">
+<!-- Jonas Obadia et Tom Cottu : côte à côte, à égalité, sous Jean-Paul -->
+<section class="st-duo" data-st-reveal>
+  <article class="st-mate" id="jonas-obadia">
     <p class="st-kicker">{T.jonas.kicker}</p>
-    <h2 class="st-name">{T.jonas.name}</h2>
+    <h2 class="st-mate-name">{T.jonas.name}</h2>
     <p class="st-role">{T.jonas.role}</p>
-    <div class="st-bio">{T.jonas.bio.map((b) => <p>{b}</p>)}</div>
+    <div class="st-mate-bio">{T.jonas.bio.map((b) => <p>{b}</p>)}</div>
     <p class="st-focus">{T.jonas.focus}</p>
-  </div>
-  <div class="st-person-extra">
-    <div class="st-works">
-      <p class="st-kicker">{T.jonas.worksTitle}</p>
-      <ul>
-        {WORKS.map((p, i) => (
-          <li style={`--i:${i}`}>
-            <a href={localizePath(`/projets/${p.slug}`, lang)}>
-              <span class="st-work-media"><img src={p.image.replace('.webp', '-800w.webp')} alt={`${p.client} – ${nameOf(p)}`} width="800" height="533" loading="lazy" decoding="async" /></span>
-              <span class="st-work-client">{p.client}</span>
-              <span class="st-work-name">{nameOf(p)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- Tom Cottu : associé, présenté plus discrètement que les deux fondateurs -->
-<section class="st-assoc" id="tom-cottu" data-st-reveal>
-  <p class="st-assoc-k">{T.tom.kicker}</p>
-  <div class="st-assoc-grid">
-    <figure class="st-assoc-photo"><img src="/equipe/tom-cottu.webp" alt="Portrait de Tom Cottu" width="800" height="800" loading="lazy" decoding="async" /></figure>
-    <div class="st-assoc-copy">
-      <h2>{T.tom.name}</h2>
-      <p class="st-role">{T.tom.role}</p>
-      <div class="st-assoc-bio">{T.tom.bio.map((b) => <p>{b}</p>)}</div>
-      <p class="st-focus">{T.tom.focus}</p>
-    </div>
-    <div class="st-assoc-tools">
-      <p class="st-assoc-k2">{T.tom.toolsTitle}</p>
-      <ul>{T.tom.tools.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul>
-    </div>
-  </div>
+    <p class="st-mate-k">{T.jonas.worksTitle}</p>
+    <ul class="st-mate-works">
+      {WORKS.map((p) => (
+        <li><a href={localizePath(`/projets/${p.slug}`, lang)}>
+          <img src={p.image.replace('.webp', '-800w.webp')} alt={`${p.client} – ${nameOf(p)}`} width="800" height="533" loading="lazy" decoding="async" />
+          <span>{p.client}</span>
+        </a></li>
+      ))}
+    </ul>
+  </article>
+  <article class="st-mate" id="tom-cottu">
+    <p class="st-kicker">{T.tom.kicker}</p>
+    <h2 class="st-mate-name">{T.tom.name}</h2>
+    <p class="st-role">{T.tom.role}</p>
+    <div class="st-mate-bio">{T.tom.bio.map((b) => <p>{b}</p>)}</div>
+    <p class="st-focus">{T.tom.focus}</p>
+    <p class="st-mate-k">{T.tom.toolsTitle}</p>
+    <ul class="st-mate-tools">{T.tom.tools.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul>
+  </article>
 </section>
 
 <!-- Méthode -->
@@ -247,6 +229,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   <ol>
     {T.method.map((m, i) => (
       <li style={`--i:${i}`}>
+        <img class="st-method-orb" src={`/brand/sphere-${['rose', 'corail', 'rouge'][i % 3]}-jour.webp`} alt="" width="120" height="120" loading="lazy" decoding="async" />
         <span class="st-num">{pad(i)}</span>
         <h3>{m.title}</h3>
         <p>{m.text}</p>
@@ -389,8 +372,28 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   .st-method ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
   .st-method li { padding: 24px clamp(20px, 2.4vw, 40px) 30px 0; }
   .st-method li + li { padding-left: clamp(20px, 2.4vw, 40px); border-left: 1px solid var(--line); }
-  .st-method h3 { font-family: var(--sans); font-weight: 400; font-size: clamp(20px, 1.7vw, 24px); letter-spacing: -0.05em; line-height: 1.1; margin: 0 0 10px; }
-  .st-method li p { margin: 0; max-width: 32ch; font-size: clamp(13px, 1vw, 15px); line-height: 1.4; color: #2b2b2b; }
+  .st-method h3 { font-family: var(--sans); font-weight: 400; font-size: clamp(26px, 2.4vw, 36px); letter-spacing: -0.05em; line-height: 1.05; margin: 0 0 14px; }
+  .st-method li p { margin: 0; max-width: 32ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: #2b2b2b; }
+  .st-method-orb { display: block; width: clamp(64px, 6vw, 92px); height: auto; margin: 6px 0 22px; }
+
+  /* Jonas et Tom, côte à côte sous Jean-Paul */
+  section.st-duo { border: 0; font-family: var(--sans); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vw, 112px); padding: clamp(100px, 10vw, 170px) 0 0 !important; }
+  .st-mate { border-top: 1px solid var(--ink); padding-top: 26px; scroll-margin-top: calc(var(--head-h) + 20px); }
+  .st-mate-name { margin: 0; font-family: var(--sans); font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); letter-spacing: -0.05em; line-height: 1; }
+  .st-mate .st-role { margin-top: 12px; }
+  .st-mate-bio p { margin: 16px 0 0; max-width: 54ch; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; color: #2b2b2b; }
+  .st-mate .st-focus { margin-top: 20px; }
+  .st-mate-k { margin: 36px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .st-mate-works { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+  .st-mate-works a { display: block; color: var(--ink); text-decoration: none; }
+  .st-mate-works img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #f2efeb; transition: opacity 300ms ease; }
+  .st-mate-works a:hover img { opacity: 0.85; }
+  .st-mate-works span { display: block; margin-top: 8px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .st-mate-tools { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .st-mate-tools li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .st-mate-tools b { display: block; font-weight: 500; font-size: clamp(17px, 1.3vw, 20px); letter-spacing: -0.03em; }
+  .st-mate-tools span { display: block; margin-top: 4px; font-size: clamp(14px, 1vw, 15px); line-height: 1.45; color: #2b2b2b; }
+  @media (max-width: 900px) { section.st-duo { grid-template-columns: minmax(0, 1fr); } }
 
   /* apparitions */
   .is-pending :is(.st-statement, .st-kicker, .st-title, .st-name, .st-role, .st-bio, .st-focus) { opacity: 0; translate: 0 22px; }
