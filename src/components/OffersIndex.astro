@@ -1,7 +1,8 @@
 ---
-// Page Offres (FR / EN) : deux offres côte à côte, à égalité, dans la direction artistique du site.
+// Page Offres (FR / EN) : deux offres en grands panneaux, comme deux affiches.
 //  1. bandeau bordeaux : ce que fait l'agence, en une phrase, et qui la porte ;
-//  2. les deux offres en colonnes : boule de l'offre, promesse, ce qu'elle comprend, preuves, accès à la page ;
+//  2. Création (fond blanc, mosaïque de projets) puis AI Endorsement (fond bordeaux, sa boule) : titre très grand,
+//     puis promesse, ce qu'elle comprend et preuves en colonnes courtes ;
 //  3. pourquoi elles se complètent ;
 //  4. contact (bandeau habituel).
 import { offers, projects, SITE } from '../data/site.js';
@@ -81,51 +82,62 @@ const CARDS = [
   <p class="ox-lead">{T.lead.split('Jean-Paul Brunier').map((part, i) => <>{i > 0 && <a class="ox-jp" href={L('/jean-paul-brunier')}>Jean-Paul Brunier</a>}{part}</>)}</p>
 </header>
 
-<div class="ox-list">
-  {CARDS.map((c) => (
-    <article class="ox-card">
-      <div class="ox-intro">
-        <div class="ox-top">
-          <span class="ox-num">{c.num}</span>
-          <img class="ox-orb" src={c.orb} alt="" width="120" height="120" loading="lazy" decoding="async" />
-        </div>
-        <h2><a href={L(`/offres/${c.slug}`)}>{offer(c.slug)?.[lang]?.title}</a></h2>
-        <p class="ox-led">{T.led} {c.led}</p>
-        <p class="ox-promise">{c.promise}</p>
-        {c.ladder && <p class="ox-free">{T.free}</p>}
-        <a class="ox-btn" href={L(`/offres/${c.slug}`)}><span>{T.more}</span><i class="arw arw--right" aria-hidden="true"></i></a>
-      </div>
+{(() => { const c = CARDS[0]; return (
+<section class="ox-panel ox-panel--light">
+  <div class="ox-head">
+    <span class="ox-num">{c.num}</span>
+    <span class="ox-led">{T.led} {c.led}</span>
+  </div>
+  <h2 class="ox-title"><a href={L(`/offres/${c.slug}`)}>{offer(c.slug)?.[lang]?.title}</a></h2>
+  <ul class="ox-mosaic">
+    {c.refs.map((p) => {
+      const img = p.image.replace('.jpg', '.webp').replace('.webp', '-800w.webp');
+      return (
+        <li><a href={L(`/projets/${p.slug}`)}>
+          <img src={img} alt={`${p.client} – ${en ? p.name_en : p.name_fr}`} width="800" height="533" loading="lazy" decoding="async" />
+          <span>{p.client}</span>
+        </a></li>
+      );
+    })}
+  </ul>
+  <div class="ox-cols">
+    <div>
+      <p class="ox-promise">{c.promise}</p>
+      <a class="ox-btn" href={L(`/offres/${c.slug}`)}><span>{T.more}</span><i class="arw arw--right" aria-hidden="true"></i></a>
+    </div>
+    <div>
+      <p class="ox-k">{T.includes}</p>
+      <ul class="ox-items">{c.items.map((it) => <li>{it}</li>)}</ul>
+    </div>
+  </div>
+</section>
+); })()}
 
-      <div class="ox-body">
-        <p class="ox-k">{T.includes}</p>
-        <ul class="ox-items">{c.items.map((it) => <li>{it}</li>)}</ul>
-
-        {c.refs && (
-          <>
-            <p class="ox-k">{T.refs}</p>
-            <ul class="ox-refs">
-              {c.refs.map((p) => {
-                const img = p.image.replace('.jpg', '.webp').replace('.webp', '-800w.webp');
-                return (
-                  <li><a href={L(`/projets/${p.slug}`)}>
-                    <img src={img} alt={`${p.client} – ${en ? p.name_en : p.name_fr}`} width="800" height="533" loading="lazy" decoding="async" />
-                    <span>{p.client}</span>
-                  </a></li>
-                );
-              })}
-            </ul>
-          </>
-        )}
-        {c.ladder && (
-          <>
-            <p class="ox-k">{T.steps}</p>
-            <ol class="ox-ladder">{c.ladder.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol>
-          </>
-        )}
-      </div>
-    </article>
-  ))}
-</div>
+{(() => { const c = CARDS[1]; return (
+<section class="ox-panel ox-panel--dark">
+  <img class="ox-orb" src={c.orb} alt="" width="560" height="560" loading="lazy" decoding="async" />
+  <div class="ox-head">
+    <span class="ox-num">{c.num}</span>
+    <span class="ox-led">{T.led} {c.led}</span>
+  </div>
+  <h2 class="ox-title"><a href={L(`/offres/${c.slug}`)}>{offer(c.slug)?.[lang]?.title}</a></h2>
+  <div class="ox-cols ox-cols--3">
+    <div>
+      <p class="ox-promise">{c.promise}</p>
+      <p class="ox-free">{T.free}</p>
+      <a class="ox-btn" href={L(`/offres/${c.slug}`)}><span>{T.more}</span><i class="arw arw--right" aria-hidden="true"></i></a>
+    </div>
+    <div>
+      <p class="ox-k">{T.includes}</p>
+      <ul class="ox-items">{c.items.map((it) => <li>{it}</li>)}</ul>
+    </div>
+    <div>
+      <p class="ox-k">{T.steps}</p>
+      <ol class="ox-ladder">{c.ladder.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol>
+    </div>
+  </div>
+</section>
+); })()}
 
 <section class="ox-together">
   <div>
@@ -144,42 +156,46 @@ const CARDS = [
   .ox-jp { color: inherit; text-decoration: none; }
   .ox-jp:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  /* les deux offres l'une sous l'autre : à gauche la présentation (elle reste à l'écran), à droite le détail */
-  .ox-list { border-top: 1px solid var(--ink); font-family: var(--sans); }
-  .ox-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 128px); padding: clamp(56px, 6vw, 104px) 0 clamp(72px, 8vw, 128px); }
-  .ox-card + .ox-card { border-top: 1px solid var(--line); }
-  .ox-intro { align-self: start; position: sticky; top: 112px; }
-  .ox-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .ox-num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
-  .ox-orb { width: clamp(80px, 7vw, 116px); height: auto; }
-  .ox-card h2 { margin: 22px 0 0; font-weight: 500; font-size: clamp(34px, 3.4vw, 54px); letter-spacing: -0.045em; line-height: 1; }
-  .ox-card h2 a { color: var(--ink); text-decoration: none; }
-  .ox-card h2 a:hover { color: var(--bordeaux); }
-  .ox-led { margin: 18px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1.6; }
-  .ox-promise { margin: 28px 0 0; max-width: 34ch; font-size: clamp(18px, 1.45vw, 22px); letter-spacing: -0.02em; line-height: 1.45; color: #2b2b2b; }
-  .ox-free { display: inline-block; margin: 26px 0 0; padding: 8px 14px; border: 1px solid var(--bordeaux); color: var(--bordeaux); font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
-  .ox-btn { display: flex; width: fit-content; align-items: center; justify-content: space-between; gap: 14px; min-width: 240px; height: 44px; margin-top: clamp(32px, 3vw, 44px); padding: 0 20px; border: 1px solid var(--ink); color: var(--ink); font-family: var(--sans-a); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 220ms ease, color 220ms ease; }
+  /* deux grands panneaux, comme deux affiches : Création sur blanc, AI Endorsement sur bordeaux (pleine largeur) */
+  .ox-panel { position: relative; padding: clamp(72px, 8vw, 136px) 0 clamp(80px, 9vw, 150px); font-family: var(--sans); border: 0; }
+  .ox-panel--light { border-top: 1px solid var(--ink); }
+  .ox-panel--dark { border-image: conic-gradient(var(--bordeaux) 0 0) fill 0 // 0 100vmax; color: #fff; isolation: isolate; overflow: clip; overflow-clip-margin: 100vmax; }
+  .ox-head { display: flex; flex-wrap: wrap; gap: 10px 28px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .ox-panel--dark .ox-head { color: rgba(255, 255, 255, 0.6); }
+  .ox-title { margin: clamp(20px, 2vw, 32px) 0 0; max-width: 13ch; font-weight: 500; font-size: clamp(48px, 7.4vw, 118px); letter-spacing: -0.055em; line-height: 0.9; }
+  .ox-title a { color: inherit; text-decoration: none; }
+  .ox-panel--light .ox-title a:hover { color: var(--bordeaux); }
+  .ox-panel--dark .ox-title a:hover { opacity: 0.8; }
+  .ox-orb { position: absolute; z-index: -1; right: 0; top: clamp(70px, 6vw, 96px); width: clamp(180px, 17vw, 260px); height: auto; mix-blend-mode: screen; pointer-events: none; }
+
+  .ox-mosaic { list-style: none; margin: clamp(48px, 5vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); }
+  .ox-mosaic a { display: block; color: var(--ink); text-decoration: none; }
+  .ox-mosaic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #f3f1ec; transition: opacity 300ms ease; }
+  .ox-mosaic a:hover img { opacity: 0.85; }
+  .ox-mosaic span { display: block; margin-top: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .ox-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); margin-top: clamp(56px, 6vw, 96px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--ink); }
+  .ox-cols--3 { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); border-top-color: rgba(255, 255, 255, 0.35); }
+  .ox-promise { margin: 0; max-width: 32ch; font-size: clamp(19px, 1.6vw, 24px); letter-spacing: -0.025em; line-height: 1.4; }
+  .ox-panel--light .ox-promise { color: #1f1f1f; }
+  .ox-k { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .ox-panel--dark .ox-k { color: rgba(255, 255, 255, 0.6); }
+  .ox-items, .ox-ladder { list-style: none; margin: 16px 0 0; padding: 0; }
+  .ox-items li { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: clamp(16px, 1.2vw, 18px); letter-spacing: -0.015em; line-height: 1.35; }
+  .ox-panel--dark .ox-items li, .ox-panel--dark .ox-ladder li { border-bottom-color: rgba(255, 255, 255, 0.18); }
+  .ox-ladder { counter-reset: step; }
+  .ox-ladder li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 12px; padding: 15px 0; border-bottom: 1px solid var(--line); counter-increment: step; }
+  .ox-ladder li::before { content: '0' counter(step); grid-row: span 2; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; padding-top: 5px; color: rgba(255, 255, 255, 0.6); }
+  .ox-ladder b { font-weight: 500; font-size: clamp(17px, 1.3vw, 20px); letter-spacing: -0.02em; }
+  .ox-ladder span { font-size: clamp(14px, 1vw, 16px); line-height: 1.4; color: rgba(255, 255, 255, 0.8); }
+  .ox-free { display: inline-block; margin: 24px 0 0; padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.6); font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .ox-btn { display: flex; width: fit-content; align-items: center; justify-content: space-between; gap: 14px; min-width: 240px; height: 46px; margin-top: clamp(32px, 3vw, 44px); padding: 0 20px; border: 1px solid currentColor; color: inherit; font-family: var(--sans-a); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 220ms ease, color 220ms ease; }
   .ox-btn .arw { width: 17px; transition: transform 220ms ease; }
-  .ox-btn:hover { background: var(--ink); color: #fff; }
+  .ox-panel--light .ox-btn:hover { background: var(--ink); color: #fff; }
+  .ox-panel--dark .ox-btn:hover { background: #fff; color: var(--bordeaux); }
   .ox-btn:hover .arw { transform: translateX(3px); }
 
-  .ox-body { padding-top: 6px; }
-  .ox-k { margin: clamp(48px, 4.5vw, 72px) 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .ox-body > .ox-k:first-child { margin-top: 0; }
-  .ox-items { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--ink); }
-  .ox-items li { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.3vw, 20px); letter-spacing: -0.02em; line-height: 1.35; }
-  .ox-refs { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.6vw, 24px); }
-  .ox-refs a { display: block; color: var(--ink); text-decoration: none; }
-  .ox-refs img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #f3f1ec; transition: opacity 300ms ease; }
-  .ox-refs a:hover img { opacity: 0.85; }
-  .ox-refs span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
-  .ox-ladder { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: step; border-top: 1px solid var(--ink); }
-  .ox-ladder li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); counter-increment: step; }
-  .ox-ladder li::before { content: '0' counter(step); grid-row: span 2; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--bordeaux); padding-top: 6px; }
-  .ox-ladder b { font-weight: 500; font-size: clamp(19px, 1.5vw, 23px); letter-spacing: -0.03em; }
-  .ox-ladder span { font-size: clamp(15px, 1.1vw, 17px); line-height: 1.45; color: #2b2b2b; }
-
-  .ox-together { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 128px); padding: clamp(80px, 9vw, 140px) 0 clamp(64px, 7vw, 112px) !important; border: 0; border-top: 1px solid var(--ink); font-family: var(--sans); }
+  .ox-together { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 128px); padding: clamp(80px, 9vw, 140px) 0 clamp(64px, 7vw, 112px) !important; border: 0; font-family: var(--sans); }
   .ox-together .ox-k { margin-top: 0; }
   .ox-together h2 { margin: 18px 0 0; max-width: 16ch; font-weight: 400; font-size: clamp(30px, 3vw, 46px); letter-spacing: -0.04em; line-height: 1.02; }
   .ox-together p:not(.ox-k) { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.3vw, 20px); letter-spacing: -0.01em; line-height: 1.6; color: #2b2b2b; }
@@ -188,10 +204,11 @@ const CARDS = [
   .ox-mail:hover { color: var(--bordeaux); border-color: var(--bordeaux); }
 
   @media (max-width: 900px) {
-    .ox-card, .ox-together { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-    .ox-card { padding: 48px 0 64px; }
-    .ox-intro { position: static; }
+    .ox-cols, .ox-cols--3, .ox-together { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .ox-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ox-head { flex-direction: column; gap: 8px; }
     .ox-together > div:last-child { padding-top: 0; }
     .ox-btn { width: 100%; }
+    .ox-orb { width: 200px; top: 24px; right: -40px; opacity: 0.7; }
   }
 </style>
