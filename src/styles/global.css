@@ -2175,3 +2175,11 @@ html.lenis, html.lenis body { height: auto; }
 .offer-detail-header-simple a.btn.btn-back:hover, .offer-detail-header-simple a.btn.btn-back:hover * { background-color: #fff; border-color: #fff; color: var(--bordeaux) !important; }
 .offer-detail-header-simple a.btn.btn-back:hover .ico { background-color: currentColor; }
 .btn.btn-back:hover .ico { transform: translateX(3px); }
+
+/* Pied de page, mobile : les liens légaux passent à la ligne au lieu de déborder de l'écran */
+@media (max-width: 820px) {
+  .site-foot .foot-bottom { letter-spacing: 0.12em; }
+  .foot-legal-links { flex-wrap: wrap; gap: 4px 18px; margin-left: -8px; }
+  .foot-legal-links > span[aria-hidden] { display: none; }
+  .site-foot .foot-legal-links a { letter-spacing: 0.1em; }
+}
