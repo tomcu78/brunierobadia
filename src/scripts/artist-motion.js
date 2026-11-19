@@ -186,7 +186,7 @@ export function initArtistMotion(root) {
         trio.to(d, { v: 1, duration: 1.1, ease: 'none', onUpdate: () => { trioT[i] = d.v; } }, i * 0.14);
       });
       ScrollTrigger.create({
-        trigger: studios, start: 'top 72%', end: 'bottom top',
+        trigger: studios, start: 'top 58%', end: 'bottom top',
         onEnter: () => trio.timeScale(1).play(),
         onEnterBack: () => trio.timeScale(1).play(),
         onLeaveBack: () => trio.timeScale(1.6).reverse(),
