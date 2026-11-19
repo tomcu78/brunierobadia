@@ -5,7 +5,8 @@
 //  3. Jean-Paul Brunier, sur bande bordeaux : portrait, biographie, parcours daté, tribunes (faits sourcés, voir
 //     05_Equipe/02_Jean-Paul-Brunier_presence-web.md) ;
 //  4. Jonas Obadia : biographie et projets signature ;
-//  4 et 5. Jonas Obadia, Tom Cottu : chacun présenté comme Jean-Paul (portrait, texte, détail) ;
+//  4. Jonas Obadia, présenté comme Jean-Paul (portrait, texte, détail) ;
+//  5. Tom Cottu, associé : un bloc plus compact, sous les deux fondateurs ;
 //  6. la méthode.
 // Chaque personne porte un identifiant (#jean-paul-brunier…) repris par les données structurées du site.
 import { localizePath } from '../lib/seo.js';
@@ -53,7 +54,7 @@ const T = {
       worksTitle: 'Projets signature',
     },
     tom: {
-      kicker: 'Partner · AI Endorsement',
+      kicker: 'Associé · AI Endorsement',
       name: 'Tom Cottu',
       role: 'Ingénieur IA, responsable d’AI Endorsement',
       bio: [
@@ -222,28 +223,20 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   </div>
 </section>
 
-<!-- Tom Cottu -->
-<section class="st-person" id="tom-cottu" data-st-reveal>
-  <figure class="st-photo"><img src="/equipe/tom-cottu.webp" alt="Portrait de Tom Cottu" width="800" height="800" loading="lazy" decoding="async" /></figure>
-  <div class="st-person-copy">
-    <p class="st-kicker">{T.tom.kicker}</p>
-    <h2 class="st-name">{T.tom.name}</h2>
-    <p class="st-role">{T.tom.role}</p>
-    <div class="st-bio">{T.tom.bio.map((b) => <p>{b}</p>)}</div>
-    <p class="st-focus">{T.tom.focus}</p>
-  </div>
-  <div class="st-person-extra">
-    <div class="st-tools">
-      <p class="st-kicker">{T.tom.toolsTitle}</p>
-      <ol>
-        {T.tom.tools.map(([n, d], i) => (
-          <li style={`--i:${i}`}>
-            <span class="st-num">{pad(i)}</span>
-            <h3>{n}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
+<!-- Tom Cottu : associé, présenté plus discrètement que les deux fondateurs -->
+<section class="st-assoc" id="tom-cottu" data-st-reveal>
+  <p class="st-assoc-k">{T.tom.kicker}</p>
+  <div class="st-assoc-grid">
+    <figure class="st-assoc-photo"><img src="/equipe/tom-cottu.webp" alt="Portrait de Tom Cottu" width="800" height="800" loading="lazy" decoding="async" /></figure>
+    <div class="st-assoc-copy">
+      <h2>{T.tom.name}</h2>
+      <p class="st-role">{T.tom.role}</p>
+      <div class="st-assoc-bio">{T.tom.bio.map((b) => <p>{b}</p>)}</div>
+      <p class="st-focus">{T.tom.focus}</p>
+    </div>
+    <div class="st-assoc-tools">
+      <p class="st-assoc-k2">{T.tom.toolsTitle}</p>
+      <ul>{T.tom.tools.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul>
     </div>
   </div>
 </section>
@@ -350,7 +343,27 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   .st-grid h3 { font-family: var(--sans); font-weight: 400; font-size: clamp(26px, 2.4vw, 36px); letter-spacing: -0.045em; line-height: 1; margin: 0; }
   .st-pbio { margin: 20px 0 0; max-width: 46ch; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: #2b2b2b; }
 
-  /* 5 bis. Tom Cottu */
+  /* 5 bis. Tom Cottu, associé : bloc compact (petit portrait, texte resserré, outils en liste courte) */
+  section.st-assoc { border: 0; font-family: var(--sans); position: relative; padding: clamp(90px, 9vw, 150px) 0 0 !important; scroll-margin-top: calc(var(--head-h) + 20px); }
+  .st-assoc-k { display: flex; align-items: center; gap: 18px; margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .st-assoc-k::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .st-assoc-grid { display: grid; grid-template-columns: clamp(110px, 10vw, 150px) minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 3.4vw, 56px); align-items: start; margin-top: clamp(28px, 3vw, 40px); }
+  .st-assoc-photo { margin: 0; aspect-ratio: 1; overflow: hidden; background: #f2efeb; }
+  .st-assoc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter 500ms ease; }
+  .st-assoc:hover .st-assoc-photo img { filter: none; }
+  .st-assoc-copy h2 { margin: 0; font-family: var(--sans); font-weight: 400; font-size: clamp(26px, 2.4vw, 36px); letter-spacing: -0.045em; line-height: 1; }
+  .st-assoc-copy .st-role { margin-top: 10px; }
+  .st-assoc-bio p { margin: 14px 0 0; max-width: 56ch; font-size: clamp(14px, 1.02vw, 15.5px); line-height: 1.55; color: #2b2b2b; }
+  .st-assoc-copy .st-focus { margin-top: 18px; }
+  .st-assoc-k2 { margin: 0; font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .st-assoc-tools ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .st-assoc-tools li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .st-assoc-tools b { display: block; font-weight: 500; font-size: clamp(16px, 1.2vw, 18px); letter-spacing: -0.03em; }
+  .st-assoc-tools span { display: block; margin-top: 4px; font-size: clamp(13px, 0.95vw, 14.5px); line-height: 1.45; color: #2b2b2b; }
+  @media (max-width: 900px) {
+    .st-assoc-grid { grid-template-columns: 96px minmax(0, 1fr); }
+    .st-assoc-tools { grid-column: 1 / -1; }
+  }
   section.st-tom { border: 0; font-family: var(--sans); position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 112px); align-items: start; padding: clamp(100px, 10vw, 170px) 0 0 !important; scroll-margin-top: calc(var(--head-h) + 20px); }
   .st-tools ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
   .st-tools li { display: grid; grid-template-columns: 3em minmax(0, 1fr); column-gap: 16px; padding: 22px 0 24px; border-bottom: 1px solid var(--line); }

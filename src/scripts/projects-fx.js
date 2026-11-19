@@ -46,7 +46,7 @@ export function initProjectsFx(collage) {
   const mk = (z) => {
     const c = document.createElement('canvas');
     c.setAttribute('aria-hidden', 'true');
-    c.style.cssText = `position:absolute;left:0;width:100%;pointer-events:none;z-index:${z}`;
+    c.style.cssText = `position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:${z};will-change:transform`;
     collage.appendChild(c);
     return c;
   };
@@ -185,7 +185,7 @@ export function initProjectsFx(collage) {
         cw = W;
         for (const c of [back, front]) { c.width = Math.round(W * DPR); c.height = Math.round(bandH * DPR); c.style.height = `${bandH}px`; }
       }
-      back.style.top = front.style.top = `${bandTop}px`;
+      back.style.transform = front.style.transform = `translateY(${bandTop}px)`; // déplacée par transform : aucun décalage de mise en page (CLS)
     }
     const oy = -bandTop;
 

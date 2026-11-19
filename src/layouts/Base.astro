@@ -195,6 +195,7 @@ const website = {
 <html lang={lang}>
 <head>
   <meta charset="utf-8" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/bo-grotesk/BOGroteskWide-Regular.woff2" crossorigin />
   {preloads.map((p) => <link rel="preload" as="image" href={p.href} media={p.media} imagesrcset={p.srcset} imagesizes={p.sizes} fetchpriority="high" />)}
   {isHome && (
     /* accueil : la boule rose du hero (le plus grand élément du premier écran) est demandée avant tout le reste */

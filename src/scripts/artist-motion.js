@@ -179,7 +179,10 @@ export function initArtistMotion(root) {
     const trioT = [0, 0, 0];
     if (studios) {
       riseLines(studios.querySelector('.op-studios-title'), studios, 'top 80%', 'top 45%');
-      riseLines(studios.querySelector('.op-studios-text'), studios.querySelector('.op-studios-text'), 'top 88%', 'top 60%', 0.1);
+      // le texte des Studios contient des liens (Jean-Paul Brunier) : pas de découpe en lignes, qui les cacherait aux
+      // lecteurs d'écran et aux agents IA (aria-hidden) ; il apparaît d'un bloc
+      const stText = studios.querySelector('.op-studios-text');
+      if (stText) gsap.from(stText, { y: 24, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: stText, start: 'top 88%', toggleActions: 'play none none reverse' } });
       // la rose (sans offre) arrive la première et attend à sa place dans le logo ; la rouge et la corail quittent
       // ensuite leurs offres pour la rejoindre et compléter le logo
       const play = (idx, start, dur) => {

@@ -17,7 +17,6 @@ const T = en
       kicker: 'Clients',
       title: 'Fifty years of creation with the greatest houses.',
       lead: 'From Hermès leather goods to Samsung electronics, from Aston Martin to the CNRS, Jean-Paul Brunier, Jonas Obadia and their partners have shaped the expression of the most demanding brands.',
-      stats: [[totalBrands, 'brands'], [clients.length, 'sectors'], [50, 'years of combined experience']],
       wall: 'Iconic houses',
       index: 'Our clients',
       indexText: 'A red dot marks a case study.',
@@ -32,7 +31,6 @@ const T = en
       kicker: 'Clients',
       title: 'Cinquante ans de création avec les plus grandes maisons.',
       lead: 'De la maroquinerie d’Hermès à l’électronique de Samsung, d’Aston Martin au CNRS, Jean-Paul Brunier, Jonas Obadia et leurs associés ont façonné l’expression des marques les plus exigeantes.',
-      stats: [[totalBrands, 'marques'], [clients.length, 'secteurs'], [50, 'ans d’expérience cumulée']],
       wall: 'Maisons emblématiques',
       index: 'Nos clients',
       indexText: 'Un point rouge signale une étude de cas.',
@@ -71,12 +69,6 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
     <h1>{T.title}</h1>
     <p class="cl-lead">{T.lead.split('Jean-Paul Brunier').map((part, i) => <>{i > 0 && <a class="cl-jp" href={localizePath('/jean-paul-brunier', lang)}>Jean-Paul Brunier</a>}{part}</>)}</p>
 </header>
-
-  <div class="cl-stats">
-    {T.stats.map(([v, l]) => (
-      <div><b>{v}</b><span>{l}</span></div>
-    ))}
-  </div>
 
   <section class="cl-sec" data-clients>
     <h2 class="cl-h2">{T.index} <sup>({totalBrands})</sup></h2>
@@ -138,21 +130,16 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
   </section>
 
 <style>
+  .cl-sec, .cl-end { font-family: var(--sans); }
   .cl-jp { color: inherit; text-decoration: none; }
   .cl-jp:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .cl-stats, .cl-sec, .cl-end { font-family: var(--sans); }
   section.cl-sec, section.cl-end { border: 0; }
   .cl-hero h1 { font-family: var(--sans); font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem); letter-spacing: -0.045em; line-height: 0.98; max-width: 16ch; margin: 14px 0 0; }
   .cl-lead { margin: 26px 0 0 !important; max-width: 56ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; }
 
   /* chiffres : même cadre que l'accueil */
-  .cl-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 1fr; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .cl-stats div { padding: 28px 28px 30px 0; border-right: 1px solid var(--line); }
-  .cl-stats div + div { padding-left: 28px; }
-  .cl-stats b { display: block; font-weight: 700; font-size: clamp(38px, 3.4vw, 49px); letter-spacing: -0.04em; line-height: 1; }
-  .cl-stats span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-  .cl-sec { padding-top: clamp(96px, 10vw, 160px) !important; }
+  .cl-sec { padding-top: clamp(24px, 3vw, 48px) !important; }
   .cl-h2 { font-family: var(--sans); font-weight: 400; text-align: center; font-size: clamp(19px, 1.6vw, 23px); letter-spacing: -0.051em; line-height: 1; margin: 0; }
   .cl-h2 sup { font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; vertical-align: top; margin-left: 2px; color: var(--muted); }
   .cl-note { text-align: center; margin: 14px 0 0; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
@@ -199,11 +186,8 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
 
   @media (max-width: 900px) {
     .cl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .cl-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
-    .cl-stats div { padding: 20px 10px 22px 0; }
-    .cl-stats div + div { padding-left: 12px; }
     .cl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .cl-grid li { padding: 0 12%; height: 84px; }
     .cl-grid img { max-height: 28px; }
