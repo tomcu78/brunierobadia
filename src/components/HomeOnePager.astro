@@ -202,7 +202,7 @@ const HOME_ROWS = [
     <div class="op-frame op-hero-in" data-hero>
       <img class="op-sphere op-sphere--corail" data-sphere="0.6" style="--s:0" src="/brand/sphere-corail-560.webp" srcset="/brand/sphere-corail-320.webp 320w, /brand/sphere-corail-400.webp 400w, /brand/sphere-corail-560.webp 560w, /brand/sphere-corail.webp 800w" sizes="(max-width: 820px) min(44vw, 200px), 17vw" alt="" width="640" height="640" />
       <picture><source type="image/avif" srcset="/brand/sphere-rose-320.avif 320w, /brand/sphere-rose-400.avif 400w, /brand/sphere-rose-560.avif 560w, /brand/sphere-rose-800.avif 800w" sizes="(max-width: 820px) min(44vw, 200px), 17vw" /><img class="op-sphere op-sphere--rose" data-sphere="1" style="--s:1" src="/brand/sphere-rose-560.webp" srcset="/brand/sphere-rose-320.webp 320w, /brand/sphere-rose-400.webp 400w, /brand/sphere-rose-560.webp 560w, /brand/sphere-rose.webp 800w" sizes="(max-width: 820px) min(44vw, 200px), 17vw" alt="" width="640" height="640" fetchpriority="high" /></picture>
-      <img class="op-sphere op-sphere--rouge" data-sphere="1.4" style="--s:2" src="/brand/sphere-rouge.svg" alt="" width="892" height="892" fetchpriority="low" />
+      <img class="op-sphere op-sphere--rouge" data-sphere="1.4" style="--s:2" src="/brand/sphere-rouge-raster.webp" alt="" width="800" height="800" fetchpriority="low" />
 
       <h1 class="op-title">
         <span class="op-title-a"><span style="--l:0">{T.h1a}</span></span>
@@ -454,55 +454,6 @@ const HOME_ROWS = [
     const hero = root?.querySelector('[data-hero]');
     let spheres = [...(root?.querySelectorAll('[data-sphere]') || [])].map((el) => ({ el, d: Number(el.dataset.sphere) || 1 }));
 
-    // Tracé de la sphère rouge : les 900 traits du vecteur Figma se dessinent, rendu final identique
-    const drawRouge = async () => {
-      const img = root?.querySelector('.op-sphere--rouge');
-      if (!img) return;
-      try {
-        const txt = await fetch(img.getAttribute('src')).then((r) => r.text());
-        const svg = document.importNode(new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement, true);
-        for (const { name, value } of [...img.attributes]) {
-          if (!['src', 'width', 'height', 'alt', 'fetchpriority', 'loading'].includes(name)) svg.setAttribute(name, value);
-        }
-        svg.setAttribute('aria-hidden', 'true');
-        svg.removeAttribute('width'); svg.removeAttribute('height');
-        // préparation HORS de la page, par lots qui rendent la main au navigateur : pas de longue tâche au chargement
-        // (avant : 900 traits insérés puis mesurés d'un bloc, chaque mesure forçant un calcul de mise en page)
-        const vb = svg.viewBox.baseVal;
-        const cx = vb.x + vb.width / 2, cy = vb.y + vb.height / 2;
-        const paths = [...svg.querySelectorAll('path')];
-        const yieldMain = () => new Promise((r) => (window.scheduler?.yield ? window.scheduler.yield().then(r) : setTimeout(r, 0)));
-        for (let k = 0; k < paths.length; k++) {
-          const p = paths[k];
-          const L = p.getTotalLength();
-          const m = p.getPointAtLength(L / 2);                         // milieu du trait : sa place autour du cercle
-          const ang = (Math.atan2(m.y - cy, m.x - cx) + Math.PI) / (Math.PI * 2);
-          p.style.strokeDasharray = `${L} ${L}`;
-          p.style.strokeDashoffset = String(L);
-          p.style.transition = `stroke-dashoffset 1500ms cubic-bezier(.65,0,.35,1) ${Math.round(500 + ang * 1300 + Math.random() * 350)}ms`;
-          if (k % 120 === 119) await yieldMain();
-        }
-        img.replaceWith(svg);
-        const entry = spheres.find((sp) => sp.el === img);
-        if (entry) entry.el = svg;
-        svg.classList.add('op-sphere--drawn');
-        requestAnimationFrame(() => requestAnimationFrame(() => paths.forEach((p) => { p.style.strokeDashoffset = '0'; })));
-        setTimeout(() => {
-          // tracé terminé : on remplace le SVG par l'image haute qualité du même vecteur (traits fins nets, sans grain)
-          const im = document.createElement('img');
-          for (const { name, value } of [...svg.attributes]) {
-            if (!['viewBox', 'xmlns', 'fill', 'aria-hidden', 'width', 'height'].includes(name)) im.setAttribute(name, value);
-          }
-          im.alt = ''; im.width = 800; im.height = 800; im.decoding = 'async';
-          im.src = '/brand/sphere-rouge-raster.webp';
-          const swap = () => { svg.replaceWith(im); const e2 = spheres.find((sp) => sp.el === svg); if (e2) e2.el = im; };
-          (im.decode ? im.decode() : Promise.resolve()).then(swap, swap);
-        }, 4000);
-      } catch {
-        img.classList.add('op-sphere--fallback');
-      }
-    };
-
     // Signature jaune flottante : visible après « Nos projets », mot en clair sur les fonds bordeaux
     const sig = root?.querySelector('[data-sig]');
     const projectsSec = root?.querySelector('.op-projects');
@@ -628,8 +579,7 @@ const HOME_ROWS = [
 
     const io = { disconnect() {} }; // révélation désormais pilotée par le défilement (voir tick)
 
-    if (reduce) { root?.querySelector('.op-sphere--rouge')?.classList.add('op-sphere--fallback'); cleanup = () => { io.disconnect(); dio.disconnect(); rio.disconnect(); sigRo.disconnect(); vio?.disconnect(); removeEventListener('scroll', updateSig); }; return; }
-    drawRouge();
+    if (reduce) { cleanup = () => { io.disconnect(); dio.disconnect(); rio.disconnect(); sigRo.disconnect(); vio?.disconnect(); removeEventListener('scroll', updateSig); }; return; }
     // Les sphères restent en image haute qualité : rendues en SVG, leurs traits ultra-fins deviennent un grain informe à l'écran.
     const stopFx = () => {};
 
@@ -1401,8 +1351,6 @@ const HOME_ROWS = [
   }
   .op.is-ready .op-sphere { opacity: 1; }
   .op-sphere { transform: scale(var(--ms, 1)); }
-  .op.is-ready .op-sphere--rouge:not(.op-sphere--drawn):not(.op-sphere--fallback) { opacity: 0; }
-  .op-sphere--drawn { opacity: 1; transition: none; overflow: visible; }
   @keyframes op-spin { to { rotate: 360deg; } }
 
   /* « Nos projets » : lettres qui montent une à une, vague au survol */
