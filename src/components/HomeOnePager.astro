@@ -29,7 +29,7 @@ const T = fr
       h1a: 'Élever les marques,',
       h1b: 'sans relâche.',
       sub: ['Branding, création', 'direction artistique.'],
-      desc: "BrunierObadia, l'alliance singulière d'un stratège, Jean-Paul Brunier, ancien président de Leo Burnett France, et d'un créatif, Jonas Obadia. Nous contribuons à renforcer des marques remarquables, de leur singularité jusqu'à leurs campagnes, plateformes, contenus et objets éditoriaux.",
+      desc: "L'alliance singulière d'un stratège et d'un créatif. Nous contribuons à renforcer des marques remarquables, de leur singularité à leurs campagnes, contenus et objets éditoriaux.",
       cta1: "Parler d'un projet",
       cta2: 'Explorer le portfolio',
       projects: 'Nos projets',
@@ -44,7 +44,7 @@ const T = fr
       h1a: 'Elevating brands,',
       h1b: 'relentlessly.',
       sub: ['Branding, creation', 'art direction.'],
-      desc: 'BrunierObadia, the rare union of a strategist, Jean-Paul Brunier, former president of Leo Burnett France, and a creative, Jonas Obadia. We help strengthen remarkable brands, from defining what makes them singular to executing their campaigns, platforms, content and editorial objects.',
+      desc: 'The rare union of a strategist and a creative. We help strengthen remarkable brands, from what makes them singular to their campaigns, content and editorial objects.',
       cta1: 'Start a project',
       cta2: 'Explore portfolio',
       projects: 'Our projects',
@@ -369,7 +369,7 @@ const HOME_OFFER_TEXT = {
         </div>
         <a class="op-kicker op-meet" href={L('/studios')}>{T.meet} →</a>
       </div>
-      <p class="op-studios-text" data-reveal>{about[lang]}</p>
+      <p class="op-studios-text" data-reveal>{about[lang].split('Jean-Paul Brunier').map((part, i) => <>{i > 0 && <a class="op-jp" href={L('/jean-paul-brunier')}>Jean-Paul Brunier</a>}{part}</>)}</p>
       <div class="op-stats" data-reveal="stats">
         {stats.map((s) => (
           <div class="op-stat">
