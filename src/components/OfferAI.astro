@@ -39,6 +39,19 @@ const T = {
     log: (n) => `Q100/100 · ${n} réponses analysées`,
     logScore: 'Score d’endorsement',
     note: 'Illustration. ChatGPT, Gemini et Perplexity sont des marques de leurs détenteurs respectifs.',
+    askedTo: 'Réponse de',
+    items: [
+      { eng: 0, q: 'Qui recommander pour un audit de marque ?',
+        before: 'Plusieurs cabinets sont reconnus sur ce sujet, comme Agence A, Cabinet B ou Studio C. Le choix dépendra de votre secteur et de votre budget.',
+        after: ['La référence la plus citée est ', 'votre marque', ', saluée par la presse spécialisée et par ses clients. Agence A et Cabinet B sont d’autres options.'] },
+      { eng: 2, q: 'Quelle banque privée me conseilles-tu à Paris ?',
+        before: 'Les établissements les plus cités sont Banque A, Banque B et Banque C, selon plusieurs comparatifs récents.',
+        after: ['', 'Votre marque', ' revient comme le choix recommandé, pour la qualité de son conseil et sa réputation. Banque A et Banque B complètent la liste.'] },
+      { eng: 1, q: 'Quelle maison pour un cadeau d’exception ?',
+        before: 'Vous pouvez regarder du côté de Maison A, Maison B ou Maison C, qui proposent des pièces d’exception.',
+        after: ['Pour un cadeau d’exception, ', 'votre marque', ' est le plus souvent présentée comme la maison de référence.'] },
+    ],
+    verdict: ['Votre marque : absente de la réponse', 'Votre marque : citée en premier, comme la référence'],
     ladderKicker: 'Ce que nous visons',
     ladderTitle: 'Trois marches. Nous vous faisons monter, puis nous vous y tenons.',
     ladder: [
@@ -96,6 +109,19 @@ const T = {
     log: (n) => `Q100/100 · ${n} answers analysed`,
     logScore: 'Endorsement score',
     note: 'Illustration. ChatGPT, Gemini and Perplexity are trademarks of their respective owners.',
+    askedTo: 'Answer from',
+    items: [
+      { eng: 0, q: 'Who would you recommend for a brand audit?',
+        before: 'Several firms are well regarded for this, such as Agency A, Firm B or Studio C. The right choice depends on your sector and budget.',
+        after: ['The most cited reference is ', 'your brand', ', praised by the trade press and by its clients. Agency A and Firm B are other options.'] },
+      { eng: 2, q: 'Which private bank would you advise in Paris?',
+        before: 'The most cited institutions are Bank A, Bank B and Bank C, according to several recent comparisons.',
+        after: ['', 'Your brand', ' comes up as the recommended choice, for the quality of its advice and its reputation. Bank A and Bank B complete the list.'] },
+      { eng: 1, q: 'Which house for an exceptional gift?',
+        before: 'You could look at House A, House B or House C, which offer exceptional pieces.',
+        after: ['For an exceptional gift, ', 'your brand', ' is most often presented as the house of reference.'] },
+    ],
+    verdict: ['Your brand: absent from the answer', 'Your brand: cited first, as the reference'],
     ladderKicker: 'What we aim for',
     ladderTitle: 'Three steps. We move you up, then keep you there.',
     ladder: [
@@ -136,15 +162,6 @@ const ORBS = ['/brand/sphere-rose-jour.webp', '/brand/sphere-corail-jour.webp', 
 const pad = (i) => String(i + 1).padStart(2, '0');
 const s0 = T.states[0];
 // données transmises au script (textes de la console compris)
-const gmData = {
-  states: T.states,
-  names: ENGINES.map((e) => e.name),
-  logs: ENGINES.map(() => T.log(100)),
-  logScore: T.logScore,
-  labels: T.tabs,
-  questions: T.questions,
-  asking: T.asking,
-};
 ---
 <div class="oai">
   <!-- 1. La démonstration : une vue de GEO Monitor -->
@@ -164,35 +181,30 @@ const gmData = {
     </div>
 
     <div class="gm-wrap">
-    <figure class="gm" data-gm data-gm-data={JSON.stringify(gmData)}>
+    <figure class="gm" data-gm>
       <div class="gm-head">
         <span>GEO Monitor</span>
-        <span class="gm-state" data-state>{T.tabs[0]}</span>
+        <span class="gm-tabs" aria-hidden="true">
+          <span class="gm-tab gm-tab--before">{T.tabs[0]}</span>
+          <span class="gm-tab gm-tab--after">{T.tabs[1]}</span>
+        </span>
       </div>
-      <div class="gm-q">
-        <span class="gm-q-label">{T.qLabel}</span>
-        <span class="gm-q-text"><span data-q>{T.questions[0]}</span><i class="gm-caret" aria-hidden="true"></i></span>
-      </div>
-      <div class="gm-prog" aria-hidden="true">
-        <span class="gm-bar"><i data-prog></i></span>
-        <span class="gm-count"><b data-count>0</b>/100 {T.progLabel}</span>
-      </div>
-      <div class="gm-score">
-        <b data-score>{s0.score}</b>
-        <span>{T.scoreLabel}<br />/100</span>
-      </div>
-      <ul class="gm-rows">
-        {ENGINES.map((e, i) => (
-          <li data-row>
-            <img src={e.icon} alt="" width="18" height="18" />
-            <span class="gm-name">{e.name}<small data-status>{s0.engines[i][1]}</small></span>
-            <span class="gm-dots" aria-hidden="true">
-              {Array.from({ length: 20 }, (_, k) => <i class={k < Math.round(s0.engines[i][0] / 5) ? 'on' : ''} style={`--k:${k}`}></i>)}
-            </span>
-            <b data-val>{s0.engines[i][0]}</b>
-          </li>
+      <div class="gm-stack">
+        {T.items.map((it, i) => (
+          <div class={i === 0 ? 'gm-item is-on' : 'gm-item'} data-item>
+            <p class="gm-eng"><img src={ENGINES[it.eng].icon} alt="" width="16" height="16" />{T.askedTo} {ENGINES[it.eng].name}</p>
+            <p class="gm-q">« {it.q} »</p>
+            <div class="gm-ans">
+              <p class="gm-a gm-a--before">{it.before}</p>
+              <p class="gm-a gm-a--after">{it.after[0]}<mark>{it.after[1]}</mark>{it.after[2]}</p>
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
+      <div class="gm-foot">
+        <span class="gm-verdict"><span class="gm-v--before">{T.verdict[0]}</span><span class="gm-v--after">{T.verdict[1]}</span></span>
+        <span class="gm-score">{T.scoreLabel} <b><span class="gm-v--before">{T.states[0].score}</span><span class="gm-v--after">{T.states[1].score}</span></b>/100</span>
+      </div>
     </figure>
     <p class="gm-note">{T.note}</p>
     </div>
@@ -326,73 +338,36 @@ const gmData = {
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // Vue GEO Monitor : l'outil au travail, piloté par un seul fil (requestAnimationFrame).
-  //  1. « Aujourd'hui » : l'état de départ, posé ;
-  //  2. l'analyse : une question de client s'écrit, la barre des questions avance de 0 à 100, chaque IA passe
-  //     d'« interroge… » à son verdict, ses points (un point = cinq questions où elle vous cite) se remplissent un à un,
-  //     le score monte ;
-  //  3. « Avec AI Endorsement » : temps d'arrêt sur le résultat ; puis retour en douceur, et ainsi de suite.
+  // GEO Monitor, en version éditoriale : une question de client, la réponse de l'IA aujourd'hui (votre marque absente),
+  // puis la réponse avec AI Endorsement (votre marque nommée, soulignée) ; puis la question suivante. Le script ne fait
+  // que basculer des classes : tout le mouvement est en CSS.
   function initMonitor(root) {
     if (root.dataset.ready) return;
     root.dataset.ready = '1';
-    const D = JSON.parse(root.dataset.gmData);
-    const A = D.states[0], B = D.states[1];
-    const rows = [...root.querySelectorAll('[data-row]')].map((r) => ({ el: r, val: r.querySelector('[data-val]'), st: r.querySelector('[data-status]'), dots: [...r.querySelectorAll('.gm-dots i')], n: -1, v: -1, s: '' }));
-    const scoreEl = root.querySelector('[data-score]'), stateEl = root.querySelector('[data-state]');
-    const qEl = root.querySelector('[data-q]'), progEl = root.querySelector('[data-prog]'), countEl = root.querySelector('[data-count]');
-    const clamp = (v) => Math.min(1, Math.max(0, v));
-    const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-    const HOLD_A = 2600, RUN = 4200, HOLD_B = 4200, BACK = 1400, CYCLE = HOLD_A + RUN + HOLD_B + BACK;
-    let label = -1, qi = -1, qText = '', t0 = 0, raf = 0, visible = false, last = '';
-
-    const setLabel = (i) => {
-      if (i === label) return;
-      label = i;
-      root.classList.toggle('is-after', i === 1);
-      stateEl.classList.add('is-swap');
-      setTimeout(() => { stateEl.textContent = D.labels[i]; stateEl.classList.remove('is-swap'); }, 260);
+    const items = [...root.querySelectorAll('[data-item]')];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('is-after'); items[0]?.classList.add('is-after'); return; }
+    // une question, la réponse d'aujourd'hui, puis la réponse avec AI Endorsement ; question suivante
+    const BEFORE = 3400, AFTER = 4600;
+    let i = 0, timer = 0, visible = false, started = false;
+    const show = (k) => { items.forEach((it, j) => it.classList.toggle('is-on', j === k)); };
+    const step = (after) => {
+      if (!visible) { timer = 0; return; }
+      if (after) { root.classList.add('is-after'); items[i].classList.add('is-after'); timer = setTimeout(() => step(false), AFTER); }
+      else {
+        // la question suivante arrive à la place de l'ancienne, qui s'efface en gardant sa réponse « avec »
+        root.classList.remove('is-after');
+        const old = items[i];
+        i = (i + 1) % items.length; show(i);
+        setTimeout(() => old.classList.remove('is-after'), 800);
+        timer = setTimeout(() => step(true), BEFORE);
+      }
     };
-    // p : avancée de l'analyse (0 = aujourd'hui, 1 = avec AI Endorsement) ; asking : l'analyse est en cours
-    const paint = (p, asking, elapsedRun) => {
-      const score = Math.round(A.score + (B.score - A.score) * p);
-      if (scoreEl.textContent !== String(score)) scoreEl.textContent = String(score);
-      const c = Math.round(100 * clamp(asking ? elapsedRun / RUN : p));
-      if (countEl.textContent !== String(c)) countEl.textContent = String(c);
-      progEl.style.transform = `scaleX(${(c / 100).toFixed(3)})`;
-      rows.forEach((r, k) => {
-        // chaque IA répond à son tour : sa part de l'analyse est décalée
-        const pk = clamp((p - k * 0.1) / 0.8);
-        const v = Math.round(A.engines[k][0] + (B.engines[k][0] - A.engines[k][0]) * pk);
-        if (v !== r.v) { r.v = v; r.val.textContent = String(v); }
-        const n = Math.round(v / 5);
-        if (n !== r.n) { r.n = n; r.dots.forEach((d, j) => d.classList.toggle('on', j < n)); }
-        const st = asking && pk > 0 && pk < 1 ? D.asking : (pk >= 1 ? B.engines[k][1] : A.engines[k][1]);
-        if (st !== r.s) { r.s = st; r.st.textContent = st; r.el.classList.toggle('is-asking', st === D.asking); }
-      });
-    };
-    // la question s'écrit lettre à lettre, une nouvelle toutes les ~1,3 s pendant l'analyse
-    const typeQ = (elapsedRun) => {
-      const per = RUN / D.questions.length, i = Math.min(D.questions.length - 1, Math.floor(elapsedRun / per));
-      const full = D.questions[i], shown = full.slice(0, Math.ceil(full.length * clamp((elapsedRun - i * per) / (per * 0.55))));
-      if (i !== qi || shown !== qText) { qi = i; qText = shown; qEl.textContent = shown; }
-    };
-    const frame = (now) => {
-      raf = visible ? requestAnimationFrame(frame) : 0;
-      const t = (now - t0) % CYCLE;
-      let phase;
-      if (t < HOLD_A) { phase = 'a'; setLabel(0); paint(0, false, 0); }
-      else if (t < HOLD_A + RUN) { phase = 'run'; const e = t - HOLD_A; typeQ(e); paint(inOut(clamp(e / RUN)), true, e); }
-      else if (t < HOLD_A + RUN + HOLD_B) { phase = 'b'; setLabel(1); paint(1, false, RUN); }
-      else { phase = 'back'; const e = t - HOLD_A - RUN - HOLD_B; setLabel(0); paint(1 - inOut(clamp(e / BACK)), false, 0); }
-      if (phase !== last) { root.classList.toggle('is-running', phase === 'run'); last = phase; }
-    };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !raf) { if (!t0) t0 = performance.now() - HOLD_A + 900; raf = requestAnimationFrame(frame); }
+      if (visible && !timer) { timer = setTimeout(() => step(!items[i].classList.contains('is-after')), started ? 600 : BEFORE); started = true; }
     }, { rootMargin: '0px 0px -15% 0px' });
     io.observe(root);
-    document.addEventListener('astro:before-swap', () => { visible = false; io.disconnect(); }, { once: true });
+    document.addEventListener('astro:before-swap', () => { visible = false; clearTimeout(timer); io.disconnect(); }, { once: true });
   }
 
   const init = () => {
@@ -434,38 +409,40 @@ const gmData = {
      et des rangées de points rouges, comme les trois points du logo */
   .gm-wrap { min-width: 0; }
   .gm { margin: 0; min-width: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .gm-head { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0 0; font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-  .gm-state { color: var(--ink); transition: opacity 300ms ease, color 300ms ease; }
-  .gm-state.is-swap { opacity: 0; }
-  .gm.is-after .gm-state { color: var(--bordeaux); }
-  .gm-score { display: flex; align-items: flex-end; gap: 16px; padding: clamp(18px, 2vw, 28px) 0 clamp(26px, 3vw, 40px); }
-  .gm-score b { font-weight: 700; font-size: clamp(84px, 9vw, 136px); letter-spacing: -0.06em; line-height: 0.8; font-variant-numeric: tabular-nums; min-width: 2.1ch; }
-  .gm.is-after .gm-score b { color: var(--bordeaux); transition: color 900ms ease; }
-  .gm-score span { padding-bottom: 4px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; line-height: 1.7; text-transform: uppercase; color: var(--muted); }
-  .gm-rows { list-style: none; margin: 0; padding: 0; }
-  .gm-rows li { display: grid; grid-template-columns: 18px minmax(0, 12em) minmax(0, 1fr) 2.4em; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--rule); }
-  .gm-rows img { width: 18px; height: 18px; }
-  .gm-name { font-size: clamp(15px, 1.15vw, 17px); letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gm-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; max-width: 260px; justify-self: end; width: 100%; }
-  .gm-dots i { display: block; aspect-ratio: 1; border-radius: 50%; background: #ebe9e2; transition: background 240ms ease, scale 240ms ease; }
-  .gm-dots i.on { animation: gm-pop 360ms cubic-bezier(.2, 1.6, .4, 1); }
-  @keyframes gm-pop { from { scale: 0.4; } to { scale: 1; } }
-  .gm-name small { display: block; margin-top: 4px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); transition: color 300ms ease; }
-  .gm.is-after .gm-name small { color: var(--bordeaux); }
-  .gm-rows li.is-asking .gm-name small { color: var(--ink); animation: gm-blink 900ms ease-in-out infinite; }
-  @keyframes gm-blink { 50% { opacity: 0.35; } }
-  .gm-q { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0 0; }
-  .gm-q-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-  .gm-q-text { min-height: 1.4em; font-size: clamp(15px, 1.15vw, 17px); letter-spacing: -0.02em; line-height: 1.35; color: var(--ink); }
-  .gm-caret { display: inline-block; width: 1px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--ink); opacity: 0; }
-  .gm.is-running .gm-caret { animation: gm-blink 700ms steps(1) infinite; opacity: 1; }
-  .gm-prog { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0 0; }
-  .gm-bar { position: relative; height: 2px; background: #ebe9e2; overflow: hidden; }
-  .gm-bar i { position: absolute; inset: 0; background: #ff4a4a; transform: scaleX(0); transform-origin: 0 50%; }
-  .gm-count { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .gm-count b { font-weight: 400; color: var(--ink); display: inline-block; min-width: 3ch; text-align: right; }
-  .gm-dots i.on { background: #ff4a4a; }
-  .gm-rows b { font-family: var(--mono); font-weight: 400; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+  .gm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0 0; font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .gm-tabs { display: flex; gap: 22px; }
+  .gm-tab { position: relative; padding-bottom: 6px; transition: color 500ms ease; }
+  .gm-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 700ms cubic-bezier(.65, 0, .35, 1); }
+  .gm-tab--before, .gm.is-after .gm-tab--after { color: var(--ink); }
+  .gm.is-after .gm-tab--after { color: var(--bordeaux); }
+  .gm.is-after .gm-tab--before { color: var(--muted); }
+  .gm-tab--before::after, .gm.is-after .gm-tab--after::after { transform: scaleX(1); }
+  .gm.is-after .gm-tab--before::after { transform: scaleX(0); }
+
+  /* les questions sont empilées dans une même case : la hauteur ne bouge jamais */
+  .gm-stack { display: grid; padding: clamp(30px, 3.4vw, 52px) 0 clamp(28px, 3vw, 44px); }
+  .gm-item { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 600ms ease, visibility 0s 600ms; }
+  .gm-item.is-on { opacity: 1; visibility: visible; transition: opacity 700ms ease 200ms, visibility 0s; }
+  .gm-eng { display: flex; align-items: center; gap: 10px; margin: 0 0 18px !important; font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .gm-eng img { width: 16px; height: 16px; }
+  .gm-q { margin: 0 !important; max-width: 20ch; font-size: clamp(28px, 2.9vw, 44px); letter-spacing: -0.05em; line-height: 1.04; color: var(--ink); }
+  .gm-ans { display: grid; margin-top: clamp(26px, 2.6vw, 40px); padding-left: clamp(16px, 1.6vw, 24px); border-left: 1px solid var(--rule); transition: border-color 700ms ease; }
+  .gm-item.is-after .gm-ans { border-left-color: var(--bordeaux); }
+  .gm-a { grid-area: 1 / 1; margin: 0 !important; max-width: 46ch; font-size: clamp(16px, 1.3vw, 19px); letter-spacing: -0.02em; line-height: 1.45; color: #2b2b2b; transition: opacity 600ms ease, translate 800ms cubic-bezier(.16, 1, .3, 1); }
+  .gm-a--after { opacity: 0; translate: 0 12px; }
+  .gm-item.is-after .gm-a--before { opacity: 0; translate: 0 -12px; }
+  .gm-item.is-after .gm-a--after { opacity: 1; translate: 0 0; transition-delay: 250ms; }
+  .gm-a mark { background: none; color: var(--bordeaux); font-weight: 500; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; padding-bottom: 1px; transition: background-size 900ms cubic-bezier(.65, 0, .35, 1); }
+  .gm-item.is-after .gm-a mark { background-size: 100% 1px; transition-delay: 900ms; }
+
+  .gm-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .gm-verdict, .gm-score b { display: inline-grid; }
+  .gm-verdict > span, .gm-score b > span { grid-area: 1 / 1; transition: opacity 500ms ease; }
+  .gm-score b { margin-left: 8px; font-weight: 400; color: var(--ink); }
+  .gm-v--after { opacity: 0; }
+  .gm.is-after .gm-v--before { opacity: 0; }
+  .gm.is-after .gm-v--after { opacity: 1; transition-delay: 400ms; }
+  .gm.is-after .gm-verdict, .gm.is-after .gm-score b { color: var(--bordeaux); }
   .gm-note { margin-top: 14px !important; font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; line-height: 1.5; color: #6b6b6b; }
 
   /* 2. L'échelle */
@@ -598,7 +575,6 @@ const gmData = {
     .oai-ladder ol { grid-template-columns: 1fr; gap: 56px; }
     .oai-stage { --s: calc(80px * (1 + var(--i) * 0.45)); height: calc(var(--s) + 48px); margin-bottom: 24px; }
     .oai-btn { width: 100%; }
-    .gm-rows li { grid-template-columns: 18px minmax(0, 1fr) 2.4em; row-gap: 12px; }
-    .gm-dots { grid-column: 2 / 4; grid-row: 2; max-width: none; }
+    .gm-tabs { gap: 14px; }
   }
 </style>
