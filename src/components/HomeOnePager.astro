@@ -34,7 +34,7 @@ const T = fr
       cta2: 'Explorer le portfolio',
       projects: 'Nos projets',
       clients: 'Marques & Maisons accompagnées',
-      offers: 'Nos offres et expertises',
+      offers: 'Nos offres',
       kicker: "L'agence",
       studios: 'Les Studios',
       meet: "Rencontrer l'équipe",
@@ -49,7 +49,7 @@ const T = fr
       cta2: 'Explore portfolio',
       projects: 'Our projects',
       clients: 'Selected Clients & Houses',
-      offers: 'Our offers and expertise',
+      offers: 'Our offers',
       kicker: 'The agency',
       studios: 'The Studios',
       meet: 'Meet the team',
@@ -188,15 +188,15 @@ const HOME_OFFER_TEXT = {
     en: { title: 'BrunierObadia AI Endorsement', text: "Don't just be found by AI. Be recommended. We measure what AI assistants say about your brand and move it from mention to recommendation, with proof, for results." },
   },
 };
-// lignes de la section offres : Création, les expertises par secteur (pages /clients/<secteur>), AI Endorsement.
-// Trois lignes, une par boule : rouge en haut, rose au milieu, corail en bas (même ordre que le logo).
+// section offres dessinée comme le logo (trois points) : Création en haut à gauche (boule rouge), AI Endorsement en bas
+// à droite (boule corail), et en bas à gauche la boule rose, qui ouvre la prise de contact.
 const offerRow = (o) => ({ href: L(`/offres/${o.slug}`), title: HOME_OFFER_TEXT[o.slug]?.[lang]?.title || o[lang].title, text: HOME_OFFER_TEXT[o.slug]?.[lang]?.text || o[lang].text });
 const HOME_ROWS = [
-  offerRow(offers.find((o) => o.slug === 'creation')),
+  { ...offerRow(offers.find((o) => o.slug === 'creation')), pos: 'tl' },
   lang === 'en'
-    ? { href: L('/clients'), title: 'Expertise by sector', text: 'Luxury and jewellery, culture and museums, automotive, banking and insurance: what we do for each sector, with our work.' }
-    : { href: L('/clients'), title: 'Nos expertises par secteur', text: 'Luxe et joaillerie, culture et musées, automobile, banque et assurance : ce que nous faisons pour chaque secteur, avec nos réalisations.' },
-  offerRow(offers.find((o) => o.slug === 'la-marque-dans-les-ia')),
+    ? { href: L('/contact'), title: 'Let’s talk about your brand', text: 'A first conversation with Jean-Paul Brunier and Jonas Obadia. The first AI Endorsement audit is free.', pos: 'bl', cta: true }
+    : { href: L('/contact'), title: 'Parlons de votre marque', text: 'Un premier échange avec Jean-Paul Brunier et Jonas Obadia. Le premier audit AI Endorsement est offert.', pos: 'bl', cta: true },
+  { ...offerRow(offers.find((o) => o.slug === 'la-marque-dans-les-ia')), pos: 'br' },
 ];
 ---
 <div class="op">
@@ -351,10 +351,10 @@ const HOME_ROWS = [
   <section class="op-offers">
     <div class="op-frame">
       <h2 class="op-h2" data-reveal>{T.offers}</h2>
-      <ul class="op-offer-list">
+      <ul class="op-offer-list op-offer-list--logo">
         {HOME_ROWS.map((o) => (
-          <li data-reveal="row">
-            <a class="op-offer" href={o.href}>
+          <li data-reveal="row" class={`is-${o.pos}`}>
+            <a class={o.cta ? 'op-offer op-offer--cta' : 'op-offer'} href={o.href}>
               <h3>{o.title}</h3>
               <p>{o.text}</p>
               <img class="op-offer-go" src="/brand/icon-offer-arrow.svg" alt="" width="17" height="19" />
@@ -1321,6 +1321,26 @@ const HOME_ROWS = [
   .op-offers { background: var(--bordeaux); color: #fff; margin-top: calc(-4.8 * var(--u)); padding: calc(71 * var(--u)) 0 calc(129.6 * var(--u)) !important; }
   .op-offer-list { list-style: none; margin: calc(70.4 * var(--u)) 0 0 calc(190.9 * var(--u)); padding: 0; width: calc(1109.6 * var(--u)); }
   .op-offer-list li + li { margin-top: calc(34.4 * var(--u)); }
+
+  /* offres en forme de logo : deux colonnes, Création en haut à gauche, contact en bas à gauche, AI Endorsement en bas à droite */
+  @media (min-width: 821px) {
+    .op-offer-list--logo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(150 * var(--u)); row-gap: calc(64 * var(--u)); }
+    .op-offer-list--logo li + li { margin-top: 0; }
+    .op-offer-list--logo .is-tl { grid-column: 1; grid-row: 1; }
+    .op-offer-list--logo .is-bl { grid-column: 1; grid-row: 2; }
+    .op-offer-list--logo .is-br { grid-column: 2; grid-row: 2; }
+    .op-offer-list--logo .op-offer { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: calc(24 * var(--u)); row-gap: calc(14 * var(--u)); min-height: 0; padding-bottom: calc(26 * var(--u)); }
+    .op-offer-list--logo .op-offer h3 { grid-column: 1; grid-row: 1; }
+    .op-offer-list--logo .op-offer p { grid-column: 1; grid-row: 2; max-width: calc(420 * var(--u)); }
+    .op-offer-list--logo .op-offer-go { grid-column: 2; grid-row: 1; }
+    .op-offer--cta h3 { font-weight: 400; }
+    .op-offer--cta p { opacity: 0.8; }
+  }
+  /* mobile : les offres d'abord, la prise de contact ensuite */
+  @media (max-width: 820px) {
+    .op-offer-list--logo { display: flex; flex-direction: column; }
+    .op-offer-list--logo .is-bl { order: 3; }
+  }
   .op-offer {
     position: relative;
     display: grid;
