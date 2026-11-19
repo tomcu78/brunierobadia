@@ -145,13 +145,18 @@ export function initArtistMotion(root) {
     // l'écran, les boules plongent une à une sur leur offre, dans le TEMPS et non au défilement : la chorégraphie est
     // la même que l'on défile lentement ou vite. L'offre s'écrit à l'arrivée de sa boule. Retour en haut : tout se rembobine.
     const rows = offers ? [...offers.querySelectorAll('.op-offer')] : [];
-    const diveT = rows.map(() => 0);                                  // progression de la plongée de chaque offre (0 → 1)
+    const offTitle = offers ? offers.querySelector('.op-h2') : null; // la rose se pose sur le titre « Nos offres »
+    const diveT = [...rows.map(() => 0), 0];                          // progression de la plongée de chaque offre, puis du titre (0 → 1)
     if (offers) {
       riseLines(offers.querySelector('.op-h2'), offers, 'top 90%', 'top 50%');
       if (rows.length) {
         const show = gsap.timeline({ paused: true });
+        if (offTitle) {                                                 // d'abord la rose, sur le titre qui réunit les deux offres
+          const d = { v: 0 };
+          show.to(d, { v: 1, duration: 0.95, ease: 'none', onUpdate: () => { diveT[rows.length] = d.v; } }, 0);
+        }
         rows.forEach((o, k) => {
-          const at = k * 0.3, d = { v: 0 };
+          const at = (offTitle ? 0.3 : 0) + k * 0.3, d = { v: 0 };
           show.to(d, { v: 1, duration: 0.95, ease: 'none', onUpdate: () => { diveT[k] = d.v; } }, at);
           const tl = gsap.timeline();
           const h3 = o.querySelector('h3'), p = o.querySelector('p'), go = o.querySelector('.op-offer-go');
@@ -219,10 +224,10 @@ export function initArtistMotion(root) {
       const DEPTH = [0.14, 0.2, 0.1];                                // parallaxe : profondeur derrière les cartes
       const BEND = [0.16, -0.14, 0.18];                              // courbure des trajectoires (côté et amplitude)
       const HUE = ['253,74,73', '254,0,115', '180,0,1'];
-      // ligne de chaque boule (corail → AI Endorsement, rouge → Création ; la rose n'a pas d'offre), retrouvée par le lien
+      // ligne de chaque boule (corail → AI Endorsement, rouge → Création, rose → titre « Nos offres »), retrouvée par le lien
       // de la ligne : une offre absente de l'accueil laisse sa boule hors de l'écran pendant la séquence des offres
-      const BALL_SLUG = ['la-marque-dans-les-ia', 'contact', 'creation'];
-      const ROW = BALL_SLUG.map((slug) => rows.findIndex((o) => (o.getAttribute('href') || '').endsWith('/' + slug)));
+      const BALL_SLUG = ['la-marque-dans-les-ia', 'contact', 'creation']; // 'contact' = la rose, posée sur le titre des offres
+      const ROW = BALL_SLUG.map((slug) => (slug === 'contact' && offTitle ? rows.length : rows.findIndex((o) => (o.getAttribute('href') || '').endsWith('/' + slug))));
       // place de chaque boule dans le logo jaune (fractions de la signature : x, y, rayon) : corail en bas à droite,
       // rose en bas à gauche, rouge en haut à gauche — même ordre que la colonne des offres (rouge en haut)
       const LOGO = [[0.752, 0.737, 0.24], [0.244, 0.738, 0.236], [0.246, 0.242, 0.238]];
@@ -362,7 +367,19 @@ export function initArtistMotion(root) {
         const rects = new Map();
         const rectOf = (el) => { let r = rects.get(el); if (!r) { r = el.getBoundingClientRect(); rects.set(el, r); } return r; };
         const busy = wFall < 1;
-        const rowRects = busy && wSall < 1 && dive.some((d) => d > 0) ? rows.map((r) => (r.querySelector('h3') || r).getBoundingClientRect()) : null;
+        const titleRect = () => {                                      // emprise du texte seul (le titre découpé en lignes occupe toute la largeur)
+          if (!offTitle) return null;
+          let l = Infinity, t = Infinity, r = -Infinity, bt = -Infinity;
+          const tw = document.createTreeWalker(offTitle, NodeFilter.SHOW_TEXT), rg = document.createRange();
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+            if (!n.textContent.trim()) continue;
+            rg.selectNodeContents(n);
+            const q = rg.getBoundingClientRect();
+            l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); bt = Math.max(bt, q.bottom);
+          }
+          return l < r ? { left: l, top: t, width: r - l, height: bt - t } : null;
+        };
+        const rowRects = busy && wSall < 1 && dive.some((d) => d > 0) ? [...rows.map((r) => (r.querySelector('h3') || r).getBoundingClientRect()), titleRect()] : null;
         const stRect = busy && wS > 0 && studios ? studios.getBoundingClientRect() : null;
         const sgRect = wF > 0 && sig ? sig.getBoundingClientRect() : null;
         // à l'approche du logo : au-dessus du pied de page mais SOUS le logo, donc sous son texte (comme son trio d'origine)
