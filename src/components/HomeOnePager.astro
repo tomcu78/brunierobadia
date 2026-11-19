@@ -192,11 +192,8 @@ const HOME_OFFER_TEXT = {
 // à droite (boule corail), et en bas à gauche la boule rose, qui ouvre la prise de contact.
 const offerRow = (o) => ({ href: L(`/offres/${o.slug}`), title: HOME_OFFER_TEXT[o.slug]?.[lang]?.title || o[lang].title, text: HOME_OFFER_TEXT[o.slug]?.[lang]?.text || o[lang].text });
 const HOME_ROWS = [
-  { ...offerRow(offers.find((o) => o.slug === 'creation')), pos: 'tl' },
-  lang === 'en'
-    ? { href: L('/contact'), title: 'Let’s talk about your brand', text: 'A first conversation with Jean-Paul Brunier and Jonas Obadia. The first AI Endorsement audit is free.', pos: 'bl', cta: true }
-    : { href: L('/contact'), title: 'Parlons de votre marque', text: 'Un premier échange avec Jean-Paul Brunier et Jonas Obadia. Le premier audit AI Endorsement est offert.', pos: 'bl', cta: true },
-  { ...offerRow(offers.find((o) => o.slug === 'la-marque-dans-les-ia')), pos: 'br' },
+  { ...offerRow(offers.find((o) => o.slug === 'creation')), pos: 'l' },
+  { ...offerRow(offers.find((o) => o.slug === 'la-marque-dans-les-ia')), pos: 'r' },
 ];
 ---
 <div class="op">
@@ -354,7 +351,7 @@ const HOME_ROWS = [
       <ul class="op-offer-list op-offer-list--logo">
         {HOME_ROWS.map((o) => (
           <li data-reveal="row" class={`is-${o.pos}`}>
-            <a class={o.cta ? 'op-offer op-offer--cta' : 'op-offer'} href={o.href}>
+            <a class="op-offer" href={o.href}>
               <h3>{o.title}</h3>
               <p>{o.text}</p>
               <img class="op-offer-go" src="/brand/icon-offer-arrow.svg" alt="" width="17" height="19" />
@@ -1324,22 +1321,16 @@ const HOME_ROWS = [
 
   /* offres en forme de logo : deux colonnes, Création en haut à gauche, contact en bas à gauche, AI Endorsement en bas à droite */
   @media (min-width: 821px) {
-    .op-offer-list--logo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(150 * var(--u)); row-gap: calc(64 * var(--u)); }
+    .op-offer-list--logo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(120 * var(--u)); align-items: stretch; }
     .op-offer-list--logo li + li { margin-top: 0; }
-    .op-offer-list--logo .is-tl { grid-column: 1; grid-row: 1; }
-    .op-offer-list--logo .is-bl { grid-column: 1; grid-row: 2; }
-    .op-offer-list--logo .is-br { grid-column: 2; grid-row: 2; }
-    .op-offer-list--logo .op-offer { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: calc(24 * var(--u)); row-gap: calc(14 * var(--u)); min-height: 0; padding-bottom: calc(26 * var(--u)); }
+    .op-offer-list--logo .op-offer { height: 100%; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: calc(24 * var(--u)); row-gap: calc(14 * var(--u)); min-height: 0; padding-bottom: calc(26 * var(--u)); }
     .op-offer-list--logo .op-offer h3 { grid-column: 1; grid-row: 1; }
-    .op-offer-list--logo .op-offer p { grid-column: 1; grid-row: 2; max-width: calc(420 * var(--u)); }
+    .op-offer-list--logo .op-offer p { grid-column: 1; grid-row: 2; max-width: calc(440 * var(--u)); }
     .op-offer-list--logo .op-offer-go { grid-column: 2; grid-row: 1; }
-    .op-offer--cta h3 { font-weight: 400; }
-    .op-offer--cta p { opacity: 0.8; }
   }
   /* mobile : les offres d'abord, la prise de contact ensuite */
   @media (max-width: 820px) {
     .op-offer-list--logo { display: flex; flex-direction: column; }
-    .op-offer-list--logo .is-bl { order: 3; }
   }
   .op-offer {
     position: relative;
