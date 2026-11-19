@@ -61,16 +61,14 @@ const service = {
 };
 ---
 <Base lang={lang} preloads={offer.slug === 'la-marque-dans-les-ia' ? [{ href: '/brand/sphere-corail-320.webp', media: '(max-width: 820px)' }, { href: '/brand/sphere-corail-560.webp', media: '(min-width: 821px)' }] : []} path={`/offres/${offer.slug}`} title={seo.title} description={seo.desc} jsonLd={[service, breadcrumb, ...(faqLd ? [faqLd] : [])]}>
-  <div class="wrap" style="padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(60px,8vw,120px)">
+  <div class="wrap" style="padding-bottom:clamp(60px,8vw,120px)">
     <article>
-      <div style="margin-bottom:28px">
-        <a class="label" href={localizePath('/offres', lang)}>← Toutes les offres</a>
-      </div>
 
       <!-- En-tête naturel -->
       <div class="offer-detail-header-simple has-orb">
         <!-- boule de l'offre : elle arrive de l'accueil en voyageant depuis sa ligne (transition par élément partagé) -->
         <span class="odh-orb" aria-hidden="true" style={`--orb:url(${ORBS[offer.slug] || '/brand/sphere-rouge.svg'});${offer.slug === 'la-marque-dans-les-ia' ? '--orb-sm:url(/brand/sphere-corail-320.webp);' : ''}view-transition-name:offer-orb-${offer.slug}`}></span>
+        <a class="btn btn-back" href={localizePath('/offres', lang)}><span class="ico" aria-hidden="true"></span>Toutes nos offres</a>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
           <span class="label" style="color:#fff;font-weight:700">{offer.code}</span>
           <span style="color:var(--line)" aria-hidden="true">·</span>
