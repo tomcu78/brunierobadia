@@ -145,18 +145,13 @@ export function initArtistMotion(root) {
     // l'écran, les boules plongent une à une sur leur offre, dans le TEMPS et non au défilement : la chorégraphie est
     // la même que l'on défile lentement ou vite. L'offre s'écrit à l'arrivée de sa boule. Retour en haut : tout se rembobine.
     const rows = offers ? [...offers.querySelectorAll('.op-offer')] : [];
-    const offTitle = offers ? offers.querySelector('.op-h2') : null; // la rose se pose sur le titre « Nos offres »
-    const diveT = [...rows.map(() => 0), 0];                          // progression de la plongée de chaque offre, puis du titre (0 → 1)
+    const diveT = rows.map(() => 0);                                  // progression de la plongée de chaque offre (0 → 1)
     if (offers) {
       riseLines(offers.querySelector('.op-h2'), offers, 'top 90%', 'top 50%');
       if (rows.length) {
         const show = gsap.timeline({ paused: true });
-        if (offTitle) {                                                 // d'abord la rose, sur le titre qui réunit les deux offres
-          const d = { v: 0 };
-          show.to(d, { v: 1, duration: 0.95, ease: 'none', onUpdate: () => { diveT[rows.length] = d.v; } }, 0);
-        }
         rows.forEach((o, k) => {
-          const at = (offTitle ? 0.3 : 0) + k * 0.3, d = { v: 0 };
+          const at = k * 0.3, d = { v: 0 };
           show.to(d, { v: 1, duration: 0.95, ease: 'none', onUpdate: () => { diveT[k] = d.v; } }, at);
           const tl = gsap.timeline();
           const h3 = o.querySelector('h3'), p = o.querySelector('p'), go = o.querySelector('.op-offer-go');
@@ -185,18 +180,24 @@ export function initArtistMotion(root) {
     if (studios) {
       riseLines(studios.querySelector('.op-studios-title'), studios, 'top 80%', 'top 45%');
       riseLines(studios.querySelector('.op-studios-text'), studios.querySelector('.op-studios-text'), 'top 88%', 'top 60%', 0.1);
-      const trio = gsap.timeline({ paused: true });
-      trioT.forEach((_, i) => {
-        const d = { v: 0 };
-        trio.to(d, { v: 1, duration: 1.1, ease: 'none', onUpdate: () => { trioT[i] = d.v; } }, i * 0.14);
-      });
-      ScrollTrigger.create({
-        trigger: studios, start: 'top 58%', end: 'bottom top',
-        onEnter: () => trio.timeScale(1).play(),
-        onEnterBack: () => trio.timeScale(1).play(),
-        onLeaveBack: () => trio.timeScale(1.6).reverse(),
-        onRefresh: (self) => { if (self.progress > 0 && trio.progress() === 0) trio.progress(1); },
-      });
+      // la rose (sans offre) arrive la première et attend à sa place dans le logo ; la rouge et la corail quittent
+      // ensuite leurs offres pour la rejoindre et compléter le logo
+      const play = (idx, start, dur) => {
+        const tl = gsap.timeline({ paused: true });
+        idx.forEach((i, n) => {
+          const d = { v: 0 };
+          tl.to(d, { v: 1, duration: dur, ease: 'none', onUpdate: () => { trioT[i] = d.v; } }, n * 0.14);
+        });
+        ScrollTrigger.create({
+          trigger: studios, start, end: 'bottom top',
+          onEnter: () => tl.timeScale(1).play(),
+          onEnterBack: () => tl.timeScale(1).play(),
+          onLeaveBack: () => tl.timeScale(1.6).reverse(),
+          onRefresh: (self) => { if (self.progress > 0 && tl.progress() === 0) tl.progress(1); },
+        });
+      };
+      play([1], 'top 88%', 1.2);
+      play([0, 2], 'top 58%', 1.1);
     }
 
     // LOGO : à l'arrivée du pied de page, le trio rejoint le logo en bas à gauche et le forme, dans le temps ;
@@ -224,10 +225,10 @@ export function initArtistMotion(root) {
       const DEPTH = [0.14, 0.2, 0.1];                                // parallaxe : profondeur derrière les cartes
       const BEND = [0.16, -0.14, 0.18];                              // courbure des trajectoires (côté et amplitude)
       const HUE = ['253,74,73', '254,0,115', '180,0,1'];
-      // ligne de chaque boule (corail → AI Endorsement, rouge → Création, rose → titre « Nos offres »), retrouvée par le lien
+      // ligne de chaque boule (corail → AI Endorsement, rouge → Création ; la rose n'a pas d'offre : elle attend aux Studios), retrouvée par le lien
       // de la ligne : une offre absente de l'accueil laisse sa boule hors de l'écran pendant la séquence des offres
-      const BALL_SLUG = ['la-marque-dans-les-ia', 'contact', 'creation']; // 'contact' = la rose, posée sur le titre des offres
-      const ROW = BALL_SLUG.map((slug) => (slug === 'contact' && offTitle ? rows.length : rows.findIndex((o) => (o.getAttribute('href') || '').endsWith('/' + slug))));
+      const BALL_SLUG = ['la-marque-dans-les-ia', 'contact', 'creation'];
+      const ROW = BALL_SLUG.map((slug) => rows.findIndex((o) => (o.getAttribute('href') || '').endsWith('/' + slug)));
       // place de chaque boule dans le logo jaune (fractions de la signature : x, y, rayon) : corail en bas à droite,
       // rose en bas à gauche, rouge en haut à gauche — même ordre que la colonne des offres (rouge en haut)
       const LOGO = [[0.752, 0.737, 0.24], [0.244, 0.738, 0.236], [0.246, 0.242, 0.238]];
@@ -367,19 +368,7 @@ export function initArtistMotion(root) {
         const rects = new Map();
         const rectOf = (el) => { let r = rects.get(el); if (!r) { r = el.getBoundingClientRect(); rects.set(el, r); } return r; };
         const busy = wFall < 1;
-        const titleRect = () => {                                      // emprise du texte seul (le titre découpé en lignes occupe toute la largeur)
-          if (!offTitle) return null;
-          let l = Infinity, t = Infinity, r = -Infinity, bt = -Infinity;
-          const tw = document.createTreeWalker(offTitle, NodeFilter.SHOW_TEXT), rg = document.createRange();
-          for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-            if (!n.textContent.trim()) continue;
-            rg.selectNodeContents(n);
-            const q = rg.getBoundingClientRect();
-            l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); bt = Math.max(bt, q.bottom);
-          }
-          return l < r ? { left: l, top: t, width: r - l, height: bt - t } : null;
-        };
-        const rowRects = busy && wSall < 1 && dive.some((d) => d > 0) ? [...rows.map((r) => (r.querySelector('h3') || r).getBoundingClientRect()), titleRect()] : null;
+        const rowRects = busy && wSall < 1 && dive.some((d) => d > 0) ? rows.map((r) => (r.querySelector('h3') || r).getBoundingClientRect()) : null;
         const stRect = busy && wS > 0 && studios ? studios.getBoundingClientRect() : null;
         const sgRect = wF > 0 && sig ? sig.getBoundingClientRect() : null;
         // à l'approche du logo : au-dessus du pied de page mais SOUS le logo, donc sous son texte (comme son trio d'origine)
@@ -422,6 +411,7 @@ export function initArtistMotion(root) {
             const tx = cx + ((L[0] - 0.5) / (2 * L[2])) * D - mouse.x * 120 * d;
             let ty = cy + ((L[1] - 0.5) / (2 * L[2])) * D;
             ty = ty - (ty - H * 0.5) * d - mouse.y * 80 * d;
+            if (k < 0) { x = tx; yy = ty + bw * 0.35; s = (D / bw) * 0.55; o = smooth(0, 0.45, ws); } // la rose monte doucement à sa place
             const tw = outBack(smooth(0, 1, ws), 0.6);                  // part en douceur, se pose en dépassant à peine
             [x, yy] = arc(x, yy, tx, ty, tw, 0.12);                       // au plus court, en arc, derrière le texte
             s = mix(s, D / bw, clamp(tw, 0, 1));
