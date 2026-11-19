@@ -31,7 +31,7 @@ const itemList = {
     <div class="offers-list">
       {offers.map((o) => (
         <a class="offer-row" href={localizePath(`/offres/${o.slug}`, lang)}>
-          <h3>{o.en.title}</h3>
+          <h2>{o.en.title}</h2>
           <p>{o.en.text}</p>
           <span class="go" aria-hidden="true">→</span>
         </a>
@@ -44,7 +44,6 @@ const itemList = {
       <span>brunier obadia · brunier obadia · brunier obadia ·&nbsp;</span>
     </div>
     <div class="wrap">
-      <h2>Have a question about our services?</h2>
       <a class="mail" href={`mailto:${SITE.emails[0]}`}>{SITE.emails[0]}</a>
     </div>
   </section>

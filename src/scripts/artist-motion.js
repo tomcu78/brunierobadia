@@ -219,7 +219,10 @@ export function initArtistMotion(root) {
       const DEPTH = [0.14, 0.2, 0.1];                                // parallaxe : profondeur derrière les cartes
       const BEND = [0.16, -0.14, 0.18];                              // courbure des trajectoires (côté et amplitude)
       const HUE = ['253,74,73', '254,0,115', '180,0,1'];
-      const ROW = [2, 1, 0];                                         // offre de chaque boule : corail → AI Endorsement, rose → Performance, rouge → Création
+      // offre de chaque boule (corail → AI Endorsement, rose → Brand transformation, rouge → Création), retrouvée par le lien
+      // de la ligne : une offre absente de l'accueil laisse sa boule hors de l'écran pendant la séquence des offres
+      const BALL_SLUG = ['la-marque-dans-les-ia', 'brand-transformation', 'creation'];
+      const ROW = BALL_SLUG.map((slug) => rows.findIndex((o) => (o.getAttribute('href') || '').endsWith('/' + slug)));
       // place de chaque boule dans le logo jaune (fractions de la signature : x, y, rayon) : corail en bas à droite,
       // rose en bas à gauche, rouge en haut à gauche — même ordre que la colonne des offres (rouge en haut)
       const LOGO = [[0.752, 0.737, 0.24], [0.244, 0.738, 0.236], [0.246, 0.242, 0.238]];

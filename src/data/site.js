@@ -39,8 +39,8 @@ export const SITE = {
 export { projects } from './projects.js';
 
 export const about = {
-  fr: "Nous sommes une agence agile, indépendante et pleine d'expérience. BrunierObadia réunit un stratège et un créatif : Jean-Paul Brunier (ancien président de Leo Burnett France, vingt-deux ans chez Publicis Groupe) et le directeur de création Jonas Obadia. Nous maîtrisons toutes les disciplines de la communication créative et décloisonnons les compétences, avec nos pôles complémentaires BrunierObadia AI Endorsement (avec Tom Cottu) et BrunierObadia Brand Transformation (avec Christophe Attelé).",
-  en: "We are an agile, independent, and deeply experienced agency. BrunierObadia brings together a strategist and a creative: Jean-Paul Brunier (former president of Leo Burnett France, twenty-two years at Publicis Groupe) and creative director Jonas Obadia. We master every discipline of creative communication, complemented by BrunierObadia AI Endorsement (with Tom Cottu) and BrunierObadia Brand Transformation (with Christophe Attelé).",
+  fr: "Nous sommes une agence agile, indépendante et pleine d'expérience. BrunierObadia réunit un stratège et un créatif : Jean-Paul Brunier (ancien président de Leo Burnett France, vingt-deux ans chez Publicis Groupe) et le directeur de création Jonas Obadia. Nous maîtrisons toutes les disciplines de la communication créative et décloisonnons les compétences, avec notre pôle complémentaire BrunierObadia AI Endorsement (avec Tom Cottu).",
+  en: "We are an agile, independent, and deeply experienced agency. BrunierObadia brings together a strategist and a creative: Jean-Paul Brunier (former president of Leo Burnett France, twenty-two years at Publicis Groupe) and creative director Jonas Obadia. We master every discipline of creative communication, complemented by BrunierObadia AI Endorsement (with Tom Cottu).",
   stats: [
     // chiffres vérifiables : 147 = marques listées sur la page Clients ; 50 = expérience cumulée des associés
     { value: '50', label: { fr: "ans d'expérience cumulée", en: 'years of combined experience' } },

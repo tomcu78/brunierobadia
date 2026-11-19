@@ -12,8 +12,8 @@ const en = lang === 'en';
 const S = sector[lang];
 const L = (p) => localizePath(p, lang);
 const T = en
-  ? { kicker: 'Clients', projects: 'Case studies', what: 'What we do', brands: 'Brands our partners have worked with', all: 'See all clients', faq: 'Frequently asked questions', others: 'Other sectors', endTitle: 'Your brand has a story. Let’s give it scale.', endText: 'Talk directly with Jonas Obadia and Jean-Paul Brunier.', cta: 'Contact the partners', more: 'Discover the offer', stats: ['brands', 'case studies', 'years of combined experience'] }
-  : { kicker: 'Clients', projects: 'Études de cas', what: 'Ce que nous faisons', brands: 'Marques accompagnées par les associés', all: 'Voir tous les clients', faq: 'Questions fréquentes', others: 'Autres secteurs', endTitle: 'Votre marque a une histoire. Donnons-lui de l’envergure.', endText: 'Échangez directement avec Jonas Obadia et Jean-Paul Brunier.', cta: 'Contacter les associés', more: 'Découvrir l’offre', stats: ['marques', 'études de cas', 'ans d’expérience cumulée'] };
+  ? { kicker: 'Clients', projects: 'Case studies', what: 'What we do', brands: 'Brands our partners have worked with', all: 'See all clients', faq: 'Frequently asked questions', others: 'Other sectors', endTitle: 'Your brand matters. Let’s strengthen its value, relentlessly.', endText: 'Talk directly with Jonas Obadia and Jean-Paul Brunier.', cta: 'Contact the partners', more: 'Discover the offer', stats: ['brands', 'case studies', 'years of combined experience'] }
+  : { kicker: 'Clients', projects: 'Études de cas', what: 'Ce que nous faisons', brands: 'Marques accompagnées par les associés', all: 'Voir tous les clients', faq: 'Questions fréquentes', others: 'Autres secteurs', endTitle: 'Votre marque compte. Renforçons sa valeur, sans relâche.', endText: 'Échangez directement avec Jonas Obadia et Jean-Paul Brunier.', cta: 'Contacter les associés', more: 'Découvrir l’offre', stats: ['marques', 'études de cas', 'ans d’expérience cumulée'] };
 
 const key = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const sectorId = (sec) => key(sec.fr).toLowerCase();

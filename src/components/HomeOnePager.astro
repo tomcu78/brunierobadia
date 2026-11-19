@@ -26,30 +26,30 @@ const L = (p) => localizePath(p, lang);
 
 const T = fr
   ? {
-      h1a: 'Créer des marques.',
-      h1b: 'En bousculer d’autres.',
+      h1a: 'Élever les marques,',
+      h1b: 'sans relâche.',
       sub: ['Branding, création', 'direction artistique.'],
-      desc: "BrunierObadia, agence de branding et de brand transformation à Paris, réunit Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia. Nous concevons des marques remarquables, de la définition de leur singularité jusqu'à l'exécution de leurs campagnes, plateformes et objets éditoriaux.",
+      desc: "BrunierObadia, l'alliance singulière d'un stratège, Jean-Paul Brunier, ancien président de Leo Burnett France, et d'un créatif, Jonas Obadia. Nous contribuons à renforcer des marques remarquables, de leur singularité jusqu'à leurs campagnes, plateformes, contenus et objets éditoriaux.",
       cta1: "Parler d'un projet",
       cta2: 'Explorer le portfolio',
       projects: 'Nos projets',
       clients: 'Marques & Maisons accompagnées',
-      offers: 'Nos trois offres',
+      offers: 'Nos offres',
       kicker: "L'agence",
       studios: 'Les Studios',
       meet: "Rencontrer l'équipe",
       discover: 'Découvrir les Studios & nos associés',
     }
   : {
-      h1a: 'Creating brands.',
-      h1b: 'Shaking up others.',
+      h1a: 'Elevating brands,',
+      h1b: 'relentlessly.',
       sub: ['Branding, creation', 'art direction.'],
-      desc: 'BrunierObadia, a branding and brand transformation agency in Paris, brings together Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia. We shape remarkable brands, from defining what makes them singular to executing their campaigns, platforms and editorial objects.',
+      desc: 'BrunierObadia, the rare union of a strategist, Jean-Paul Brunier, former president of Leo Burnett France, and a creative, Jonas Obadia. We help strengthen remarkable brands, from defining what makes them singular to executing their campaigns, platforms, content and editorial objects.',
       cta1: 'Start a project',
       cta2: 'Explore portfolio',
       projects: 'Our projects',
       clients: 'Selected Clients & Houses',
-      offers: 'Our three practices',
+      offers: 'Our practices',
       kicker: 'The agency',
       studios: 'The Studios',
       meet: 'Meet the team',
@@ -184,6 +184,14 @@ const rowA = marquee.filter((_, i) => i % 2 === 0);
 const rowB = marquee.filter((_, i) => i % 2 === 1);
 
 const stats = about.stats.slice(0, 3);
+// offres présentées sur l'accueil : Création et AI Endorsement (Brand transformation reste sur les pages Offres et Studios)
+const HOME_OFFERS = offers.filter((o) => o.slug !== 'brand-transformation');
+const HOME_OFFER_TEXT = {
+  'la-marque-dans-les-ia': {
+    fr: { title: 'BrunierObadia AI Endorsement', text: "Ne soyez pas seulement trouvé par l'IA. Soyez recommandé. Nous mesurons ce que les IA disent de votre marque et nous la faisons passer de la mention à la recommandation, avec des preuves, pour des résultats." },
+    en: { title: 'BrunierObadia AI Endorsement', text: "Don't just be found by AI. Be recommended. We measure what AI assistants say about your brand and move it from mention to recommendation, with proof, for results." },
+  },
+};
 ---
 <div class="op">
   <!-- HERO bordeaux -->
@@ -338,11 +346,11 @@ const stats = about.stats.slice(0, 3);
     <div class="op-frame">
       <h2 class="op-h2" data-reveal>{T.offers}</h2>
       <ul class="op-offer-list">
-        {offers.map((o) => (
+        {HOME_OFFERS.map((o) => (
           <li data-reveal="row">
             <a class="op-offer" href={L(`/offres/${o.slug}`)}>
-              <h3>{o[lang].title}</h3>
-              <p>{o[lang].text}</p>
+              <h3>{HOME_OFFER_TEXT[o.slug]?.[lang]?.title || o[lang].title}</h3>
+              <p>{HOME_OFFER_TEXT[o.slug]?.[lang]?.text || o[lang].text}</p>
               <img class="op-offer-go" src="/brand/icon-offer-arrow.svg" alt="" width="17" height="19" />
             </a>
           </li>
