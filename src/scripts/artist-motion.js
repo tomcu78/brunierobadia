@@ -186,7 +186,7 @@ export function initArtistMotion(root) {
         trio.to(d, { v: 1, duration: 1.1, ease: 'none', onUpdate: () => { trioT[i] = d.v; } }, i * 0.14);
       });
       ScrollTrigger.create({
-        trigger: studios, start: 'top 58%', end: 'bottom top',
+        trigger: studios, start: 'top 72%', end: 'bottom top',
         onEnter: () => trio.timeScale(1).play(),
         onEnterBack: () => trio.timeScale(1).play(),
         onLeaveBack: () => trio.timeScale(1.6).reverse(),
@@ -219,9 +219,9 @@ export function initArtistMotion(root) {
       const DEPTH = [0.14, 0.2, 0.1];                                // parallaxe : profondeur derrière les cartes
       const BEND = [0.16, -0.14, 0.18];                              // courbure des trajectoires (côté et amplitude)
       const HUE = ['253,74,73', '254,0,115', '180,0,1'];
-      // offre de chaque boule (corail → AI Endorsement, rouge → Création ; la rose n'a plus d'offre), retrouvée par le lien
+      // ligne de chaque boule (corail → AI Endorsement, rose → expertises par secteur, rouge → Création), retrouvée par le lien
       // de la ligne : une offre absente de l'accueil laisse sa boule hors de l'écran pendant la séquence des offres
-      const BALL_SLUG = ['la-marque-dans-les-ia', null, 'creation'];
+      const BALL_SLUG = ['la-marque-dans-les-ia', 'clients', 'creation'];
       const ROW = BALL_SLUG.map((slug) => rows.findIndex((o) => (o.getAttribute('href') || '').endsWith('/' + slug)));
       // place de chaque boule dans le logo jaune (fractions de la signature : x, y, rayon) : corail en bas à droite,
       // rose en bas à gauche, rouge en haut à gauche — même ordre que la colonne des offres (rouge en haut)

@@ -34,7 +34,7 @@ const T = fr
       cta2: 'Explorer le portfolio',
       projects: 'Nos projets',
       clients: 'Marques & Maisons accompagnées',
-      offers: 'Nos offres',
+      offers: 'Nos offres et expertises',
       kicker: "L'agence",
       studios: 'Les Studios',
       meet: "Rencontrer l'équipe",
@@ -49,7 +49,7 @@ const T = fr
       cta2: 'Explore portfolio',
       projects: 'Our projects',
       clients: 'Selected Clients & Houses',
-      offers: 'Our practices',
+      offers: 'Our offers and expertise',
       kicker: 'The agency',
       studios: 'The Studios',
       meet: 'Meet the team',
@@ -182,14 +182,22 @@ const rowA = marquee.filter((_, i) => i % 2 === 0);
 const rowB = marquee.filter((_, i) => i % 2 === 1);
 
 const stats = about.stats.slice(0, 3);
-// offres présentées sur l'accueil : Création et AI Endorsement
-const HOME_OFFERS = offers;
 const HOME_OFFER_TEXT = {
   'la-marque-dans-les-ia': {
     fr: { title: 'BrunierObadia AI Endorsement', text: "Ne soyez pas seulement trouvé par l'IA. Soyez recommandé. Nous mesurons ce que les IA disent de votre marque et nous la faisons passer de la mention à la recommandation, avec des preuves, pour des résultats." },
     en: { title: 'BrunierObadia AI Endorsement', text: "Don't just be found by AI. Be recommended. We measure what AI assistants say about your brand and move it from mention to recommendation, with proof, for results." },
   },
 };
+// lignes de la section offres : Création, les expertises par secteur (pages /clients/<secteur>), AI Endorsement.
+// Trois lignes, une par boule : rouge en haut, rose au milieu, corail en bas (même ordre que le logo).
+const offerRow = (o) => ({ href: L(`/offres/${o.slug}`), title: HOME_OFFER_TEXT[o.slug]?.[lang]?.title || o[lang].title, text: HOME_OFFER_TEXT[o.slug]?.[lang]?.text || o[lang].text });
+const HOME_ROWS = [
+  offerRow(offers.find((o) => o.slug === 'creation')),
+  lang === 'en'
+    ? { href: L('/clients'), title: 'Expertise by sector', text: 'Luxury and jewellery, culture and museums, automotive, banking and insurance: what we do for each sector, with our work.' }
+    : { href: L('/clients'), title: 'Nos expertises par secteur', text: 'Luxe et joaillerie, culture et musées, automobile, banque et assurance : ce que nous faisons pour chaque secteur, avec nos réalisations.' },
+  offerRow(offers.find((o) => o.slug === 'la-marque-dans-les-ia')),
+];
 ---
 <div class="op">
   <!-- HERO bordeaux -->
@@ -344,11 +352,11 @@ const HOME_OFFER_TEXT = {
     <div class="op-frame">
       <h2 class="op-h2" data-reveal>{T.offers}</h2>
       <ul class="op-offer-list">
-        {HOME_OFFERS.map((o) => (
+        {HOME_ROWS.map((o) => (
           <li data-reveal="row">
-            <a class="op-offer" href={L(`/offres/${o.slug}`)}>
-              <h3>{HOME_OFFER_TEXT[o.slug]?.[lang]?.title || o[lang].title}</h3>
-              <p>{HOME_OFFER_TEXT[o.slug]?.[lang]?.text || o[lang].text}</p>
+            <a class="op-offer" href={o.href}>
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
               <img class="op-offer-go" src="/brand/icon-offer-arrow.svg" alt="" width="17" height="19" />
             </a>
           </li>
