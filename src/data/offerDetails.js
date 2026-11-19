@@ -65,7 +65,7 @@ export const offerDetails = {
         },
         {
           title: '03. L’Expérience des Plus Grandes Gouvernances',
-          content: 'Bénéficiez de la perspective unique de Jean-Paul Brunier, qui a conseillé pendant trois décennies les présidents et directeurs généraux des fleurons du CAC40 et d’institutions internationales, et de Christophe Attelé, spécialiste reconnu des dynamiques humaines et des transformations organisationnelles. Cette double compétence garantit un conseil de haute maturité, lucide et immédiatement applicable.'
+          content: 'Jean-Paul Brunier a passé vingt-deux ans chez Publicis Groupe, dont il a présidé l’agence Leo Burnett France à partir de 2008, avant d’en devenir global client leader en 2018. Il conseille directions générales et comités exécutifs sur leur stratégie de marque. Christophe Attelé, ancien dirigeant d’entreprise, apporte sa pratique de la transformation des organisations.'
         },
         {
           title: '04. Un Actif Pérenne et Protecteur de Valeur',
@@ -87,7 +87,7 @@ export const offerDetails = {
         },
         {
           title: '03. Decades of Boardroom Advisory Leadership',
-          content: 'Gain direct access to the unmatched track record of Jean-Paul Brunier, former president of Leo Burnett France and a Publicis Groupe executive for twenty-two years, who has advised chairpersons and leadership teams of major companies and institutions, paired with Christophe Attelé’s deep mastery of human dynamics and corporate change management.'
+          content: 'Jean-Paul Brunier spent twenty-two years at Publicis Groupe, where he became president of Leo Burnett France in 2008 and global client leader in 2018. He advises chief executives and executive committees on brand strategy. Christophe Attelé, a former company executive, brings his practice of organisational transformation.'
         },
         {
           title: '04. Building Resilient Enterprise Value',

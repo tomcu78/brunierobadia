@@ -197,6 +197,7 @@ const stats = about.stats.slice(0, 3);
         <span class="op-title-a"><span style="--l:0">{T.h1a}</span></span>
         <span class="op-title-a"><span style="--l:1">{T.h1b}</span></span>
         <span class="op-title-b"><span style="--l:2">{T.sub[0]}</span></span>
+        <span class="sr-only">{lang === 'en' ? ' and ' : ' et '}</span>
         <span class="op-title-b"><span style="--l:3">{T.sub[1]}</span></span>
       </h1>
       <p class="op-desc">{T.desc.split('Jean-Paul Brunier').map((part, i) => <>{i > 0 && <a class="op-jp" href={L('/jean-paul-brunier')}>Jean-Paul Brunier</a>}{part}</>)}</p>
