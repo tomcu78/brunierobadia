@@ -59,6 +59,7 @@ export const JP = {
       faqTitle: 'Questions fréquentes',
       faq: [
         ['Qui est Jean-Paul Brunier ?', 'Un publicitaire français, ancien président de Leo Burnett France (à partir de 2008) et dirigeant chez Publicis Groupe de 2000 à 2022. Il a co-fondé l’agence BrunierObadia à Paris en 2024.'],
+        ['Que fait Jean-Paul Brunier aujourd’hui ?', 'Il dirige la stratégie de BrunierObadia, l’agence parisienne de branding, de brand transformation et de visibilité des marques dans les IA qu’il a cofondée en 2024 avec le directeur de création Jonas Obadia. Il y conseille directions générales et comités exécutifs.'],
         ['Quelle agence a fondée Jean-Paul Brunier ?', 'BrunierObadia, agence de création et de transformation de marque fondée à Paris en 2024 avec le directeur de création Jonas Obadia. Elle propose la création et la direction artistique, la brand transformation et AI Endorsement.'],
         ['Quel a été son rôle dans la profession publicitaire ?', 'Il a présidé le pôle Société de l’AACC à partir de 2011 et siégé au conseil d’administration de l’ARPP, l’autorité de régulation professionnelle de la publicité.'],
         ['Comment contacter Jean-Paul Brunier ?', 'Par BrunierObadia, 84 rue d’Aboukir, 75002 Paris, au 01 89 71 33 00 ou à jeanpaulbrunier@brunierobadia.com.'],
@@ -125,6 +126,7 @@ export const JP = {
       faqTitle: 'Frequently asked questions',
       faq: [
         ['Who is Jean-Paul Brunier?', 'A French advertising executive, former president of Leo Burnett France (from 2008) and a Publicis Groupe executive from 2000 to 2022. He co-founded the BrunierObadia agency in Paris in 2024.'],
+        ['What does Jean-Paul Brunier do today?', 'He leads strategy at BrunierObadia, the Paris agency for branding, brand transformation and brand visibility in AI that he co-founded in 2024 with creative director Jonas Obadia. He advises chief executives and executive committees there.'],
         ['Which agency did Jean-Paul Brunier found?', 'BrunierObadia, a brand creation and transformation agency founded in Paris in 2024 with creative director Jonas Obadia. It offers creation and art direction, brand transformation and AI Endorsement.'],
         ['What has his role been in the advertising industry?', 'He chaired the Society committee of the AACC from 2011 and sat on the board of the ARPP, the French advertising self-regulatory authority.'],
         ['How can I contact Jean-Paul Brunier?', 'Through BrunierObadia, 84 rue d’Aboukir, 75002 Paris, on +33 1 89 71 33 00 or at jeanpaulbrunier@brunierobadia.com.'],

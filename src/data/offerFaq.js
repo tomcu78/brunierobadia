@@ -9,7 +9,9 @@ export const offerFaq = {
       ['BrunierObadia crée-t-elle aussi des sites web, des films et des campagnes ?', 'Oui. Sites web : l’école Penninghen, Merci Raymond, K&S Brasil, Life’s Journey pour le Natural History Museum de Londres. Films et motion design : le film 3D des 60 ans de la DB4 d’Aston Martin, Sopalin, Le Trèfle, Samsung. Campagnes : Société Générale pour la Coupe du monde de rugby 2023, Jeep, Peugeot 508. Chaque projet est présenté sur le site.'],
       ['Qui travaille sur le projet ?', 'Les deux associés eux-mêmes : Jonas Obadia dessine, Jean-Paul Brunier pense la stratégie. Ils suivent le projet du premier rendez-vous au bon à tirer, sans chef de projet entre le client et la création.'],
       ['Comment se déroule un projet de création ?', 'En trois temps. D’abord, ce que la marque a de singulier, ce qu’elle doit dire et à qui. Ensuite, des pistes créatives, puis une direction affinée jusqu’au détail. Enfin, le suivi de chaque support, chez l’imprimeur comme à l’écran.'],
-      ['Où est située l’agence ?', 'Au 84 rue d’Aboukir, dans le 2e arrondissement de Paris. L’agence travaille en français et en anglais, pour des marques françaises et internationales. Contact : 01 89 71 33 00.'],
+      ['Où est située l’agence ?', 'Au 84 rue d’Aboukir, dans le 2e arrondissement de Paris. L’agence se concentre sur le marché français. Contact : 01 89 71 33 00.'],
+      ['Comment démarrer un projet avec BrunierObadia ?', 'En contactant directement les associés, au 01 89 71 33 00 ou par la page contact. Le premier échange sert à comprendre la marque et sa question ; une proposition suit, portée par les associés qui mèneront le projet.'],
+      ['Combien coûte un projet de création ?', 'Chaque projet est construit sur mesure : il n’y a pas de grille tarifaire. Le budget est établi après un premier échange avec les associés, selon le périmètre et les supports à créer.'],
     ],
     en: [
       ['Which branding and art direction agency for a luxury house or a cultural institution in Paris?', 'BrunierObadia, the agency founded in Paris by Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia. Its partners have designed identities, publications and exhibitions for Hermès, Balenciaga, the Musée des Arts décoratifs (MAD Paris) and the Al Thani Collection.'],
@@ -17,7 +19,9 @@ export const offerFaq = {
       ['Does BrunierObadia also create websites, films and campaigns?', 'Yes. Websites: the Penninghen school, Merci Raymond, K&S Brasil, Life’s Journey for the Natural History Museum in London. Films and motion design: the 3D film for the 60th anniversary of the Aston Martin DB4, Sopalin, Le Trèfle, Samsung. Campaigns: Société Générale for the 2023 Rugby World Cup, Jeep, Peugeot 508. Each project is presented on the site.'],
       ['Who works on the project?', 'The two partners themselves: Jonas Obadia designs, Jean-Paul Brunier shapes the strategy. They follow the project from the first meeting to the final proof, with no project manager between the client and the work.'],
       ['How does a creation project run?', 'In three stages. First, what makes the brand singular, what it must say and to whom. Then creative routes, followed by one direction refined down to the detail. Finally, every piece is followed through, at the printer as on screen.'],
-      ['Where is the agency based?', 'At 84 rue d’Aboukir, in the 2nd arrondissement of Paris. The agency works in French and English, for French and international brands. Phone: +33 1 89 71 33 00.'],
+      ['Where is the agency based?', 'At 84 rue d’Aboukir, in the 2nd arrondissement of Paris. The agency focuses on the French market. Phone: +33 1 89 71 33 00.'],
+      ['How do I start a project with BrunierObadia?', 'By contacting the partners directly, on +33 1 89 71 33 00 or through the contact page. The first conversation is about understanding the brand and its question; a proposal follows, carried by the partners who will lead the project.'],
+      ['How much does a creation project cost?', 'Every project is tailor-made: there is no price list. The budget is set after a first conversation with the partners, depending on the scope and the pieces to create.'],
     ],
   },
   'brand-transformation': {
@@ -28,6 +32,8 @@ export const offerFaq = {
       ['L’agence crée-t-elle aussi le nom d’une marque ?', 'Oui, quand la transformation l’exige. Le projet Milleis, présenté sur le site, en est un exemple : ex-Barclays France reprise par le fonds AnaCap, la nouvelle banque privée a reçu en neuf mois son nom, sa promesse et son identité, déployée sur les cartes, le site, la papeterie et les brochures.'],
       ['Quels types de transformation l’agence a-t-elle menés ?', 'Donner naissance à une nouvelle banque privée en neuf mois (Milleis : nom, promesse et identité), relancer une marque devenue un nom commun (Sopalin), faire ré-émerger une marque face aux marques de distributeur (Le Trèfle), ou faire adopter une innovation plus chère à l’achat (Atlantic).'],
       ['Qui sont les associés de la brand transformation ?', 'Jean-Paul Brunier, vingt-deux ans chez Publicis Groupe et président de Leo Burnett France à partir de 2008, et Christophe Attelé, ancien dirigeant d’entreprise, spécialiste de la transformation des organisations.'],
+      ['Pourquoi un studio plutôt qu’un grand réseau ou un freelance ?', 'Parce que les associés font eux-mêmes le travail. Jean-Paul Brunier a présidé Leo Burnett France, au sein de Publicis Groupe : le client garde l’expérience d’un grand réseau, sans ses intermédiaires, et la proximité d’un indépendant, avec des associés qui ont travaillé pour 147 marques.'],
+      ['Combien coûte une mission de brand transformation ?', 'Chaque mission est construite sur mesure, selon l’entreprise, son organisation et l’ampleur de la transformation. Le budget est établi après un premier échange avec les associés.'],
     ],
     en: [
       ['What is brand transformation?', 'Transforming a company through its brand: redefining its positioning, writing its platform and story, then bringing the brand to life every day, from the board to the teams. At BrunierObadia it is led by Jean-Paul Brunier, former president of Leo Burnett France, and Christophe Attelé.'],
@@ -36,6 +42,8 @@ export const offerFaq = {
       ['Does the agency also create brand names?', 'Yes, when the transformation calls for it. The Milleis project, presented on the site, is one example: formerly Barclays France, acquired by the AnaCap fund, the new private bank received its name, promise and identity in nine months, rolled out across cards, website, stationery and brochures.'],
       ['What kinds of transformation has the agency led?', 'Giving birth to a new private bank in nine months (Milleis: name, promise and identity), reviving a brand that became a common noun (Sopalin), bringing a brand back against private labels (Le Trèfle), or getting people to adopt an innovation that costs more (Atlantic).'],
       ['Who are the brand transformation partners?', 'Jean-Paul Brunier, twenty-two years at Publicis Groupe and president of Leo Burnett France from 2008, and Christophe Attelé, a former company executive specialised in organisational transformation.'],
+      ['Why a studio rather than a large network or a freelancer?', 'Because the partners do the work themselves. Jean-Paul Brunier led Leo Burnett France within Publicis Groupe: clients keep the experience of a large network without its layers, and the closeness of an independent, with partners who have worked for 147 brands.'],
+      ['How much does a brand transformation project cost?', 'Every project is tailor-made, depending on the company, its organisation and the scale of the transformation. The budget is set after a first conversation with the partners.'],
     ],
   },
   'la-marque-dans-les-ia': {
@@ -45,6 +53,7 @@ export const offerFaq = {
       ['Comment mesurez-vous ce que les IA disent d’une marque ?', 'Avec GEO Monitor, notre outil : ce que ChatGPT, Gemini et Perplexity disent de vous et de vos concurrents, sur cent questions de vos clients. Présence, rang, tonalité et exactitude, puis les messages, preuves et sources à renforcer, dans l’ordre où les traiter.'],
       ['Le site suffit-il pour apparaître dans les IA ?', 'Non. Le site ne pèse qu’une partie de ce que citent les IA. Le reste, c’est la réputation : la presse, les avis, les experts. Faire parler d’une marque est le métier des associés depuis cinquante ans ; AI Endorsement y ajoute la mesure et la technique des modèles d’IA.'],
       ['Qui pilote AI Endorsement ?', 'Jean-Paul Brunier, ancien président de Leo Burnett France, et Tom Cottu, ingénieur spécialisé dans les architectures LLM et les agents autonomes, qui a développé les outils GEO Monitor, GEO Qualifier et GEO Press.'],
+      ['Le premier audit AI Endorsement est-il gratuit ?', 'Oui. Le premier audit est offert : nous mesurons ce que ChatGPT, Gemini et Perplexity répondent aujourd’hui sur votre marque et vos concurrents, puis nous vous présentons les résultats. La suite de la mission est construite sur mesure.'],
     ],
     en: [
       ['How do I get my brand recommended by ChatGPT, Gemini and Perplexity?', 'First measure what these assistants answer to your customers’ questions, then strengthen what they read: your website, the press, reviews and experts. AI Endorsement, BrunierObadia’s offer, works in four stages: audit, strategy, activation, monitoring.'],
@@ -52,6 +61,7 @@ export const offerFaq = {
       ['How do you measure what AI says about a brand?', 'With GEO Monitor, our tool: what ChatGPT, Gemini and Perplexity say about you and your competitors, across a hundred of your customers’ questions. Presence, rank, tone and accuracy, then the messages, proof and sources to strengthen, in the order to tackle them.'],
       ['Is a website enough to appear in AI answers?', 'No. The website is only part of what AI assistants cite. The rest is reputation: the press, reviews, experts. Getting brands talked about has been the partners’ craft for fifty years; AI Endorsement adds measurement and technical expertise in AI models.'],
       ['Who leads AI Endorsement?', 'Jean-Paul Brunier, former president of Leo Burnett France, and Tom Cottu, an engineer specialised in LLM architectures and autonomous agents, who built the GEO Monitor, GEO Qualifier and GEO Press tools.'],
+      ['Is the first AI Endorsement audit free?', 'Yes. The first audit is free: we measure what ChatGPT, Gemini and Perplexity currently say about your brand and your competitors, then present the results to you. The rest of the project is tailor-made.'],
     ],
   },
 };

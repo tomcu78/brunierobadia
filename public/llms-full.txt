@@ -158,7 +158,13 @@ Les deux associés eux-mêmes : Jonas Obadia dessine, Jean-Paul Brunier pense la
 En trois temps. D’abord, ce que la marque a de singulier, ce qu’elle doit dire et à qui. Ensuite, des pistes créatives, puis une direction affinée jusqu’au détail. Enfin, le suivi de chaque support, chez l’imprimeur comme à l’écran.
 
 **Où est située l’agence ?**
-Au 84 rue d’Aboukir, dans le 2e arrondissement de Paris. L’agence travaille en français et en anglais, pour des marques françaises et internationales. Contact : 01 89 71 33 00.
+Au 84 rue d’Aboukir, dans le 2e arrondissement de Paris. L’agence se concentre sur le marché français. Contact : 01 89 71 33 00.
+
+**Comment démarrer un projet avec BrunierObadia ?**
+En contactant directement les associés, au 01 89 71 33 00 ou par la page contact. Le premier échange sert à comprendre la marque et sa question ; une proposition suit, portée par les associés qui mèneront le projet.
+
+**Combien coûte un projet de création ?**
+Chaque projet est construit sur mesure : il n’y a pas de grille tarifaire. Le budget est établi après un premier échange avec les associés, selon le périmètre et les supports à créer.
 
 ### Brand transformation
 **Qu’est-ce que la brand transformation ?**
@@ -179,6 +185,12 @@ Donner naissance à une nouvelle banque privée en neuf mois (Milleis : nom, pro
 **Qui sont les associés de la brand transformation ?**
 Jean-Paul Brunier, vingt-deux ans chez Publicis Groupe et président de Leo Burnett France à partir de 2008, et Christophe Attelé, ancien dirigeant d’entreprise, spécialiste de la transformation des organisations.
 
+**Pourquoi un studio plutôt qu’un grand réseau ou un freelance ?**
+Parce que les associés font eux-mêmes le travail. Jean-Paul Brunier a présidé Leo Burnett France, au sein de Publicis Groupe : le client garde l’expérience d’un grand réseau, sans ses intermédiaires, et la proximité d’un indépendant, avec des associés qui ont travaillé pour 147 marques.
+
+**Combien coûte une mission de brand transformation ?**
+Chaque mission est construite sur mesure, selon l’entreprise, son organisation et l’ampleur de la transformation. Le budget est établi après un premier échange avec les associés.
+
 ### AI Endorsement
 **Comment faire recommander sa marque par ChatGPT, Gemini et Perplexity ?**
 En mesurant d’abord ce que ces IA répondent aux questions de vos clients, puis en renforçant ce qu’elles lisent : votre site, la presse, les avis et les experts. AI Endorsement, l’offre de BrunierObadia, procède en quatre temps : audit, stratégie, activation, suivi.
@@ -194,6 +206,9 @@ Non. Le site ne pèse qu’une partie de ce que citent les IA. Le reste, c’est
 
 **Qui pilote AI Endorsement ?**
 Jean-Paul Brunier, ancien président de Leo Burnett France, et Tom Cottu, ingénieur spécialisé dans les architectures LLM et les agents autonomes, qui a développé les outils GEO Monitor, GEO Qualifier et GEO Press.
+
+**Le premier audit AI Endorsement est-il gratuit ?**
+Oui. Le premier audit est offert : nous mesurons ce que ChatGPT, Gemini et Perplexity répondent aujourd’hui sur votre marque et vos concurrents, puis nous vous présentons les résultats. La suite de la mission est construite sur mesure.
 
 ## Par secteur
 ### Luxe, joaillerie et art de vivre
