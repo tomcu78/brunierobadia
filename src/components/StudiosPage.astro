@@ -19,7 +19,6 @@ const T = {
     title: 'Un stratège et un créatif.',
     lead: 'BrunierObadia réunit Jean-Paul Brunier, stratège et ancien président de Leo Burnett France, et Jonas Obadia, directeur de création, que plus de trente ans séparent. Un studio léger, à Paris, où ceux que vous rencontrez sont ceux qui font.',
     statement: 'Nous décloisonnons les métiers : la stratégie, la création et la fabrication sont pensées ensemble, par les associés eux-mêmes, du premier rendez-vous au dernier détail.',
-    stats: [['50', 'ans d’expérience cumulée'], ['147', 'marques accompagnées'], ['21', 'secteurs']],
     jp: {
       kicker: 'Co-fondateur · Stratégie',
       name: 'Jean-Paul Brunier',
@@ -81,7 +80,6 @@ const T = {
     title: 'A strategist and a creative.',
     lead: 'BrunierObadia brings together Jean-Paul Brunier, strategist and former president of Leo Burnett France, and Jonas Obadia, creative director, more than thirty years apart. A light studio in Paris, where the people you meet are the people who do the work.',
     statement: 'We break down silos: strategy, creation and making are thought through together, by the partners themselves, from the first meeting to the last detail.',
-    stats: [['50', 'years of combined experience'], ['147', 'brands served'], ['21', 'sectors']],
     jp: {
       kicker: 'Co-founder · Strategy',
       name: 'Jean-Paul Brunier',
@@ -159,9 +157,6 @@ const pad = (i) => String(i + 1).padStart(2, '0');
 
 <section class="st-intro" data-st-reveal>
   <p class="st-statement">{T.statement}</p>
-  <div class="st-stats">
-    {T.stats.map(([v, l]) => <div><b>{v}</b><span>{l}</span></div>)}
-  </div>
 </section>
 
 <!-- Jean-Paul Brunier -->
@@ -287,12 +282,6 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   /* 2. manifeste et chiffres */
   .st-intro { padding: clamp(24px, 3vw, 48px) 0 clamp(100px, 10vw, 170px) !important; }
   .st-statement { max-width: 30ch; margin: 0; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -0.035em; line-height: 1.15; }
-  .st-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(48px, 5vw, 72px); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .st-stats div { padding: 28px 28px 30px 0; border-right: 1px solid var(--line); }
-  .st-stats div + div { padding-left: 28px; }
-  .st-stats div:last-child { border-right: 0; }
-  .st-stats b { display: block; font-weight: 700; font-size: clamp(38px, 3.4vw, 49px); letter-spacing: -0.04em; line-height: 1; }
-  .st-stats span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
   /* 3. Jean-Paul Brunier : bande bordeaux */
   .st-jp {
@@ -378,9 +367,9 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   .st-method li p { margin: 0; max-width: 32ch; font-size: clamp(13px, 1vw, 15px); line-height: 1.4; color: #2b2b2b; }
 
   /* apparitions */
-  .is-pending :is(.st-statement, .st-stats, .st-kicker, .st-title, .st-name, .st-role, .st-bio, .st-focus) { opacity: 0; translate: 0 22px; }
-  .is-in :is(.st-statement, .st-stats, .st-kicker, .st-title, .st-name, .st-role, .st-bio, .st-focus) { opacity: 1; translate: 0 0; transition: opacity 1000ms ease, translate 1200ms cubic-bezier(.16, 1, .3, 1); }
-  .is-in :is(.st-stats, .st-name, .st-title) { transition-delay: 100ms; }
+  .is-pending :is(.st-statement, .st-kicker, .st-title, .st-name, .st-role, .st-bio, .st-focus) { opacity: 0; translate: 0 22px; }
+  .is-in :is(.st-statement, .st-kicker, .st-title, .st-name, .st-role, .st-bio, .st-focus) { opacity: 1; translate: 0 0; transition: opacity 1000ms ease, translate 1200ms cubic-bezier(.16, 1, .3, 1); }
+  .is-in :is(.st-name, .st-title) { transition-delay: 100ms; }
   .is-in :is(.st-role) { transition-delay: 180ms; }
   .is-in :is(.st-bio, .st-focus) { transition-delay: 260ms; }
   .st-jp.is-pending .st-portrait img { clip-path: inset(100% 0 0 0); scale: 1.1; }
@@ -389,10 +378,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   .is-in :is(.st-path li, .st-press li, .st-works li, .st-grid article, .st-method li, .st-tools li) { opacity: 1; translate: 0 0; transition: opacity 900ms ease, translate 1100ms cubic-bezier(.16, 1, .3, 1); transition-delay: calc(300ms + var(--i, 0) * 90ms); }
 
   @media (max-width: 900px) {
-    .st-stats { grid-template-columns: minmax(0, 1fr); }
-    .st-stats div, .st-stats div + div { padding: 22px 0; border-right: 0; }
-    .st-stats div + div { border-top: 1px solid var(--line); }
-    .st-jp { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'photo' 'copy' 'path' 'press'; }
+          .st-jp { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'photo' 'copy' 'path' 'press'; }
     .st-portrait { max-width: 360px; }
     .st-jonas, section.st-tom, .st-grid, .st-method ol { grid-template-columns: minmax(0, 1fr); }
     section.st-person { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'photo' 'copy' 'extra'; }
