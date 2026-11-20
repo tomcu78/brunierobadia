@@ -172,7 +172,7 @@ const ranked = [...new Set(clients.flatMap((c) => c.brands))]
 // taille d'affichage pour un poids visuel égal (logo recadré, densité d'encre mesurée : voir src/lib/logoSize.js)
 const marquee = ranked.map((b) => {
   const lg = clientLogos[keyOf(b)];
-  const n = logoSize(lg.src, 34);
+  const n = logoSize(lg.src, 46);
   return n ? { name: b, src: n.src, dark: !!lg.dark, lh: n.size, w: n.w, h: n.h } : { name: b, src: lg.src, dark: !!lg.dark, lh: 24, w: 100, h: 40 };
 });
 // trois rangées : réparties dans l'ordre (les plus grandes marques en tête de chaque rangée), puis, dans chaque
@@ -1251,7 +1251,7 @@ const HOME_ROWS = [
   /* ---------- MARQUES ---------- */
   .op-clients { padding-top: calc(35.5 * var(--u)) !important; color: var(--ink); }
   .op-clients .op-h2 { margin-bottom: calc(60 * var(--u)); }
-  .op-marquee { overflow: hidden; height: calc(66 * var(--u)); min-height: 52px; } /* assez haut pour les emblèmes agrandis (rien de rogné) */
+  .op-marquee { overflow: hidden; height: calc(80 * var(--u)); min-height: 60px; } /* assez haut pour les emblèmes agrandis (rien de rogné) */
   .op-marquee--b, .op-marquee--c { margin-top: calc(22 * var(--u)); }
   .op-marquee--c { margin-bottom: calc(111 * var(--u)); }
   /* l'écart est une marge à droite de chaque logo (pas un gap) : la bande vaut exactement deux fois la série,
@@ -1580,7 +1580,7 @@ const HOME_ROWS = [
     /* Marques & Maisons */
     .op-clients { padding: 44px 0 !important; }
     .op-clients .op-h2 { margin-bottom: 24px; padding: 0 16px; font-size: 24px; }
-    .op-marquee { height: 52px; }
+    .op-marquee { height: 62px; }
     .op-marquee--b, .op-marquee--c { margin-top: 10px; padding: 0; }
     .op-logo { margin-right: 36px; }
     .op-logo { font-size: 11px; }
