@@ -1,4 +1,12 @@
 // Ordre d'affichage des clients : les plus grandes entreprises et maisons d'abord (taille, notoriété mondiale).
 // Utilisé par la page Clients et par le bandeau de logos de l'accueil.
 export const RANK = ['APPLE','SAMSUNG','COCA-COLA','NIKE','CHANEL',"L'ORÉAL",'PROCTER & GAMBLE','DIOR','HERMÈS','NESTLÉ','TOTAL ENERGIES','PHILIP MORRIS','AXA','ALLIANZ','BNP PARIBAS','PFIZER','ROCHE','SANOFI','CARTIER','ADIDAS','AIR FRANCE','RENAULT','PEUGEOT','NISSAN','FIAT','BMW','GENERAL MOTORS','JEEP','ALFA ROMEO','ASTON MARTIN','ABARTH','DANONE','LINDT',"KELLOGG'S",'CHRYSLER','EDF','VINCI','INTERMARCHÉ','CISCO','MOËT & CHANDON','HENNESSY','DOM PÉRIGNON','BULGARI','LANCÔME','GUERLAIN','BALENCIAGA','GIVENCHY','VALENTINO','HUGO BOSS','PIAGET','JAEGER-LECOULTRE','CHAUMET','CRÉDIT AGRICOLE','SOCIÉTÉ GÉNÉRALE','BARCLAYS','LA POSTE','COSTA CROISIÈRES','ONU','UNESCO','PSG','JORDAN','TF1','FRANCE TELEVISION','SFR','VICHY','HELENA RUBINSTEIN','ACQUA DI PARMA','COTY PARFUMS','GILEAD','JANSSEN','LAFARGE','SUEZ','VALEO','MAZARS','CNP','MACIF','CENTURY 21','INGENICO','ALTICE','PMU','FRANÇAISE DES JEUX','BETFAIR','CENTRE POMPIDOU','NATURAL HISTORY MUSEUM','CNRS','OLYMPIQUE LYONNAIS','OL GROUPE','FÉDÉRATION FRANÇAISE DE RUGBY','PRISMA MEDIA','LE POINT','MARIE-CLAIRE','GEO','NRJ','DACIA','YOPLAIT','ENERGIZER','ROWENTA','WEIGHT WATCHERS','THOMSON','CHARAL','UNITED BISCUITS','PETIT NAVIRE','LE GAULOIS','IXINA'];
-export const rankOf = (name) => { const i = RANK.indexOf(name); return i < 0 ? 999 : i; };
+// Marques mises en avant (sélection validée par Tom le 20/11/2026) : elles ouvrent le défilé de l'accueil et la
+// grille de la page Clients, dans cet ordre ; les autres suivent selon RANK.
+export const FEATURED = ['HERMÈS', 'CHANEL', 'DIOR', 'BALENCIAGA', 'CARTIER', 'SAMSUNG', 'APPLE', 'COCA-COLA', "L'ORÉAL", 'NIKE', 'ASTON MARTIN', 'PEUGEOT', 'SOCIÉTÉ GÉNÉRALE', 'AXA', 'TOTAL ENERGIES', 'AIR FRANCE', 'MOËT & CHANDON', 'NATURAL HISTORY MUSEUM', 'CENTRE POMPIDOU'];
+export const rankOf = (name) => {
+  const f = FEATURED.indexOf(name);
+  if (f >= 0) return f;
+  const i = RANK.indexOf(name);
+  return i < 0 ? 9999 : 100 + i;
+};
