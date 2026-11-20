@@ -118,7 +118,7 @@
   "src": "/logos/clients/sidaction.svg"
  },
  "ONU": {
-  "src": "/logos/clients/onu.svg"
+  "src": "/logos/clients/onu-nom.svg"
  },
  "MINISTEREDELACULTURE": {
   "src": "/logos/clients/ministere-de-la-culture.webp"
@@ -291,7 +291,7 @@
   "src": "/logos/balenciaga.svg"
  },
  "ASTONMARTIN": {
-  "src": "/logos/aston-martin.svg"
+  "src": "/logos/clients/aston-martin-nom.svg"
  },
  "JEEP": {
   "src": "/logos/jeep.svg"
@@ -309,10 +309,10 @@
   "src": "/logos/piaget.svg"
  },
  "PEUGEOT": {
-  "src": "/logos/peugeot.svg"
+  "src": "/logos/clients/peugeot-nom.svg"
  },
  "RENAULT": {
-  "src": "/logos/renault.svg"
+  "src": "/logos/clients/renault-nom.svg"
  },
  "NISSAN": {
   "src": "/logos/nissan.svg"
@@ -327,10 +327,10 @@
   "src": "/logos/cisco.svg"
  },
  "SFR": {
-  "src": "/logos/sfr.webp"
+  "src": "/logos/clients/sfr-2022.svg"
  },
  "TOTALENERGIES": {
-  "src": "/logos/total-energies.svg"
+  "src": "/logos/clients/totalenergies-2021.svg"
  },
  "SOCIETEGENERALE": {
   "src": "/logos/societe-generale.svg"
@@ -345,7 +345,7 @@
   "src": "/logos/cnrs.svg"
  },
  "CENTREPOMPIDOU": {
-  "src": "/logos/centre-pompidou.svg"
+  "src": "/logos/clients/centre-pompidou-nom.svg"
  },
  "LOREAL": {
   "src": "/logos/loreal.svg"
@@ -354,10 +354,10 @@
   "src": "/logos/air-france.svg"
  },
  "NIKE": {
-  "src": "/logos/nike.svg"
+  "src": "/logos/clients/nike-nom.svg"
  },
  "ADIDAS": {
-  "src": "/logos/adidas.svg"
+  "src": "/logos/clients/adidas-nom.svg"
  },
  "JORDANBRAND": {
   "src": "/logos/jordan.svg"
@@ -387,7 +387,7 @@
   "src": "/logos/clients/charal.webp"
  },
  "CHRYSLER": {
-  "src": "/logos/clients/chrysler.svg"
+  "src": "/logos/clients/chrysler-nom.svg"
  },
  "DACIA": {
   "src": "/logos/clients/dacia.svg"
