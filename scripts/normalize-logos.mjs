@@ -34,7 +34,7 @@ for (const [key, { src }] of Object.entries(logos)) {
   if (opaqueBg) for (let i = 0; i < px.length; i += 4) {
     if (px[i] > 245 && px[i + 1] > 245 && px[i + 2] > 245) px[i + 3] = 0;
   }
-  const trimmed = await sharp(px, { raw: info, limitInputPixels: false }).trim({ threshold: 1 }).toBuffer({ resolveWithObject: true });
+  const trimmed = await sharp(px, { raw: info, limitInputPixels: false }).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 }).toBuffer({ resolveWithObject: true });
   const tw = trimmed.info.width, th = trimmed.info.height;
   const scale = Math.min(H / th, 900 / tw);
   const w = Math.max(1, Math.round(tw * scale)), h = Math.max(1, Math.round(th * scale));

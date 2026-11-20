@@ -81,7 +81,7 @@ export const offers = [
     code: 'DISCIPLINE // 01',
     accent: '#e6ff00',
     fr: {
-      title: 'Création & Direction artistique',
+      title: 'BrunierObadia Création & Direction artistique',
       text: "BrunierObadia : direction artistique, identité, campagne, édition et fabrication d'exception.",
       scope: 'Haute Façon & Direction Artistique',
       lead: 'Jonas Obadia & Jean-Paul Brunier',
@@ -97,7 +97,7 @@ export const offers = [
       standard: '100% Haute façon artisanale & digitale',
     },
     en: {
-      title: 'Creation & Art Direction',
+      title: 'BrunierObadia Creation & Art Direction',
       text: 'BrunierObadia: art direction, brand identity, campaigns, publishing and collector production.',
       scope: 'Haute Façon & Art Direction',
       lead: 'Jonas Obadia & Jean-Paul Brunier',
@@ -124,7 +124,7 @@ export const offers = [
     code: 'DISCIPLINE // 02',
     accent: '#b800ff',
     fr: {
-      title: 'AI Endorsement',
+      title: 'BrunierObadia AI Endorsement',
       text: 'Ne soyez pas seulement trouvé par l\'IA. Soyez recommandé. Nous mesurons ce que les IA disent de votre marque et nous la faisons passer de la mention à la recommandation, avec des preuves.',
       scope: 'De la mention à l\'endorsement dans les réponses des IA',
       lead: 'Jean-Paul Brunier · Tom Cottu',
@@ -140,7 +140,7 @@ export const offers = [
       standard: 'Des progrès mesurés chaque mois, pas un rang garanti',
     },
     en: {
-      title: 'AI Endorsement',
+      title: 'BrunierObadia AI Endorsement',
       text: 'Don\'t just be found by AI. Be recommended. We measure what AI assistants say about your brand and move it from mention to recommendation, with proof.',
       scope: 'From mention to endorsement in AI answers',
       lead: 'Jean-Paul Brunier · Tom Cottu',

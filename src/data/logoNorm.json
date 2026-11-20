@@ -151,7 +151,7 @@
  },
  "/logos/clients/neon.svg": {
   "src": "/logos/norm/clients-neon-svg.webp",
-  "w": 578,
+  "w": 160,
   "h": 160,
   "cov": 1
  },
@@ -169,9 +169,9 @@
  },
  "/logos/clients/vsd.png": {
   "src": "/logos/norm/clients-vsd-png.webp",
-  "w": 304,
+  "w": 295,
   "h": 160,
-  "cov": 0.664
+  "cov": 0.677
  },
  "/logos/clients/geo.svg": {
   "src": "/logos/norm/clients-geo-svg.webp",
@@ -259,9 +259,9 @@
  },
  "/logos/clients/les-orphelins-apprentis.webp": {
   "src": "/logos/norm/clients-les-orphelins-apprentis-webp.webp",
-  "w": 160,
+  "w": 156,
   "h": 160,
-  "cov": 0.938
+  "cov": 0.946
  },
  "/logos/clients/olympique-lyonnais.svg": {
   "src": "/logos/norm/clients-olympique-lyonnais-svg.webp",
@@ -629,11 +629,11 @@
   "h": 160,
   "cov": 0.254
  },
- "/logos/clients/sfr-2022.svg": {
-  "src": "/logos/norm/clients-sfr-2022-svg.webp",
-  "w": 361,
+ "/logos/clients/sfr-2022.png": {
+  "src": "/logos/norm/clients-sfr-2022-png.webp",
+  "w": 160,
   "h": 160,
-  "cov": 1
+  "cov": 0.913
  },
  "/logos/clients/totalenergies-logo.svg": {
   "src": "/logos/norm/clients-totalenergies-logo-svg.webp",
@@ -752,8 +752,8 @@
  "/logos/clients/dacia.svg": {
   "src": "/logos/norm/clients-dacia-svg.webp",
   "w": 900,
-  "h": 100,
-  "cov": 0.479
+  "h": 98,
+  "cov": 0.484
  },
  "/logos/clients/yoplait.jpg": {
   "src": "/logos/norm/clients-yoplait-jpg.webp",
@@ -773,11 +773,11 @@
   "h": 160,
   "cov": 0.635
  },
- "/logos/clients/general-motors.webp": {
-  "src": "/logos/norm/clients-general-motors-webp.webp",
-  "w": 160,
+ "/logos/clients/general-motors-nom.svg": {
+  "src": "/logos/norm/clients-general-motors-nom-svg.webp",
+  "w": 600,
   "h": 160,
-  "cov": 0.437
+  "cov": 0.166
  },
  "/logos/clients/weight-watchers.webp": {
   "src": "/logos/norm/clients-weight-watchers-webp.webp",

@@ -42,8 +42,8 @@ export const JP = {
             'Il conseille directions générales et comités exécutifs sur leur stratégie de marque. Il accompagne la création avec Jonas Obadia et pilote AI Endorsement avec Tom Cottu : la mesure et l’amélioration de ce que ChatGPT, Gemini et Perplexity disent d’une marque.',
           ],
           links: [
-            ['Création & direction artistique', '/offres/creation'],
-            ['AI Endorsement', '/offres/la-marque-dans-les-ia'],
+            ['BrunierObadia Création & Direction artistique', '/offres/creation'],
+            ['BrunierObadia AI Endorsement', '/offres/la-marque-dans-les-ia'],
           ],
         },
       ],
@@ -108,8 +108,8 @@ export const JP = {
             'He advises chief executives and executive committees on brand strategy. He works on creation with Jonas Obadia and steers AI Endorsement with Tom Cottu: measuring and improving what ChatGPT, Gemini and Perplexity say about a brand.',
           ],
           links: [
-            ['Creation & art direction', '/offres/creation'],
-            ['AI Endorsement', '/offres/la-marque-dans-les-ia'],
+            ['BrunierObadia Creation & Art Direction', '/offres/creation'],
+            ['BrunierObadia AI Endorsement', '/offres/la-marque-dans-les-ia'],
           ],
         },
       ],

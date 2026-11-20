@@ -18,6 +18,7 @@ const details = offerDetails[offer.slug]?.[lang];
 
 // AI Endorsement a sa propre mise en page, sans projets d'exemple (aucun n'en relève)
 const isAI = offer.slug === 'la-marque-dans-les-ia';
+const other = offers.find((o) => o.slug !== offer.slug);
 // Création a aussi sa propre mise en page, qui inclut sa sélection de réalisations
 const isCreation = offer.slug === 'creation';
 const relatedProjects = (isAI || isCreation ? [] : offer.caseSlugs || [])
@@ -178,6 +179,23 @@ const service = {
     </article>
   </div>
 
+  {/* l'autre offre : les deux se complètent (même marque, mêmes associés) */}
+  <section class="offer-pair">
+    <div class="wrap">
+      <p class="offer-pair-k">L'offre complémentaire</p>
+      <a class="offer-pair-card" href={localizePath(`/offres/${other.slug}`, lang)}>
+        <img src={isAI ? '/brand/sphere-rouge-jour.webp' : '/brand/sphere-corail-jour.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />
+        <span class="offer-pair-txt">
+          <b>{other.fr.title}</b>
+          <span>{isAI
+            ? 'Pour être recommandée par les IA, une marque doit d’abord être claire, singulière et cohérente. La création et la direction artistique en posent les bases : identité, campagnes, édition. Les mêmes associés portent les deux offres.'
+            : 'Une marque bien dessinée doit aussi être bien citée. AI Endorsement prolonge ce travail : ChatGPT, Gemini et Perplexity connaissent votre marque et la recommandent. Les mêmes associés portent les deux offres.'}</span>
+        </span>
+        <i class="arw arw--right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+
   {faqItems.length > 0 && (
     <section class="offer-faq">
       <div class="wrap">
@@ -199,7 +217,7 @@ const service = {
       <span>brunier obadia · brunier obadia · brunier obadia ·&nbsp;</span>
     </div>
     <div class="wrap">
-      <h2>{isAI ? 'Parlons de ce que les IA disent de vous.' : `Un projet en ${offer.fr.title.toLowerCase()} ?`}</h2>
+      <h2>{isAI ? 'Parlons de ce que les IA disent de vous.' : 'Un projet de création ou de direction artistique ?'}</h2>
       <a class="mail" href={'/contact'}>Écrire aux associés →</a>
     </div>
   </section>
@@ -208,6 +226,16 @@ const service = {
 <style>
   /* questions fréquentes : repliées par défaut (la première ouverte), texte complet dans la page pour Google et les IA */
   .offer-faq { padding: clamp(64px, 7vw, 120px) 0; font-family: var(--sans); }
+  .offer-pair { padding: clamp(56px, 6vw, 100px) 0 0; font-family: var(--sans); border: 0; }
+  .offer-pair-k { margin: 0 0 18px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .offer-pair-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 3vw, 44px); padding: clamp(24px, 3vw, 40px) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
+  .offer-pair-card img { width: clamp(64px, 7vw, 104px); height: auto; }
+  .offer-pair-txt b { display: block; font-weight: 400; font-size: clamp(24px, 2.6vw, 40px); letter-spacing: -0.045em; line-height: 1.05; }
+  .offer-pair-txt span { display: block; margin-top: 12px; max-width: 62ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; color: #2b2b2b; }
+  .offer-pair-card .arw { width: 22px; transition: transform 220ms ease; }
+  .offer-pair-card:hover b { color: var(--bordeaux); }
+  .offer-pair-card:hover .arw { transform: translateX(4px); }
+  @media (max-width: 640px) { .offer-pair-card { grid-template-columns: auto minmax(0, 1fr); } .offer-pair-card .arw { display: none; } }
   @media (max-width: 820px) { .offer-faq { border-top: 3px solid var(--ink) !important; padding-top: 72px; } }
   .offer-faq .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px clamp(24px, 4vw, 64px); }
   .offer-faq h2 { margin: 0; font-weight: 400; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.04em; line-height: 1; }

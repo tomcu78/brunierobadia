@@ -12,7 +12,7 @@
  "/logos/clients/prisma-media.svg": 1.15,
  "/logos/clients/media-transports.webp": 1.1,
  "/logos/clients/archistorm.webp": 0.95,
- "/logos/clients/neon.svg": 1.1,
+ "/logos/clients/neon.svg": 0.85,
  "/logos/clients/femme-actuelle.webp": 1.2,
  "/logos/clients/atd-quart-monde.png": 1.1,
  "/logos/clients/federation-francaise-de-rugby.svg": 1.1,
@@ -51,7 +51,6 @@
  "/logos/peugeot.svg": 1.1,
  "/logos/clients/renault-nom.svg": 1.15,
  "/logos/nissan.svg": 1.05,
- "/logos/clients/sfr-2022.svg": 0.95,
  "/logos/clients/totalenergies-logo.svg": 1.15,
  "/logos/clients/centre-pompidou-nom.svg": 1.05,
  "/logos/air-france.svg": 0.95,
@@ -78,7 +77,8 @@
  "/logos/clients/petit-navire.webp": 1.25,
  "/logos/clients/le-gaulois.webp": 1.15,
  "/logos/cnrs.svg": 1.1,
- "/logos/clients/general-motors.webp": 0.95,
  "/logos/clients/go-sport.png": 1.05,
- "/logos/clients/credit-agricole-nom.svg": 1.2
+ "/logos/clients/credit-agricole-nom.svg": 1.2,
+ "/logos/clients/sfr-2022.png": 1.1,
+ "/logos/clients/general-motors-nom.svg": 1.3
 }
