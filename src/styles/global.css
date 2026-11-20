@@ -2185,3 +2185,9 @@ html.lenis, html.lenis body { height: auto; }
   .foot-legal-links > span[aria-hidden] { display: none; }
   .site-foot .foot-legal-links a { letter-spacing: 0.1em; }
 }
+
+/* appel vers le formulaire de contact (remplace l'ancien bandeau noir) */
+.cta-light{background:#fff;border-top:1px solid rgba(0,0,0,.12);padding:clamp(56px,8vw,110px) 0;text-align:center}
+.cta-light h2{font-size:clamp(28px,3.6vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:18ch;margin:0 auto 32px}
+.cta-light .btn-contact{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;background:var(--bordeaux,#6b0f1a);color:#fff;text-decoration:none;font-size:16px;transition:transform .2s cubic-bezier(.2,0,0,1),background .2s}
+.cta-light .btn-contact:hover{transform:translateY(-2px)}
