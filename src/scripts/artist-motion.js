@@ -178,11 +178,11 @@ export function initArtistMotion(root) {
     // dans le temps (comme les offres) ; retour au-dessus : elles regagnent leurs offres
     const trioT = [0, 0, 0];
     if (studios) {
+      studios.classList.add('has-trio');                           // les boules des chiffres sont jouées par les boules qui descendent
+      cleanups.push(() => studios.classList.remove('has-trio'));
       riseLines(studios.querySelector('.op-studios-title'), studios, 'top 80%', 'top 45%');
       // le texte des Studios contient des liens (Jean-Paul Brunier) : pas de découpe en lignes, qui les cacherait aux
-      // lecteurs d'écran et aux agents IA (aria-hidden) ; il apparaît d'un bloc
-      const stText = studios.querySelector('.op-studios-text');
-      if (stText) gsap.from(stText, { y: 24, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: stText, start: 'top 88%', toggleActions: 'play none none reverse' } });
+      // lecteurs d'écran et aux agents IA (aria-hidden) ; il apparaît avec l'effet commun [data-reveal] (pas de 2e animation)
       // la rose (sans offre) arrive la première et attend à sa place dans le logo ; la rouge et la corail quittent
       // ensuite leurs offres pour la rejoindre et compléter le logo
       const play = (idx, start, dur) => {
@@ -373,6 +373,9 @@ export function initArtistMotion(root) {
         const busy = wFall < 1;
         const rowRects = busy && wSall < 1 && dive.some((d) => d > 0) ? rows.map((r) => (r.querySelector('h3') || r).getBoundingClientRect()) : null;
         const stRect = busy && wS > 0 && studios ? studios.getBoundingClientRect() : null;
+        // chaque boule se pose sur la boule de son chiffre (rose → 50, corail → 146, rouge → 21)
+        const statOrbs = stRect ? studios.querySelectorAll('.op-stat-orb') : null;
+        const orbRects = statOrbs && statOrbs.length === 3 ? [statOrbs[1], statOrbs[0], statOrbs[2]].map((o) => o.getBoundingClientRect()) : null;
         const sgRect = wF > 0 && sig ? sig.getBoundingClientRect() : null;
         // à l'approche du logo : au-dessus du pied de page mais SOUS le logo, donc sous son texte (comme son trio d'origine)
         const zTop = wF > 0.72;
@@ -407,16 +410,16 @@ export function initArtistMotion(root) {
             yy = bez(-d * 1.2, by - 70, by, t);
             s = (d / bw) * (1 + (1 - clamp(t, 0, 1)) * 0.35);          // arrive un peu plus grande, comme venue de l'avant
           }
-          // STUDIOS : trio dans la disposition exacte du logo, au centre du vide à droite du texte
-          if (stRect && ws > 0) {                                        // (aussi point de départ de l'atterrissage final)
-            const D = bw * 0.5, L = LOGO[i], d = 0.08;                  // même profondeur pour les trois : le logo bouge d'un bloc, sans se déformer
-            const cx = W * 0.5, cy = stRect.top + stRect.height * 0.34;
-            const tx = cx + ((L[0] - 0.5) / (2 * L[2])) * D - mouse.x * 120 * d;
-            const ty = cy - (cy - H * 0.5) * d - mouse.y * 80 * d + ((L[1] - 0.5) / (2 * L[2])) * D; // parallaxe sur le centre du groupe : pas d'écrasement vertical
+          // STUDIOS : chaque boule se pose sur la boule de son chiffre (50, 146, 21), à sa taille exacte
+          if (stRect && ws > 0 && orbRects) {                            // (aussi point de départ de l'atterrissage final)
+            const D = orbRects[i].width / 0.96, L = LOGO[i];             // la boule dessinée occupe 96 % de son image
+            const tx = orbRects[i].left + orbRects[i].width / 2;
+            const ty = orbRects[i].top + orbRects[i].height / 2;
             if (k < 0) { x = tx; yy = ty + bw * 0.35; s = (D / bw) * 0.55; o = smooth(0, 0.45, ws); } // la rose monte doucement à sa place
             const tw = outBack(smooth(0, 1, ws), 0.6);                  // part en douceur, se pose en dépassant à peine
-            [x, yy] = arc(x, yy, tx, ty, tw, 0.12);                       // au plus court, en arc, derrière le texte
+            [x, yy] = arc(x, yy, tx, ty, tw, 0.12);                       // au plus court, en arc
             s = mix(s, D / bw, clamp(tw, 0, 1));
+            void L;
           }
           // FIN : le trio garde sa formation (celle du logo) et glisse en rétrécissant jusqu'à se superposer au logo ;
           // chaque boule couvre alors sa boule jaune, à sa taille exacte, puis s'efface en la révélant
