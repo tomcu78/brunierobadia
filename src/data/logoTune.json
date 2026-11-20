@@ -4,7 +4,6 @@
  "/logos/clients/axa.svg": 1.15,
  "/logos/clients/milleis-banque.webp": 1.3,
  "/logos/clients/cnp.svg": 1.3,
- "/logos/clients/credit-agricole.svg": 1.2,
  "/logos/clients/afer.webp": 1.3,
  "/logos/clients/guerlain.svg": 0.95,
  "/logos/clients/helena-rubinstein.webp": 1.25,
@@ -80,5 +79,6 @@
  "/logos/clients/le-gaulois.webp": 1.15,
  "/logos/cnrs.svg": 1.1,
  "/logos/clients/general-motors.webp": 0.95,
- "/logos/clients/go-sport.png": 1.05
+ "/logos/clients/go-sport.png": 1.05,
+ "/logos/clients/credit-agricole-nom.svg": 1.2
 }

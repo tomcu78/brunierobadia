@@ -47,11 +47,11 @@
   "h": 160,
   "cov": 0.617
  },
- "/logos/clients/credit-agricole.svg": {
-  "src": "/logos/norm/clients-credit-agricole-svg.webp",
-  "w": 231,
+ "/logos/clients/credit-agricole-nom.svg": {
+  "src": "/logos/norm/clients-credit-agricole-nom-svg.webp",
+  "w": 717,
   "h": 160,
-  "cov": 0.525
+  "cov": 0.321
  },
  "/logos/clients/afer.webp": {
   "src": "/logos/norm/clients-afer-webp.webp",
