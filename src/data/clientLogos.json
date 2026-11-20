@@ -276,7 +276,7 @@
   "src": "/logos/clients/sopalin.svg"
  },
  "LETREFLE": {
-  "src": "/logos/clients/le-trefle.svg"
+  "src": "/logos/clients/le-trefle-nom.webp"
  },
  "NESTLE": {
   "src": "/logos/clients/nestle.svg"
@@ -291,7 +291,7 @@
   "src": "/logos/balenciaga.svg"
  },
  "ASTONMARTIN": {
-  "src": "/logos/clients/aston-martin-nom.svg"
+  "src": "/logos/aston-martin.svg"
  },
  "JEEP": {
   "src": "/logos/jeep.svg"
@@ -309,7 +309,7 @@
   "src": "/logos/piaget.svg"
  },
  "PEUGEOT": {
-  "src": "/logos/clients/peugeot-nom.svg"
+  "src": "/logos/peugeot.svg"
  },
  "RENAULT": {
   "src": "/logos/clients/renault-nom.svg"
@@ -330,7 +330,7 @@
   "src": "/logos/clients/sfr-2022.svg"
  },
  "TOTALENERGIES": {
-  "src": "/logos/clients/totalenergies-2021.svg"
+  "src": "/logos/clients/totalenergies-logo.svg"
  },
  "SOCIETEGENERALE": {
   "src": "/logos/societe-generale.svg"
@@ -354,16 +354,16 @@
   "src": "/logos/air-france.svg"
  },
  "NIKE": {
-  "src": "/logos/clients/nike-nom.svg"
+  "src": "/logos/clients/nike-logo.svg"
  },
  "ADIDAS": {
   "src": "/logos/clients/adidas-nom.svg"
  },
  "JORDANBRAND": {
-  "src": "/logos/jordan.svg"
+  "src": "/logos/clients/jordan-nom.webp"
  },
  "JORDAN": {
-  "src": "/logos/jordan.svg"
+  "src": "/logos/clients/jordan-nom.webp"
  },
  "APPLE": {
   "src": "/logos/clients/apple.svg"
@@ -387,7 +387,7 @@
   "src": "/logos/clients/charal.webp"
  },
  "CHRYSLER": {
-  "src": "/logos/clients/chrysler-nom.svg"
+  "src": "/logos/clients/chrysler-logo.svg"
  },
  "DACIA": {
   "src": "/logos/clients/dacia.svg"

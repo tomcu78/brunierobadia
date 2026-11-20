@@ -2,10 +2,11 @@
 // Formulaire de contact BrunierObadia : envoie le message à tous les associés.
 // Fonctionne sur l'hébergement OVH (PHP + mail()). Sur Vercel (preview statique), ce fichier n'est pas exécuté.
 
-// --- destinataires : tous les associés (ajouter ici l'adresse de Tom Cottu)
+// --- destinataires : tous les associés
 $TO = [
   'jonasobadia@brunierobadia.com',
   'jeanpaulbrunier@brunierobadia.com',
+  'cottutom@outlook.fr',
 ];
 $FROM = 'contact@brunierobadia.com';   // adresse d'envoi : doit appartenir au domaine hébergé chez OVH
 

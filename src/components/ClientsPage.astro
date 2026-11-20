@@ -6,6 +6,7 @@
 import { clients, projects, totalBrands } from '../data/site.js';
 import { iconicBrands } from '../data/clientsWall.js';
 import logos from '../data/clientLogos.json';
+import { logoSize } from '../lib/logoSize.js';
 import { rankOf } from '../data/clientRank.js';
 import { localizePath } from '../lib/seo.js';
 import { sectors } from '../data/sectors.js';
@@ -82,8 +83,9 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
       {brands.map((b, i) => {
         const slug = caseOf.get(norm(b.name));
         const logo = logos[key(b.name)];
+        const ls = logo && logoSize(logo.src, 33);   // poids visuel égal pour tous les logos
         const inner = logo
-          ? <><img src={logo.src} alt="" loading={i < 24 ? 'eager' : 'lazy'} decoding="async" class={logo.dark ? 'is-light' : ''} /><span class="cl-cap">{b.name}</span></>
+          ? <><img src={ls ? ls.src : logo.src} alt="" width={ls?.w} height={ls?.h} style={ls ? `--lh:${ls.size}` : ''} loading={i < 24 ? 'eager' : 'lazy'} decoding="async" class={logo.dark ? 'is-light' : ''} /><span class="cl-cap">{b.name}</span></>
           : <span class="cl-name">{b.name}</span>;
         return (
           <li data-s={b.sectors.join(' ')} class={slug ? 'has-case' : ''} style={`--i:${i}`}>
@@ -154,7 +156,7 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
   .cl-grid li { position: relative; display: grid; place-items: center; height: clamp(92px, 9vw, 140px); padding: 0 16%; overflow: hidden; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; transition: background 300ms ease; }
   .cl-grid li[hidden] { display: none; }
   .cl-grid li > a { display: grid; place-items: center; width: 100%; height: 100%; }
-  .cl-grid img { width: auto; height: auto; max-width: 100%; max-height: clamp(28px, 3.2vw, 50px); object-fit: contain; transition: transform 500ms cubic-bezier(.16, 1, .3, 1); }
+  .cl-grid img { width: auto; height: calc(var(--lh, 30) * 1px); max-width: 82%; object-fit: contain; transition: transform 500ms cubic-bezier(.16, 1, .3, 1); }
   .cl-grid img.is-light { filter: brightness(0); }
   .cl-grid li:hover { background: #faf9f5; }
   .cl-grid li:hover img { transform: scale(1.04); }
@@ -190,7 +192,7 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
   @media (max-width: 560px) {
     .cl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .cl-grid li { padding: 0 12%; height: 84px; }
-    .cl-grid img { max-height: 28px; }
+    .cl-grid img { height: calc(var(--lh, 30) * 0.62px); }
     .cl-filters { justify-content: flex-start; gap: 8px 16px; }
     .cl-btn { width: 100%; }
   }

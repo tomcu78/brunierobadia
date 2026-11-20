@@ -1,0 +1,872 @@
+{
+ "/logos/clients/edf.svg": {
+  "src": "/logos/norm/clients-edf-svg.webp",
+  "w": 377,
+  "h": 160,
+  "cov": 0.287
+ },
+ "/logos/clients/suez.svg": {
+  "src": "/logos/norm/clients-suez-svg.webp",
+  "w": 640,
+  "h": 160,
+  "cov": 0.344
+ },
+ "/logos/clients/mazars.svg": {
+  "src": "/logos/norm/clients-mazars-svg.webp",
+  "w": 381,
+  "h": 160,
+  "cov": 0.354
+ },
+ "/logos/clients/allianz.svg": {
+  "src": "/logos/norm/clients-allianz-svg.webp",
+  "w": 645,
+  "h": 160,
+  "cov": 0.368
+ },
+ "/logos/clients/macif.svg": {
+  "src": "/logos/norm/clients-macif-svg.webp",
+  "w": 163,
+  "h": 160,
+  "cov": 0.961
+ },
+ "/logos/clients/axa.svg": {
+  "src": "/logos/norm/clients-axa-svg.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 1
+ },
+ "/logos/clients/milleis-banque.webp": {
+  "src": "/logos/norm/clients-milleis-banque-webp.webp",
+  "w": 413,
+  "h": 160,
+  "cov": 0.127
+ },
+ "/logos/clients/cnp.svg": {
+  "src": "/logos/norm/clients-cnp-svg.webp",
+  "w": 217,
+  "h": 160,
+  "cov": 0.617
+ },
+ "/logos/clients/credit-agricole.svg": {
+  "src": "/logos/norm/clients-credit-agricole-svg.webp",
+  "w": 231,
+  "h": 160,
+  "cov": 0.525
+ },
+ "/logos/clients/afer.webp": {
+  "src": "/logos/norm/clients-afer-webp.webp",
+  "w": 309,
+  "h": 160,
+  "cov": 0.373
+ },
+ "/logos/clients/acqua-di-parma.webp": {
+  "src": "/logos/norm/clients-acqua-di-parma-webp.webp",
+  "w": 900,
+  "h": 98,
+  "cov": 0.238
+ },
+ "/logos/clients/coty-parfums.svg": {
+  "src": "/logos/norm/clients-coty-parfums-svg.webp",
+  "w": 435,
+  "h": 160,
+  "cov": 0.283
+ },
+ "/logos/clients/hugo-boss.svg": {
+  "src": "/logos/norm/clients-hugo-boss-svg.webp",
+  "w": 435,
+  "h": 160,
+  "cov": 0.344
+ },
+ "/logos/clients/decleor.webp": {
+  "src": "/logos/norm/clients-decleor-webp.webp",
+  "w": 584,
+  "h": 160,
+  "cov": 0.26
+ },
+ "/logos/clients/guerlain.svg": {
+  "src": "/logos/norm/clients-guerlain-svg.webp",
+  "w": 900,
+  "h": 124,
+  "cov": 0.377
+ },
+ "/logos/clients/lancome.svg": {
+  "src": "/logos/norm/clients-lancome-svg.webp",
+  "w": 660,
+  "h": 160,
+  "cov": 0.178
+ },
+ "/logos/clients/helena-rubinstein.webp": {
+  "src": "/logos/norm/clients-helena-rubinstein-webp.webp",
+  "w": 220,
+  "h": 160,
+  "cov": 0.332
+ },
+ "/logos/clients/valentino.svg": {
+  "src": "/logos/norm/clients-valentino-svg.webp",
+  "w": 325,
+  "h": 160,
+  "cov": 0.118
+ },
+ "/logos/clients/le-point.svg": {
+  "src": "/logos/norm/clients-le-point-svg.webp",
+  "w": 762,
+  "h": 160,
+  "cov": 0.453
+ },
+ "/logos/clients/nrj.webp": {
+  "src": "/logos/norm/clients-nrj-webp.webp",
+  "w": 135,
+  "h": 160,
+  "cov": 0.883
+ },
+ "/logos/clients/tf1.svg": {
+  "src": "/logos/norm/clients-tf1-svg.webp",
+  "w": 438,
+  "h": 160,
+  "cov": 1
+ },
+ "/logos/clients/france-television.svg": {
+  "src": "/logos/norm/clients-france-television-svg.webp",
+  "w": 900,
+  "h": 155,
+  "cov": 0.364
+ },
+ "/logos/clients/prisma-media.svg": {
+  "src": "/logos/norm/clients-prisma-media-svg.webp",
+  "w": 469,
+  "h": 160,
+  "cov": 0.244
+ },
+ "/logos/clients/media-transports.webp": {
+  "src": "/logos/norm/clients-media-transports-webp.webp",
+  "w": 525,
+  "h": 160,
+  "cov": 0.347
+ },
+ "/logos/clients/archistorm.webp": {
+  "src": "/logos/norm/clients-archistorm-webp.webp",
+  "w": 900,
+  "h": 73,
+  "cov": 0.531
+ },
+ "/logos/clients/neon.svg": {
+  "src": "/logos/norm/clients-neon-svg.webp",
+  "w": 578,
+  "h": 160,
+  "cov": 1
+ },
+ "/logos/clients/tele-7-jours.svg": {
+  "src": "/logos/norm/clients-tele-7-jours-svg.webp",
+  "w": 97,
+  "h": 160,
+  "cov": 0.54
+ },
+ "/logos/clients/tele-loisirs.svg": {
+  "src": "/logos/norm/clients-tele-loisirs-svg.webp",
+  "w": 876,
+  "h": 160,
+  "cov": 0.597
+ },
+ "/logos/clients/vsd.png": {
+  "src": "/logos/norm/clients-vsd-png.webp",
+  "w": 304,
+  "h": 160,
+  "cov": 0.664
+ },
+ "/logos/clients/geo.svg": {
+  "src": "/logos/norm/clients-geo-svg.webp",
+  "w": 410,
+  "h": 160,
+  "cov": 0.359
+ },
+ "/logos/clients/femme-actuelle.webp": {
+  "src": "/logos/norm/clients-femme-actuelle-webp.webp",
+  "w": 254,
+  "h": 160,
+  "cov": 0.518
+ },
+ "/logos/clients/ca-m-interesse.webp": {
+  "src": "/logos/norm/clients-ca-m-interesse-webp.webp",
+  "w": 742,
+  "h": 160,
+  "cov": 0.367
+ },
+ "/logos/clients/voici.png": {
+  "src": "/logos/norm/clients-voici-png.webp",
+  "w": 301,
+  "h": 160,
+  "cov": 0.514
+ },
+ "/logos/clients/marie-claire.svg": {
+  "src": "/logos/norm/clients-marie-claire-svg.webp",
+  "w": 900,
+  "h": 131,
+  "cov": 0.467
+ },
+ "/logos/clients/atd-quart-monde.png": {
+  "src": "/logos/norm/clients-atd-quart-monde-png.webp",
+  "w": 471,
+  "h": 160,
+  "cov": 0.305
+ },
+ "/logos/clients/federation-francaise-de-rugby.svg": {
+  "src": "/logos/norm/clients-federation-francaise-de-rugby-svg.webp",
+  "w": 101,
+  "h": 160,
+  "cov": 0.49
+ },
+ "/logos/clients/armee-de-terre.svg": {
+  "src": "/logos/norm/clients-armee-de-terre-svg.webp",
+  "w": 205,
+  "h": 160,
+  "cov": 0.288
+ },
+ "/logos/clients/le-samu-social.svg": {
+  "src": "/logos/norm/clients-le-samu-social-svg.webp",
+  "w": 900,
+  "h": 87,
+  "cov": 0.46
+ },
+ "/logos/clients/sidaction.svg": {
+  "src": "/logos/norm/clients-sidaction-svg.webp",
+  "w": 144,
+  "h": 160,
+  "cov": 0.238
+ },
+ "/logos/clients/onu-nom.svg": {
+  "src": "/logos/norm/clients-onu-nom-svg.webp",
+  "w": 523,
+  "h": 160,
+  "cov": 0.378
+ },
+ "/logos/clients/ministere-de-la-culture.webp": {
+  "src": "/logos/norm/clients-ministere-de-la-culture-webp.webp",
+  "w": 226,
+  "h": 160,
+  "cov": 0.25
+ },
+ "/logos/clients/ministere-du-logement.webp": {
+  "src": "/logos/norm/clients-ministere-du-logement-webp.webp",
+  "w": 216,
+  "h": 160,
+  "cov": 0.21
+ },
+ "/logos/clients/ministere-de-la-transition-eco.svg": {
+  "src": "/logos/norm/clients-ministere-de-la-transition-eco-svg.webp",
+  "w": 220,
+  "h": 160,
+  "cov": 1
+ },
+ "/logos/clients/les-orphelins-apprentis.webp": {
+  "src": "/logos/norm/clients-les-orphelins-apprentis-webp.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 0.938
+ },
+ "/logos/clients/olympique-lyonnais.svg": {
+  "src": "/logos/norm/clients-olympique-lyonnais-svg.webp",
+  "w": 137,
+  "h": 160,
+  "cov": 0.885
+ },
+ "/logos/clients/unesco.svg": {
+  "src": "/logos/norm/clients-unesco-svg.webp",
+  "w": 215,
+  "h": 160,
+  "cov": 0.32
+ },
+ "/logos/clients/pfizer.svg": {
+  "src": "/logos/norm/clients-pfizer-svg.webp",
+  "w": 391,
+  "h": 160,
+  "cov": 0.303
+ },
+ "/logos/clients/sanofi.svg": {
+  "src": "/logos/norm/clients-sanofi-svg.webp",
+  "w": 623,
+  "h": 160,
+  "cov": 0.416
+ },
+ "/logos/clients/pierre-fabre.png": {
+  "src": "/logos/norm/clients-pierre-fabre-png.webp",
+  "w": 498,
+  "h": 160,
+  "cov": 0.187
+ },
+ "/logos/clients/vichy.svg": {
+  "src": "/logos/norm/clients-vichy-svg.webp",
+  "w": 549,
+  "h": 160,
+  "cov": 0.242
+ },
+ "/logos/clients/gilead.svg": {
+  "src": "/logos/norm/clients-gilead-svg.webp",
+  "w": 591,
+  "h": 160,
+  "cov": 0.214
+ },
+ "/logos/clients/nexium.webp": {
+  "src": "/logos/norm/clients-nexium-webp.webp",
+  "w": 681,
+  "h": 160,
+  "cov": 1
+ },
+ "/logos/clients/always.svg": {
+  "src": "/logos/norm/clients-always-svg.webp",
+  "w": 404,
+  "h": 160,
+  "cov": 0.247
+ },
+ "/logos/clients/roche.svg": {
+  "src": "/logos/norm/clients-roche-svg.webp",
+  "w": 308,
+  "h": 160,
+  "cov": 0.245
+ },
+ "/logos/clients/janssen.png": {
+  "src": "/logos/norm/clients-janssen-png.webp",
+  "w": 787,
+  "h": 160,
+  "cov": 0.154
+ },
+ "/logos/clients/hopitaux-de-paris.svg": {
+  "src": "/logos/norm/clients-hopitaux-de-paris-svg.webp",
+  "w": 665,
+  "h": 160,
+  "cov": 0.269
+ },
+ "/logos/clients/doliprane.webp": {
+  "src": "/logos/norm/clients-doliprane-webp.webp",
+  "w": 662,
+  "h": 160,
+  "cov": 1
+ },
+ "/logos/clients/tourisme-tunisien.webp": {
+  "src": "/logos/norm/clients-tourisme-tunisien-webp.webp",
+  "w": 371,
+  "h": 160,
+  "cov": 1
+ },
+ "/logos/clients/la-poste.svg": {
+  "src": "/logos/norm/clients-la-poste-svg.webp",
+  "w": 900,
+  "h": 134,
+  "cov": 0.277
+ },
+ "/logos/clients/ingenico.svg": {
+  "src": "/logos/norm/clients-ingenico-svg.webp",
+  "w": 568,
+  "h": 160,
+  "cov": 0.338
+ },
+ "/logos/clients/e-artsup.svg": {
+  "src": "/logos/norm/clients-e-artsup-svg.webp",
+  "w": 755,
+  "h": 160,
+  "cov": 0.35
+ },
+ "/logos/clients/ionis-education-group.svg": {
+  "src": "/logos/norm/clients-ionis-education-group-svg.webp",
+  "w": 313,
+  "h": 160,
+  "cov": 0.294
+ },
+ "/logos/clients/epitech.svg": {
+  "src": "/logos/norm/clients-epitech-svg.webp",
+  "w": 644,
+  "h": 160,
+  "cov": 0.337
+ },
+ "/logos/clients/epitech-digital-school.svg": {
+  "src": "/logos/norm/clients-epitech-digital-school-svg.webp",
+  "w": 299,
+  "h": 160,
+  "cov": 0.373
+ },
+ "/logos/clients/altice.webp": {
+  "src": "/logos/norm/clients-altice-webp.webp",
+  "w": 140,
+  "h": 160,
+  "cov": 0.411
+ },
+ "/logos/clients/numericable.webp": {
+  "src": "/logos/norm/clients-numericable-webp.webp",
+  "w": 541,
+  "h": 160,
+  "cov": 0.27
+ },
+ "/logos/clients/pmu.svg": {
+  "src": "/logos/norm/clients-pmu-svg.webp",
+  "w": 419,
+  "h": 160,
+  "cov": 0.323
+ },
+ "/logos/clients/francaise-des-jeux.svg": {
+  "src": "/logos/norm/clients-francaise-des-jeux-svg.webp",
+  "w": 453,
+  "h": 160,
+  "cov": 0.914
+ },
+ "/logos/clients/psg.svg": {
+  "src": "/logos/norm/clients-psg-svg.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 0.792
+ },
+ "/logos/clients/go-sport.png": {
+  "src": "/logos/norm/clients-go-sport-png.webp",
+  "w": 280,
+  "h": 160,
+  "cov": 0.679
+ },
+ "/logos/clients/bulgari.svg": {
+  "src": "/logos/norm/clients-bulgari-svg.webp",
+  "w": 900,
+  "h": 89,
+  "cov": 0.236
+ },
+ "/logos/clients/chaumet.webp": {
+  "src": "/logos/norm/clients-chaumet-webp.webp",
+  "w": 279,
+  "h": 160,
+  "cov": 0.167
+ },
+ "/logos/clients/jaeger-lecoultre.webp": {
+  "src": "/logos/norm/clients-jaeger-lecoultre-webp.webp",
+  "w": 651,
+  "h": 160,
+  "cov": 0.18
+ },
+ "/logos/clients/barbara-bui.jpg": {
+  "src": "/logos/norm/clients-barbara-bui-jpg.webp",
+  "w": 879,
+  "h": 160,
+  "cov": 0.297
+ },
+ "/logos/clients/givenchy.svg": {
+  "src": "/logos/norm/clients-givenchy-svg.webp",
+  "w": 213,
+  "h": 160,
+  "cov": 0.24
+ },
+ "/logos/clients/maison-ullens.webp": {
+  "src": "/logos/norm/clients-maison-ullens-webp.webp",
+  "w": 482,
+  "h": 160,
+  "cov": 0.07
+ },
+ "/logos/clients/natural-history-museum.svg": {
+  "src": "/logos/norm/clients-natural-history-museum-svg.webp",
+  "w": 900,
+  "h": 157,
+  "cov": 0.134
+ },
+ "/logos/clients/al-thani-collection.svg": {
+  "src": "/logos/norm/clients-al-thani-collection-svg.webp",
+  "w": 877,
+  "h": 160,
+  "cov": 0.206
+ },
+ "/logos/clients/altarea-cogedim.svg": {
+  "src": "/logos/norm/clients-altarea-cogedim-svg.webp",
+  "w": 873,
+  "h": 160,
+  "cov": 0.321
+ },
+ "/logos/clients/lafarge.svg": {
+  "src": "/logos/norm/clients-lafarge-svg.webp",
+  "w": 480,
+  "h": 160,
+  "cov": 0.289
+ },
+ "/logos/clients/defacto.svg": {
+  "src": "/logos/norm/clients-defacto-svg.webp",
+  "w": 117,
+  "h": 160,
+  "cov": 0.62
+ },
+ "/logos/clients/vinci.svg": {
+  "src": "/logos/norm/clients-vinci-svg.webp",
+  "w": 619,
+  "h": 160,
+  "cov": 0.22
+ },
+ "/logos/clients/century-21.svg": {
+  "src": "/logos/norm/clients-century-21-svg.webp",
+  "w": 900,
+  "h": 102,
+  "cov": 0.404
+ },
+ "/logos/clients/atlantic.svg": {
+  "src": "/logos/norm/clients-atlantic-svg.webp",
+  "w": 887,
+  "h": 160,
+  "cov": 0.444
+ },
+ "/logos/clients/moet-chandon.svg": {
+  "src": "/logos/norm/clients-moet-chandon-svg.webp",
+  "w": 900,
+  "h": 95,
+  "cov": 0.275
+ },
+ "/logos/clients/hennessy.webp": {
+  "src": "/logos/norm/clients-hennessy-webp.webp",
+  "w": 290,
+  "h": 160,
+  "cov": 0.17
+ },
+ "/logos/clients/dom-perignon.svg": {
+  "src": "/logos/norm/clients-dom-perignon-svg.webp",
+  "w": 684,
+  "h": 160,
+  "cov": 0.203
+ },
+ "/logos/clients/sopalin.svg": {
+  "src": "/logos/norm/clients-sopalin-svg.webp",
+  "w": 633,
+  "h": 160,
+  "cov": 0.379
+ },
+ "/logos/clients/le-trefle-nom.webp": {
+  "src": "/logos/norm/clients-le-trefle-nom-webp.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 0.61
+ },
+ "/logos/clients/nestle.svg": {
+  "src": "/logos/norm/clients-nestle-svg.webp",
+  "w": 172,
+  "h": 160,
+  "cov": 0.333
+ },
+ "/logos/clients/danone.webp": {
+  "src": "/logos/norm/clients-danone-webp.webp",
+  "w": 144,
+  "h": 160,
+  "cov": 0.358
+ },
+ "/logos/hermes.svg": {
+  "src": "/logos/norm/hermes-svg.webp",
+  "w": 900,
+  "h": 159,
+  "cov": 0.392
+ },
+ "/logos/balenciaga.svg": {
+  "src": "/logos/norm/balenciaga-svg.webp",
+  "w": 900,
+  "h": 106,
+  "cov": 0.469
+ },
+ "/logos/aston-martin.svg": {
+  "src": "/logos/norm/aston-martin-svg.webp",
+  "w": 688,
+  "h": 160,
+  "cov": 0.316
+ },
+ "/logos/jeep.svg": {
+  "src": "/logos/norm/jeep-svg.webp",
+  "w": 398,
+  "h": 160,
+  "cov": 0.422
+ },
+ "/logos/cartier.svg": {
+  "src": "/logos/norm/cartier-svg.webp",
+  "w": 574,
+  "h": 160,
+  "cov": 0.176
+ },
+ "/logos/dior.svg": {
+  "src": "/logos/norm/dior-svg.webp",
+  "w": 571,
+  "h": 160,
+  "cov": 0.333
+ },
+ "/logos/chanel.svg": {
+  "src": "/logos/norm/chanel-svg.webp",
+  "w": 900,
+  "h": 140,
+  "cov": 0.402
+ },
+ "/logos/piaget.svg": {
+  "src": "/logos/norm/piaget-svg.webp",
+  "w": 409,
+  "h": 160,
+  "cov": 0.245
+ },
+ "/logos/peugeot.svg": {
+  "src": "/logos/norm/peugeot-svg.webp",
+  "w": 146,
+  "h": 160,
+  "cov": 0.192
+ },
+ "/logos/clients/renault-nom.svg": {
+  "src": "/logos/norm/clients-renault-nom-svg.webp",
+  "w": 183,
+  "h": 160,
+  "cov": 0.212
+ },
+ "/logos/nissan.svg": {
+  "src": "/logos/norm/nissan-svg.webp",
+  "w": 191,
+  "h": 160,
+  "cov": 0.183
+ },
+ "/logos/valeo.svg": {
+  "src": "/logos/norm/valeo-svg.webp",
+  "w": 369,
+  "h": 160,
+  "cov": 0.452
+ },
+ "/logos/samsung.svg": {
+  "src": "/logos/norm/samsung-svg.webp",
+  "w": 900,
+  "h": 140,
+  "cov": 0.57
+ },
+ "/logos/cisco.svg": {
+  "src": "/logos/norm/cisco-svg.webp",
+  "w": 303,
+  "h": 160,
+  "cov": 0.254
+ },
+ "/logos/clients/sfr-2022.svg": {
+  "src": "/logos/norm/clients-sfr-2022-svg.webp",
+  "w": 361,
+  "h": 160,
+  "cov": 1
+ },
+ "/logos/clients/totalenergies-logo.svg": {
+  "src": "/logos/norm/clients-totalenergies-logo-svg.webp",
+  "w": 220,
+  "h": 160,
+  "cov": 0.43
+ },
+ "/logos/societe-generale.svg": {
+  "src": "/logos/norm/societe-generale-svg.webp",
+  "w": 700,
+  "h": 160,
+  "cov": 0.382
+ },
+ "/logos/bnp-paribas.svg": {
+  "src": "/logos/norm/bnp-paribas-svg.webp",
+  "w": 769,
+  "h": 160,
+  "cov": 0.339
+ },
+ "/logos/barclays.svg": {
+  "src": "/logos/norm/barclays-svg.webp",
+  "w": 900,
+  "h": 152,
+  "cov": 0.395
+ },
+ "/logos/cnrs.svg": {
+  "src": "/logos/norm/cnrs-svg.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 0.771
+ },
+ "/logos/clients/centre-pompidou-nom.svg": {
+  "src": "/logos/norm/clients-centre-pompidou-nom-svg.webp",
+  "w": 642,
+  "h": 160,
+  "cov": 0.306
+ },
+ "/logos/loreal.svg": {
+  "src": "/logos/norm/loreal-svg.webp",
+  "w": 880,
+  "h": 160,
+  "cov": 0.268
+ },
+ "/logos/air-france.svg": {
+  "src": "/logos/norm/air-france-svg.webp",
+  "w": 900,
+  "h": 79,
+  "cov": 0.482
+ },
+ "/logos/clients/nike-logo.svg": {
+  "src": "/logos/norm/clients-nike-logo-svg.webp",
+  "w": 307,
+  "h": 160,
+  "cov": 0.423
+ },
+ "/logos/clients/adidas-nom.svg": {
+  "src": "/logos/norm/clients-adidas-nom-svg.webp",
+  "w": 237,
+  "h": 160,
+  "cov": 0.395
+ },
+ "/logos/clients/jordan-nom.webp": {
+  "src": "/logos/norm/clients-jordan-nom-webp.webp",
+  "w": 290,
+  "h": 160,
+  "cov": 0.149
+ },
+ "/logos/clients/apple.svg": {
+  "src": "/logos/norm/clients-apple-svg.webp",
+  "w": 130,
+  "h": 160,
+  "cov": 0.644
+ },
+ "/logos/clients/bmw.svg": {
+  "src": "/logos/norm/clients-bmw-svg.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 0.433
+ },
+ "/logos/clients/coca-cola.svg": {
+  "src": "/logos/norm/clients-coca-cola-svg.webp",
+  "w": 510,
+  "h": 160,
+  "cov": 0.366
+ },
+ "/logos/clients/kellogg-s.svg": {
+  "src": "/logos/norm/clients-kellogg-s-svg.webp",
+  "w": 457,
+  "h": 160,
+  "cov": 0.377
+ },
+ "/logos/clients/procter-gamble.svg": {
+  "src": "/logos/norm/clients-procter-gamble-svg.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 0.793
+ },
+ "/logos/clients/rowenta.svg": {
+  "src": "/logos/norm/clients-rowenta-svg.webp",
+  "w": 666,
+  "h": 160,
+  "cov": 0.184
+ },
+ "/logos/clients/charal.webp": {
+  "src": "/logos/norm/clients-charal-webp.webp",
+  "w": 263,
+  "h": 160,
+  "cov": 0.717
+ },
+ "/logos/clients/chrysler-logo.svg": {
+  "src": "/logos/norm/clients-chrysler-logo-svg.webp",
+  "w": 900,
+  "h": 104,
+  "cov": 0.15
+ },
+ "/logos/clients/dacia.svg": {
+  "src": "/logos/norm/clients-dacia-svg.webp",
+  "w": 900,
+  "h": 100,
+  "cov": 0.479
+ },
+ "/logos/clients/yoplait.jpg": {
+  "src": "/logos/norm/clients-yoplait-jpg.webp",
+  "w": 136,
+  "h": 160,
+  "cov": 0.454
+ },
+ "/logos/clients/energizer.svg": {
+  "src": "/logos/norm/clients-energizer-svg.webp",
+  "w": 495,
+  "h": 160,
+  "cov": 0.648
+ },
+ "/logos/clients/united-biscuits.svg": {
+  "src": "/logos/norm/clients-united-biscuits-svg.webp",
+  "w": 190,
+  "h": 160,
+  "cov": 0.635
+ },
+ "/logos/clients/general-motors.webp": {
+  "src": "/logos/norm/clients-general-motors-webp.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 0.437
+ },
+ "/logos/clients/weight-watchers.webp": {
+  "src": "/logos/norm/clients-weight-watchers-webp.webp",
+  "w": 844,
+  "h": 160,
+  "cov": 0.793
+ },
+ "/logos/clients/cialis.png": {
+  "src": "/logos/norm/clients-cialis-png.webp",
+  "w": 547,
+  "h": 160,
+  "cov": 0.424
+ },
+ "/logos/clients/fondation-mimi-ullens.png": {
+  "src": "/logos/norm/clients-fondation-mimi-ullens-png.webp",
+  "w": 495,
+  "h": 160,
+  "cov": 0.155
+ },
+ "/logos/clients/thomson.webp": {
+  "src": "/logos/norm/clients-thomson-webp.webp",
+  "w": 714,
+  "h": 160,
+  "cov": 0.253
+ },
+ "/logos/clients/fiat.svg": {
+  "src": "/logos/norm/clients-fiat-svg.webp",
+  "w": 211,
+  "h": 160,
+  "cov": 0.592
+ },
+ "/logos/clients/alfa-romeo.webp": {
+  "src": "/logos/norm/clients-alfa-romeo-webp.webp",
+  "w": 160,
+  "h": 160,
+  "cov": 0.791
+ },
+ "/logos/clients/abarth.svg": {
+  "src": "/logos/norm/clients-abarth-svg.webp",
+  "w": 148,
+  "h": 160,
+  "cov": 0.809
+ },
+ "/logos/clients/lindt.webp": {
+  "src": "/logos/norm/clients-lindt-webp.webp",
+  "w": 420,
+  "h": 160,
+  "cov": 0.189
+ },
+ "/logos/clients/costa-croisieres.svg": {
+  "src": "/logos/norm/clients-costa-croisieres-svg.webp",
+  "w": 226,
+  "h": 160,
+  "cov": 0.318
+ },
+ "/logos/clients/intermarche.svg": {
+  "src": "/logos/norm/clients-intermarche-svg.webp",
+  "w": 859,
+  "h": 160,
+  "cov": 0.509
+ },
+ "/logos/clients/betfair.svg": {
+  "src": "/logos/norm/clients-betfair-svg.webp",
+  "w": 900,
+  "h": 155,
+  "cov": 0.414
+ },
+ "/logos/clients/philip-morris.svg": {
+  "src": "/logos/norm/clients-philip-morris-svg.webp",
+  "w": 607,
+  "h": 160,
+  "cov": 0.238
+ },
+ "/logos/clients/ixina.svg": {
+  "src": "/logos/norm/clients-ixina-svg.webp",
+  "w": 571,
+  "h": 160,
+  "cov": 0.38
+ },
+ "/logos/clients/petit-navire.webp": {
+  "src": "/logos/norm/clients-petit-navire-webp.webp",
+  "w": 148,
+  "h": 160,
+  "cov": 0.743
+ },
+ "/logos/clients/le-gaulois.webp": {
+  "src": "/logos/norm/clients-le-gaulois-webp.webp",
+  "w": 303,
+  "h": 160,
+  "cov": 0.656
+ }
+}

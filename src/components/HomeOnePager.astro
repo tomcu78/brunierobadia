@@ -19,6 +19,7 @@ const logoH = (file) => {
   } catch { return 24; }
 };
 import { localizePath } from '../lib/seo.js';
+import { logoSize } from '../lib/logoSize.js';
 
 const { lang = 'fr' } = Astro.props;
 const fr = lang === 'fr';
@@ -168,16 +169,12 @@ const seenLogo = new Set();
 const ranked = [...new Set(clients.flatMap((c) => c.brands))]
   .filter((b) => clientLogos[keyOf(b)] && !seenLogo.has(clientLogos[keyOf(b)].src) && seenLogo.add(clientLogos[keyOf(b)].src))
   .sort((a, b) => rankOf(a) - rankOf(b));
-// hauteur d'affichage selon les proportions du logo : un logo large est plus bas, un logo carré plus haut
-const marquee = await Promise.all(ranked.map(async (b) => {
+// taille d'affichage pour un poids visuel égal (logo recadré, densité d'encre mesurée : voir src/lib/logoSize.js)
+const marquee = ranked.map((b) => {
   const lg = clientLogos[keyOf(b)];
-  let lh = 24, w = 100, h = 40;
-  try {
-    ({ width: w, height: h } = await sharp(path.join(process.cwd(), 'public', lg.src)).metadata());
-    lh = Math.round(Math.max(15, Math.min(40, Math.sqrt(1300 / (w / h)))));
-  } catch {}
-  return { name: b, src: lg.src, dark: !!lg.dark, lh, w, h };
-}));
+  const n = logoSize(lg.src, 34);
+  return n ? { name: b, src: n.src, dark: !!lg.dark, lh: n.size, w: n.w, h: n.h } : { name: b, src: lg.src, dark: !!lg.dark, lh: 24, w: 100, h: 40 };
+});
 // trois rangées : réparties dans l'ordre (les plus grandes marques en tête de chaque rangée), puis, dans chaque
 // rangée, deux marques du même secteur ne se suivent jamais (mélange : pas deux médias ou deux banques côte à côte)
 const sectorOf = (b) => clients.find((c) => c.brands.includes(b))?.fr || '';
@@ -1254,8 +1251,8 @@ const HOME_ROWS = [
   /* ---------- MARQUES ---------- */
   .op-clients { padding-top: calc(35.5 * var(--u)) !important; color: var(--ink); }
   .op-clients .op-h2 { margin-bottom: calc(60 * var(--u)); }
-  .op-marquee { overflow: hidden; height: calc(46 * var(--u)); min-height: 40px; }
-  .op-marquee--b, .op-marquee--c { margin-top: calc(40 * var(--u)); }
+  .op-marquee { overflow: hidden; height: calc(66 * var(--u)); min-height: 52px; } /* assez haut pour les emblèmes agrandis (rien de rogné) */
+  .op-marquee--b, .op-marquee--c { margin-top: calc(22 * var(--u)); }
   .op-marquee--c { margin-bottom: calc(111 * var(--u)); }
   /* l'écart est une marge à droite de chaque logo (pas un gap) : la bande vaut exactement deux fois la série,
      le recul de 50 % retombe pile sur le début de la copie, sans saut à chaque tour */
@@ -1583,8 +1580,8 @@ const HOME_ROWS = [
     /* Marques & Maisons */
     .op-clients { padding: 44px 0 !important; }
     .op-clients .op-h2 { margin-bottom: 24px; padding: 0 16px; font-size: 24px; }
-    .op-marquee { height: 40px; }
-    .op-marquee--b, .op-marquee--c { margin-top: 20px; padding: 0; }
+    .op-marquee { height: 52px; }
+    .op-marquee--b, .op-marquee--c { margin-top: 10px; padding: 0; }
     .op-logo { margin-right: 36px; }
     .op-logo { font-size: 11px; }
     .op-logo img { height: calc(var(--lh, 24) * 0.78px); min-height: 12px; max-height: none; width: auto; max-width: none; }
