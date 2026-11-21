@@ -179,7 +179,7 @@ const sectorOf = (p) => (en ? p.sector_en || p.sector_fr : p.sector_fr);
 </div>
 
 <script>
-  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = () => false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */;
 
   // Index : la ligne survolée (ou, sans souris, celle qui passe au milieu de l'écran) affiche son projet à côté.
   function initIndex(root) {
@@ -334,7 +334,7 @@ const sectorOf = (p) => (en ? p.sector_en || p.sector_fr : p.sector_fr);
   .is-pending .ocr-card { opacity: 0; translate: 0 30px; }
   .is-in .ocr-card { opacity: 1; translate: 0 0; transition: opacity 1s ease calc(0.2s + var(--i) * 0.15s), translate 1.2s var(--ease) calc(0.2s + var(--i) * 0.15s); }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media not all /* réglage système « réduire les animations » ignoré */ {
     .ocr-orb, .ocr-orb img, .ocr-stat-orb { animation: none; }
   }
   @media (max-width: 1000px) {

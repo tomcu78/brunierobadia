@@ -1962,7 +1962,7 @@ main > article > .case-hero::after,
   50% { translate: -10px -16px; scale: 1.05; }
 }
 @keyframes orb-spin { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: reduce) {
+@media not all /* réglage système « réduire les animations » ignoré */ {
   main > .wrap:first-child > :is(.sec-head, header, .client-hero-head, .notfound):first-child::after,
   main > article > .case-hero::after,
   .offer-detail-header-simple::after { animation: none; }
@@ -2104,7 +2104,7 @@ body:not(:has(.op)) :is(main, .site-head) { zoom: var(--z, 1); }
 @keyframes fade-out-plain { to { opacity: 0; } }
 @keyframes fade-in-plain { from { opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) {
+@media not all /* réglage système « réduire les animations » ignoré */ {
   .odh-orb, .offer-detail-header-simple .odh-title, .offer-detail-header-simple > div:first-of-type,
   .offer-detail-header-simple .odh-lead, .offer-detail-header-simple .odh-action { animation: none; }
 }

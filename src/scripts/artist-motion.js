@@ -99,7 +99,7 @@ export function initArtistMotion(root) {
   if (!root) return () => {};
   const mm = gsap.matchMedia();
 
-  mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+  mm.add('(min-width: 901px)', () => {
     const hero = root.querySelector('.op-hero');
     const heroIn = root.querySelector('[data-hero]');
     const collage = root.querySelector('[data-collage]');

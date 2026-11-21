@@ -448,7 +448,7 @@ const HOME_ROWS = [
     cleanup?.();
     const collage = document.querySelector('[data-collage]');
     if (!collage) return;
-    const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = () => false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */;
     const reduce = reduceMotion();
     const cards = [...collage.querySelectorAll('[data-card]')];
     const cursor = collage.querySelector('[data-cursor]');
@@ -955,7 +955,7 @@ const HOME_ROWS = [
 
   /* ===== Récit épinglé (ordinateur, voir projects-stage.js) ===== */
   .op-ink, .op-globe, .op-credits { display: none; }
-  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 901px) {
     .op-projects.is-stage { overflow: visible !important; }
     .op-projects.is-stage .op-pin { position: relative; height: calc(var(--len) * 100vh + 100vh); }
     .op-projects.is-stage .op-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
@@ -1029,7 +1029,7 @@ const HOME_ROWS = [
        position exacte de la maquette quand la carte est au centre de l'écran ; la photo glisse à contre-sens.
      - Apparition : chorégraphie par carte (lamelles, bloc, dépliage, iris) + typo, jouée une seule fois
        (.is-revealed retire ces animations une fois la carte au centre : état final identique). */
-  @media (prefers-reduced-motion: no-preference) {
+  @media all {
     @supports (animation-timeline: view()) {
       .op-collage { view-timeline: --collage block; }
       .op-slot { view-timeline: --card block; }
@@ -1239,7 +1239,7 @@ const HOME_ROWS = [
   .op-card[style*="--i:6"] .op-card-chevron { opacity: 1; filter: none; }
 
 
-  @media (prefers-reduced-motion: reduce) {
+  @media not all /* réglage système « réduire les animations » ignoré */ {
     .op-card-media, .op-card-inner, .op-card-veil { transition: none; }
     .op-card-media :is(img, video) { transform: none; }
     .op-card-media video { display: none; }
@@ -1385,7 +1385,7 @@ const HOME_ROWS = [
   .op-offer-list li:nth-child(3) { --rd: 240ms; transition-delay: 240ms; } .op-offer-list li:nth-child(4) { --rd: 360ms; transition-delay: 360ms; }
   .op-studios-text { transition-delay: 150ms; }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media not all /* réglage système « réduire les animations » ignoré */ {
     .op-title > span > span, .op-ch, [data-reveal], .op-desc, .op-actions, .op-hero-rule, .op-hero-chevron, .op-sphere, .op-count { transform: none !important; translate: none !important; scale: none !important; opacity: 1 !important; animation: none !important; transition: none !important; }
     .op-offer::after { transform: none; }
   }
@@ -1673,7 +1673,7 @@ const HOME_ROWS = [
       gap: 16px !important;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media not all /* réglage système « réduire les animations » ignoré */ {
     .op-track { animation: none; }
   }
 
@@ -1722,7 +1722,7 @@ const HOME_ROWS = [
     40%, 60% { --mcs: 1; --mco: 1; }
     100% { --mcs: 0.9; --mco: 0.5; }
   }
-  @media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  @media not all {
     .op-projects .op-collage > .op-slot { animation: none !important; }
   }
 </style>

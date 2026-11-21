@@ -175,7 +175,7 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
   /* au tri, les logos réapparaissent en cascade */
   .is-sorting .cl-grid li:not([hidden]) { animation: cl-in 600ms cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(min(var(--i), 24) * 18ms); }
   @keyframes cl-in { from { opacity: 0; transform: translateY(8px); } }
-  @media (prefers-reduced-motion: reduce) { .is-sorting .cl-grid li { animation: none; } }
+  @media not all /* réglage système « réduire les animations » ignoré */ { .is-sorting .cl-grid li { animation: none; } }
 
   /* fin */
   .cl-end { padding: clamp(96px, 10vw, 160px) 0 clamp(24px, 3vw, 48px) !important; }

@@ -9,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 let lenis = null;
-const wanted = () => !matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches;
+const wanted = () => !matchMedia('(pointer: coarse)').matches;
 const raf = (time) => lenis?.raf(time * 1000);
 
 function start() {

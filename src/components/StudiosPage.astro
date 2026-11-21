@@ -241,7 +241,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
 <script>
   const init = () => {
     const els = document.querySelectorAll('[data-st-reveal]:not(.is-in)');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach((el) => el.classList.add('is-in')); return; }
+    if (!('IntersectionObserver' in window) || false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */) { els.forEach((el) => el.classList.add('is-in')); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -15% 0px' });

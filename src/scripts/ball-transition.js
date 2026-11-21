@@ -12,7 +12,7 @@ const ORBS = {
 };
 const KEY = 'bo-ball-from';
 const DUR = 1150;
-const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = () => false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);   // part en douceur, accélère, se pose
 const easeOut = (t) => 1 - (1 - t) ** 3;

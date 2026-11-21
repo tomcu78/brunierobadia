@@ -30,7 +30,7 @@ const OUTRO = 1.3;    // recul sur la maquette complète, puis un temps d'arrêt
 
 export function initProjectsStage(section) {
   const pin = section?.querySelector('[data-pin]');
-  if (!pin || matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)').matches) return () => {};
+  if (!pin || matchMedia('(max-width: 900px)').matches) return () => {};
   const stage = pin.querySelector('[data-stage]');
   const cam = pin.querySelector('[data-cam]');
   const collage = pin.querySelector('[data-collage]');

@@ -17,7 +17,7 @@ const damp = (cur, target, vel, time, dt) => {
 };
 
 export function initCollageDepth(collage) {
-  if (!collage || matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)').matches) return () => {};
+  if (!collage || matchMedia('(max-width: 900px)').matches) return () => {};
   const cards = [...collage.querySelectorAll('[data-slot]')].map((slot) => ({
     card: slot.querySelector('.op-card'),
     inner: slot.querySelector('.op-card-inner'),

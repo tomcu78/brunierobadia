@@ -126,7 +126,7 @@ let n = 1;
 
 <script>
   const rows = document.querySelectorAll('[data-cs-reveal]');
-  if (rows.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (rows.length && 'IntersectionObserver' in window && !false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
@@ -161,7 +161,7 @@ let n = 1;
     object-fit: cover;
     display: block;
   }
-  @media (prefers-reduced-motion: reduce) { .cs-cover-video { display: none; } }
+  @media not all /* réglage système « réduire les animations » ignoré */ { .cs-cover-video { display: none; } }
   .cs-cover img {
     display: block;
     width: 100%;

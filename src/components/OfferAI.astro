@@ -335,7 +335,7 @@ const s0 = T.states[0];
 </div>
 
 <script>
-  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = () => false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // GEO Monitor, en version éditoriale : une question de client, la réponse de l'IA aujourd'hui (votre marque absente),
@@ -345,7 +345,7 @@ const s0 = T.states[0];
     if (root.dataset.ready) return;
     root.dataset.ready = '1';
     const items = [...root.querySelectorAll('[data-item]')];
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('is-after'); items[0]?.classList.add('is-after'); return; }
+    if (false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */) { root.classList.add('is-after'); items[0]?.classList.add('is-after'); return; }
     // une question, la réponse d'aujourd'hui, puis la réponse avec AI Endorsement ; question suivante
     const BEFORE = 3400, AFTER = 4600;
     let i = 0, timer = 0, visible = false, started = false;
@@ -555,7 +555,7 @@ const s0 = T.states[0];
   .oai-stat.is-pending .oai-stat-orb { opacity: 0; scale: 0.7; }
   .oai-stat.is-in .oai-stat-orb { opacity: 0.9; scale: 1; transition: opacity 1.6s ease, scale 2s var(--ease); }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media not all /* réglage système « réduire les animations » ignoré */ {
     .oai-orb, .oai-orb img, .oai-shadow, .oai-stat-orb { animation: none; }
   }
   @media (max-width: 1000px) {

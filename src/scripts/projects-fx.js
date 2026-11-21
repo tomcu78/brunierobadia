@@ -13,7 +13,7 @@
 const INK = '#a10000';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = () => false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */;
 
 // courbe lisse passant par les points, échantillonnée finement (Catmull-Rom)
 const spline = (pts, sub = 18) => {
