@@ -10,7 +10,7 @@ const T = {
     kicker: 'Contact · Paris',
     title: 'Parlons de votre marque.',
     lead: 'Un projet, une marque à construire, ou une question sur sa place dans les réponses des IA : votre message arrive directement chez les associés.',
-    form: { k: 'Écrire aux associés', name: 'Nom', company: 'Société', email: 'E-mail', phone: 'Téléphone', subject: 'Sujet', multi: 'Plusieurs choix possibles.', message: 'Votre message', optional: 'facultatif', send: 'Envoyer le message', sending: 'Envoi…',
+    form: { k: 'Écrire aux associés', name: 'Nom', company: 'Société', email: 'E-mail', phone: 'Téléphone', subject: 'Sujet', multi: 'plusieurs choix possibles', message: 'Votre message', optional: 'facultatif', send: 'Envoyer le message', sending: 'Envoi…',
       subjects: ['BrunierObadia Création & Direction artistique', 'BrunierObadia AI Endorsement', 'Autre demande'],
       to: 'Votre message est envoyé à Jonas Obadia, Jean-Paul Brunier et Tom Cottu. Vos coordonnées servent uniquement à vous répondre.',
       ok: 'Merci, votre message a bien été envoyé aux associés.', ko: 'L’envoi a échoué. Appelez-nous au 01 89 71 33 00.' },
@@ -22,7 +22,7 @@ const T = {
     kicker: 'Contact · Paris',
     title: 'Let’s talk about your brand.',
     lead: 'A project, a brand to build, or a question about its place in AI answers: your message goes straight to the partners.',
-    form: { k: 'Write to the partners', name: 'Name', company: 'Company', email: 'E-mail', phone: 'Phone', subject: 'Subject', multi: 'You can pick more than one.', message: 'Your message', optional: 'optional', send: 'Send message', sending: 'Sending…',
+    form: { k: 'Write to the partners', name: 'Name', company: 'Company', email: 'E-mail', phone: 'Phone', subject: 'Subject', multi: 'more than one possible', message: 'Your message', optional: 'optional', send: 'Send message', sending: 'Sending…',
       subjects: ['BrunierObadia Creation & Art Direction', 'BrunierObadia AI Endorsement', 'Other request'],
       to: 'Your message is sent to Jonas Obadia, Jean-Paul Brunier and Tom Cottu. Your details are only used to reply to you.',
       ok: 'Thank you, your message has been sent to the partners.', ko: 'Sending failed. Please call us at +33 1 89 71 33 00.' },
@@ -51,9 +51,17 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
     <label class="ct-field"><span>{T.form.email}</span><input type="email" name="email" required autocomplete="email" maxlength="200" /></label>
     <label class="ct-field"><span>{T.form.phone} <em>{T.form.optional}</em></span><input type="tel" name="telephone" autocomplete="tel" maxlength="40" /></label>
     <fieldset class="ct-field ct-field--full ct-subjects">
-      <legend>{T.form.subject}</legend>
-      <p class="ct-multi">{T.form.multi}</p>
-      {T.form.subjects.map((sj, i) => <label class="ct-chip"><input type="checkbox" name="sujet[]" value={sj} checked={i === 0} /><span>{sj}</span></label>)}
+      <legend>{T.form.subject} · <em>{T.form.multi}</em></legend>
+      <div class="ct-list">
+        {T.form.subjects.map((sj, i) => (
+          <label class="ct-row">
+            <input type="checkbox" name="sujet[]" value={sj} checked={i === 0} />
+            <span class="ct-dot" aria-hidden="true"></span>
+            <span class="ct-row-t">{sj.replace('BrunierObadia ', '')}</span>
+            <span class="ct-row-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </label>
+        ))}
+      </div>
     </fieldset>
     <label class="ct-field ct-field--full"><span>{T.form.message}</span><textarea name="message" rows="6" required maxlength="5000"></textarea></label>
     <div class="ct-actions ct-field--full">
@@ -117,14 +125,19 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
   .ct-field > span, .ct-field legend { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 0; }
   .ct-field em { font-style: normal; opacity: 0.6; text-transform: none; letter-spacing: 0.04em; }
   .ct-field input, .ct-field textarea { width: 100%; border: 0; padding: 4px 0 6px; background: transparent; font-family: var(--sans); font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.02em; color: var(--ink); outline: none; border-radius: 0; }
-  .ct-subjects { display: flex; flex-wrap: wrap; gap: 10px; }
-  .ct-subjects legend { margin-bottom: 4px; float: left; width: 100%; }
-  .ct-multi { width: 100%; margin: 0 0 8px; font-size: 15px; letter-spacing: -0.01em; color: var(--muted); }
-  .ct-chip input { position: absolute; opacity: 0; pointer-events: none; }
-  .ct-chip span { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); font-size: 15px; letter-spacing: -0.01em; cursor: pointer; transition: border-color 200ms ease, background 200ms ease, color 200ms ease; }
-  .ct-chip:hover span { border-color: var(--bordeaux); }
-  .ct-chip input:checked + span { background: var(--bordeaux); border-color: var(--bordeaux); color: #fff; }
-  .ct-chip input:focus-visible + span { outline: 2px solid var(--bordeaux); outline-offset: 2px; }
+  .ct-subjects { display: block; padding-bottom: 0; border-bottom: 0; }
+  .ct-subjects legend { float: left; width: 100%; margin-bottom: 14px; }
+  .ct-list { clear: both; border-top: 1px solid var(--line); }
+  .ct-row { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .ct-row input { position: absolute; opacity: 0; pointer-events: none; }
+  .ct-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--muted); box-sizing: border-box; transition: background 240ms ease, border-color 240ms ease, transform 240ms cubic-bezier(.2,0,0,1); }
+  .ct-row-t { font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.02em; line-height: 1.2; color: var(--muted); transition: color 240ms ease, transform 240ms cubic-bezier(.2,0,0,1); }
+  .ct-row-n { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
+  .ct-row:hover .ct-row-t { color: var(--ink); }
+  .ct-row input:checked ~ .ct-dot { border-color: transparent; background: radial-gradient(circle at 35% 30%, #c4303a, #510000 72%); transform: scale(1.15); }
+  .ct-row input:checked ~ .ct-row-t { color: var(--bordeaux); }
+  .ct-row input:checked ~ .ct-row-n { color: var(--bordeaux); }
+  .ct-row input:focus-visible ~ .ct-row-t { outline: 2px solid var(--bordeaux); outline-offset: 4px; }
   .ct-field textarea { resize: vertical; min-height: 140px; line-height: 1.45; }
   .ct-field:focus-within { border-bottom-color: var(--bordeaux); }
   .ct-field:focus-within > span, .ct-field:focus-within legend { color: var(--bordeaux); }
