@@ -23,6 +23,9 @@ const t = ui[lang];
 const canonical = abs(localizePath(path, lang));
 const altFr = abs(localizePath(path, 'fr'));
 const altEn = abs(localizePath(path, 'en'));
+// liens du sélecteur de langue : relatifs, pour rester sur le site consulté (preview, OVH…)
+const relFr = localizePath(path, 'fr');
+const relEn = localizePath(path, 'en');
 // titre : la marque en suffixe tant que l'ensemble tient en 70 caractères (au-delà, Google le coupe)
 const pageTitle = !title ? `${SITE.name} – ${SITE.tagline[lang]}` : title.includes(SITE.name) || title.length + SITE.name.length + 3 > 70 ? title : `${title} – ${SITE.name}`;
 // description : 160 caractères au plus, coupée sur un mot (au-delà, Google tronque au hasard)
@@ -254,9 +257,9 @@ const website = {
       </nav>
       <div class="head-right">
         <div class="lang">
-          <a href={altFr} class={lang === 'fr' ? 'active' : ''} hreflang="fr" aria-current={lang === 'fr' ? 'true' : undefined}>FR</a>
+          <a href={relFr} class={lang === 'fr' ? 'active' : ''} hreflang="fr" aria-current={lang === 'fr' ? 'true' : undefined}>FR</a>
           <span aria-hidden="true">/</span>
-          <a href={altEn} class={lang === 'en' ? 'active' : ''} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+          <a href={relEn} class={lang === 'en' ? 'active' : ''} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
         </div>
         <a class="btn btn-primary head-cta" href={localizePath('/contact', lang)} aria-label={t.nav.contact}>
           <span class="head-cta-label">{t.nav.contact}</span><span class="ico" aria-hidden="true">↗</span>
