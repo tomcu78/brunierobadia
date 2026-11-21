@@ -49,6 +49,9 @@ ErrorDocument 403 /404.html
   RewriteRule ^projects/recSwSlFQvSUsucOS/?$ https://www.brunierobadia.com/projets/penninghen-creation-site-web [L,R=301]
   RewriteRule ^projects/rec4VaKRk1mH1VCA0/?$ https://www.brunierobadia.com/projets/micro-macro-cnrs [L,R=301]
   RewriteRule ^projects(/.*)?$ https://www.brunierobadia.com/projets [L,R=301]
+  # Fichiers de l'ancien site Angular (main-XXXX.js, polyfills-XXXX.js, styles-XXXX.css) : 410 Gone,
+  # même s'ils restent sur le serveur (l'ancien main.js contenait un jeton Airtable en clair)
+  RewriteRule ^(main|polyfills|styles|chunk)-[A-Z0-9]{8}\.(js|css)$ - [G,L]
 
   # 3) Offres retirées (Performance digitale, Brand transformation) -> page Offres
   RewriteRule ^(en/)?offres/(performance-digitale|brand-transformation)/?$ https://www.brunierobadia.com/$1offres [L,R=301]
