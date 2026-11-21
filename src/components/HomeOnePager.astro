@@ -403,7 +403,6 @@ const HOME_ROWS = [
   import { initArtistMotion } from '../scripts/artist-motion.js';
   import { initProjectsFx } from '../scripts/projects-fx.js';
   import { initCollageDepth } from '../scripts/collage-depth.js';
-  import { initPerfGuard } from '../scripts/perf-guard.js';
 
   // Parallaxe multi-couches du collage « Nos projets »
   // - chaque carte a sa profondeur : vitesse, rotation et inclinaison propres
@@ -836,14 +835,6 @@ const HOME_ROWS = [
   let depthCleanup = null;
   document.addEventListener('astro:page-load', () => { depthCleanup?.(); depthCleanup = initCollageDepth(document.querySelector('[data-collage]')); });
   document.addEventListener('astro:before-swap', () => { depthCleanup?.(); depthCleanup = null; });
-  // garde-fou de fluidité : mode léger si la machine ne suit pas (la profondeur souris est alors coupée)
-  let guardCleanup = null;
-  document.addEventListener('astro:page-load', () => {
-    guardCleanup?.();
-    guardCleanup = initPerfGuard(document.querySelector('[data-collage]'), () => { depthCleanup?.(); depthCleanup = null; });
-    if (document.documentElement.classList.contains('is-lite')) { depthCleanup?.(); depthCleanup = null; }
-  });
-  document.addEventListener('astro:before-swap', () => { guardCleanup?.(); guardCleanup = null; });
 </script>
 
 <style>
@@ -1067,7 +1058,7 @@ const HOME_ROWS = [
       .op-slot.mv-orb:not(.is-revealed) .op-card-orb { animation: op-orb-disk linear both; }
       .op-slot.mv-orb:not(.is-revealed) .op-card-media { animation: op-orb-media linear both; }
       .op-slot.mv-iris:not(.is-revealed) .op-card-inner { animation: op-iris-inner linear both; }
-      .op-slot { will-change: transform; }
+      .op-slot, .op-slot .op-card-media :is(img, video) { will-change: transform; }
       .op-slot:not(.is-revealed) :is(.op-card, .op-card-media, .op-card-inner, .op-card-veil, .op-strip, .op-card-type > span) { will-change: transform, translate, scale, opacity; }
 
       /* 2) timelines et plages dans des règles distinctes (le minifieur ne peut pas les fusionner dans le raccourci) */
@@ -1734,15 +1725,4 @@ const HOME_ROWS = [
   @media not all {
     .op-projects .op-collage > .op-slot { animation: none !important; }
   }
-
-  /* ===== Mode léger (.is-lite, posé par scripts/perf-guard.js quand la machine ne suit pas) ===== */
-  .op-collage.is-lite .op-slot .op-card-media :is(img, video) { animation: none !important; }
-  .op-collage.is-lite .op-card-strips, .op-collage.is-lite .op-strip { display: none !important; }
-  .op-collage.is-lite .op-slot.mv-strips .op-card-media { opacity: 1 !important; }
-  .op-collage.is-lite .op-card-media { transition: opacity 500ms ease; }
-  .op-collage.is-lite.has-focus .op-slot:not(.is-focus) .op-card-media,
-  .op-collage.is-lite.has-hover .op-card:not(:hover) .op-card-media :is(img, video) { filter: none; opacity: 0.6; }
-  .op-collage.is-lite .op-slot.is-focus .op-card-inner { transition: none; scale: 1; }
-  .op-collage.is-lite .op-card:hover { box-shadow: none; }
-  .op-collage.is-lite .op-slot:not(.is-revealed) :is(.op-card, .op-card-media, .op-card-inner, .op-card-veil, .op-card-type > span) { will-change: auto; }
 </style>
