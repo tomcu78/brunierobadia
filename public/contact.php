@@ -42,7 +42,10 @@ $name    = $clean('nom', 120);
 $company = $clean('societe', 160);
 $email   = $clean('email', 200);
 $phone   = $clean('telephone', 40);
-$subject = $clean('sujet', 80);
+// sujets : plusieurs cases possibles (sujet[]) ; repli sur un champ simple
+$subjects = isset($_POST['sujet']) ? (array) $_POST['sujet'] : [];
+$subjects = array_slice(array_filter(array_map(function ($v) { return mb_substr(trim(str_replace(["\r", "\n", "\0"], '', (string) $v)), 0, 80); }, $subjects), 'strlen'), 0, 5);
+$subject = implode(' + ', $subjects);
 $message = $clean('message', 5000);
 
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
