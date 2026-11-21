@@ -1036,7 +1036,6 @@ const HOME_ROWS = [
 
       /* 1) animations (raccourcis sans timeline) */
       .op-slot { animation: op-parallax linear both; }
-      .op-slot .op-card-media :is(img, video) { animation: op-counter linear both; }
       .op-slot:not(.is-revealed) .op-card { animation: op-arrive cubic-bezier(.16, 1, .3, 1) both; }
       .op-slot:not(.is-revealed) .op-card-inner { animation: op-zoom cubic-bezier(.16, 1, .3, 1) both; }
       .op-slot:not(.is-revealed) .op-card-type > span { animation: op-type linear both; }
@@ -1058,11 +1057,11 @@ const HOME_ROWS = [
       .op-slot.mv-orb:not(.is-revealed) .op-card-orb { animation: op-orb-disk linear both; }
       .op-slot.mv-orb:not(.is-revealed) .op-card-media { animation: op-orb-media linear both; }
       .op-slot.mv-iris:not(.is-revealed) .op-card-inner { animation: op-iris-inner linear both; }
-      .op-slot, .op-slot .op-card-media :is(img, video) { will-change: transform; }
-      .op-slot:not(.is-revealed) :is(.op-card, .op-card-media, .op-card-inner, .op-card-veil, .op-strip, .op-card-type > span) { will-change: transform, translate, scale, opacity; }
+      /* pas de will-change : les animations au défilement sont déjà confiées à la carte graphique pendant qu'elles jouent ;
+         préparer d'avance des dizaines de grandes images en couches saturait les cartes graphiques modestes (images vides) */
 
       /* 2) timelines et plages dans des règles distinctes (le minifieur ne peut pas les fusionner dans le raccourci) */
-      .op-collage > .op-slot, .op-slot .op-card-media :is(img, video) { animation-timeline: --card; animation-range: cover 0% cover 100%; }
+      .op-collage > .op-slot { animation-timeline: --card; animation-range: cover 0% cover 100%; }
       .op-slot:not(.is-revealed) :is(.op-card, .op-card-inner, .op-card-type > span, .op-card-index, .op-card-veil, .op-card-media, .op-card-shade, .op-strip, .op-trace, .op-card-orb) {
         animation-timeline: --card;
         animation-range: var(--rs, entry 0%) var(--re, cover 50%);
@@ -1146,7 +1145,7 @@ const HOME_ROWS = [
   /* projet au centre : les autres s'estompent, sa légende monte sous la carte */
   /* projet au centre : sa photo s'allume (couleur, léger zoom) pendant que son nom s'écrit lettre à lettre dessous,
      relié à la photo par un filet qui descend ; les autres photos restent visibles, juste passées en noir et blanc */
-  .op-card-media { transition: filter 900ms cubic-bezier(.16,1,.3,1); }
+  .op-card-media { transition: filter 500ms ease; }
   .op-collage.has-focus .op-slot:not(.is-focus) .op-card-media { filter: grayscale(1); }
   .op-collage.has-focus .op-slot:not(.is-focus):hover .op-card-media { filter: none; }
   .op-slot.is-focus .op-card-inner { transition: scale 1200ms cubic-bezier(.16,1,.3,1); scale: 1.12; }

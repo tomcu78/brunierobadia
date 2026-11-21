@@ -28,7 +28,9 @@ export function initCollageDepth(collage) {
 
   let raf = 0, visible = false, last = 0, lastY = scrollY, vel = 0;
   const mouse = { x: 0, y: 0 };
-  const onMove = (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; };
+  const onMove = (e) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; wake(); };
+  // la boucle ne tourne que tant que les cartes bougent : au repos, plus aucune écriture (la carte graphique souffle)
+  const wake = () => { if (visible && !raf) { last = 0; lastY = scrollY; raf = requestAnimationFrame(frame); } };
 
   const frame = (t) => {
     raf = visible ? requestAnimationFrame(frame) : 0;
@@ -38,7 +40,7 @@ export function initCollageDepth(collage) {
     const v = (y - lastY) / dt;                                  // vitesse de défilement (px/s)
     lastY = y;
     vel += (clamp(v, -6000, 6000) - vel) * (1 - Math.exp(-dt * 10));
-    const speed = Math.abs(vel);
+    let moving = false;
     for (const c of cards) {
       // la carte reste en arrière du mouvement (vers le haut quand on descend), proportionnellement à sa proximité
       const lag = 0;                                            // (retard au défilement retiré : les cartes se décalaient et cassaient la composition)
@@ -49,14 +51,16 @@ export function initCollageDepth(collage) {
       [c.z, c.vz] = damp(c.z, zoom, c.vz, 0.45, dt);
       [c.mx, c.vmx] = damp(c.mx, -mouse.x * 34 * c.d, c.vmx, 0.6, dt);
       [c.my, c.vmy] = damp(c.my, -mouse.y * 22 * c.d, c.vmy, 0.6, dt);
-      c.card.style.transform = `translate3d(${c.mx.toFixed(2)}px, ${(c.y + c.my).toFixed(2)}px, 0) skewY(${c.sk.toFixed(3)}deg)`;
-      if (c.inner) c.inner.style.transform = `scale(${(1 + c.z).toFixed(4)})`;
+      const tx = c.mx.toFixed(1), ty = (c.y + c.my).toFixed(1);
+      if (tx !== c.tx || ty !== c.ty) { c.tx = tx; c.ty = ty; c.card.style.transform = `translate3d(${tx}px, ${ty}px, 0)`; moving = true; }
+      if (Math.abs(c.vmx) > 0.05 || Math.abs(c.vmy) > 0.05) moving = true;
     }
+    if (!moving) { cancelAnimationFrame(raf); raf = 0; }
   };
 
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible && !raf) { last = 0; lastY = scrollY; raf = requestAnimationFrame(frame); }
+    wake();
   }, { rootMargin: '20% 0px' });
   io.observe(collage);
   addEventListener('pointermove', onMove, { passive: true });
