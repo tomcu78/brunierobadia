@@ -4,8 +4,9 @@
 
 // --- destinataires : tous les associés
 $TO = [
-  'jonasobadia@brunierobadia.com',
-  'jeanpaulbrunier@brunierobadia.com',
+  // TEMPORAIRE (tests du formulaire) : Jonas et Jean-Paul retirés, à remettre avant la mise en ligne
+  // 'jonasobadia@brunierobadia.com',
+  // 'jeanpaulbrunier@brunierobadia.com',
   'cottutom@outlook.fr',
 ];
 $FROM = 'contact@brunierobadia.com';   // adresse d'envoi : doit appartenir au domaine hébergé chez OVH
