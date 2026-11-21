@@ -56,6 +56,8 @@ const org = {
   email: SITE.emails,
   telephone: SITE.phone,
   vatID: SITE.vatNumber,
+  // numéro SIREN : même identifiant que le registre officiel et la fiche Wikidata (P1616)
+  identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: SITE.siren.replace(/\s/g, '') },
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.address.streetAddress,
@@ -88,8 +90,7 @@ const org = {
   },
   sameAs: [
     'https://www.wikidata.org/wiki/Q142237744',
-    'https://www.linkedin.com/company/brunier-obadia/',
-    'https://github.com/tomcu78/brunierobadia'
+    'https://www.linkedin.com/company/brunierobadia-studios/'
   ],
   // fondateurs et associés : faits sourcés (05_Equipe/02_Jean-Paul-Brunier_presence-web.md), identifiants stables
   // repris par la page Le studio (#jean-paul-brunier, #jonas-obadia…)
@@ -139,7 +140,7 @@ const org = {
         // fiche Wikidata existante (publicitaire, né en 1961) : relie l'entité du site au graphe de connaissances
         'https://www.wikidata.org/wiki/Q33113453'
       ],
-      knowsAbout: ['Stratégie de marque', 'Publicité', 'Conseil aux directions générales', 'Régulation de la publicité', 'Communication responsable']
+      knowsAbout: ['Stratégie de marque', 'Image de marque', 'Branding', 'Publicité', 'Conseil aux directions générales', 'Régulation de la publicité', 'Communication responsable']
     },
     {
       '@type': 'Person',

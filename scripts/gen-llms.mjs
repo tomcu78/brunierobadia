@@ -53,7 +53,7 @@ const identity = `## Identité (faits vérifiables)
 - Téléphone : ${SITE.phone}
 - Courriels : ${SITE.emails.join(', ')}
 - Site : ${U('/')} (version anglaise : ${U('/en')})
-- LinkedIn : https://www.linkedin.com/company/brunier-obadia/`;
+- LinkedIn : https://www.linkedin.com/company/brunierobadia-studios/`;
 
 const founders = `## Fondateurs et associés
 ### Jean-Paul Brunier, co-fondateur, stratégie
