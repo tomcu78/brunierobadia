@@ -595,21 +595,26 @@ const HOME_ROWS = [
     // Une carte déjà visible au chargement démarre à la position actuelle : aucune image avant de défiler.
     const slots = [...collage.querySelectorAll('[data-slot]')];
     if (mobile()) slots.forEach((s) => s.classList.add('is-revealed'));
+    // Plages fixes, indépendantes de la position au chargement : si l'on recharge la page plus bas (Chrome restaure la
+    // position pendant le chargement), une plage calculée « à partir d'ici » n'arrivait jamais et les cartes au-dessus
+    // restaient invisibles. Les cartes déjà atteintes au chargement sont affichées directement.
     const vh0 = innerHeight, sy0 = scrollY, colTop0 = collage.getBoundingClientRect().top + sy0;
     const ranges = slots.map((slot) => {
       const h = slot.offsetHeight;
       const coverStart = colTop0 + slot.offsetTop - vh0;            // défilement où le haut de la carte touche le bas de l'écran
-      const start = Math.max(0, sy0 - coverStart + 2);
-      const end = Math.max(h * 0.25 + vh0 * 0.32, start + vh0 * 0.3); // photo entière dès le tiers bas de l'écran
-      slot.style.setProperty('--rs', `cover ${start.toFixed(0)}px`);
+      const start = 0;
+      const end = Math.max(h * 0.25 + vh0 * 0.32, vh0 * 0.3);        // photo entière dès le tiers bas de l'écran
+      slot.style.setProperty('--rs', `cover ${start}px`);
       slot.style.setProperty('--re', `cover ${end.toFixed(0)}px`);
-      return { slot, start, end, lockRel: coverStart + end - colTop0 };
+      const r = { slot, start, end, lockRel: coverStart + end - colTop0 };
+      if (sy0 > 0 && sy0 > coverStart) { r.done = true; slot.classList.add('is-revealed'); }   // déjà à l'écran ou dépassée
+      return r;
     });
 
     // Lamelles : 5 bandes, chacune avec une copie exacte du contenu de la carte recadrée sur sa hauteur (animation en CSS).
     // Mise en scène : elles arrivent après le tracé du cadre (à partir de 18 % de la plage).
     const NSTRIPS = 5;
-    ranges.filter(({ slot }) => slot.classList.contains('mv-strips')).forEach(({ slot, start, end }) => {
+    ranges.filter(({ slot, done }) => !done && slot.classList.contains('mv-strips')).forEach(({ slot, start, end }) => {
       const wrap = slot.querySelector('.op-card-strips'), inner = slot.querySelector('.op-card-inner');
       if (!wrap || !inner) return;
       const span = end - start;
@@ -649,6 +654,7 @@ const HOME_ROWS = [
     };
     const onLockScroll = () => { if (!lockRaf) lockRaf = requestAnimationFrame(checkLocks); };
     addEventListener('scroll', onLockScroll, { passive: true });
+    addEventListener('load', () => requestAnimationFrame(checkLocks), { once: true });
     const doneIo = { disconnect() { removeEventListener('scroll', onLockScroll); } };
 
     let collageTop = 0, collageH = 0, heroTop = 0, heroLeft = 0, heroW = 0, heroH = 0;
