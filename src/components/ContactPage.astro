@@ -12,7 +12,8 @@ const T = {
     lead: 'Un projet, une marque à construire, ou une question sur sa place dans les réponses des IA : votre message arrive directement chez les associés.',
     form: { k: 'Écrire aux associés', name: 'Nom', company: 'Société', email: 'E-mail', phone: 'Téléphone', subject: 'Sujet', multi: 'plusieurs choix possibles', message: 'Votre message', optional: 'facultatif', send: 'Envoyer le message', sending: 'Envoi…',
       subjects: ['BrunierObadia Création & Direction artistique', 'BrunierObadia AI Endorsement', 'Autre demande'],
-      to: 'Votre message est envoyé à Jonas Obadia, Jean-Paul Brunier et Tom Cottu. Vos coordonnées servent uniquement à vous répondre.',
+      to: 'Votre message est envoyé à Jonas Obadia, Jean-Paul Brunier et Tom Cottu. Vos coordonnées servent uniquement à vous répondre et sont conservées au plus trois ans.',
+      privacy: 'Politique de confidentialité',
       ok: 'Merci, votre message a bien été envoyé aux associés.', ko: 'L’envoi a échoué. Appelez-nous au 01 89 71 33 00.' },
     address: 'Adresse',
     phone: 'Téléphone',
@@ -24,7 +25,8 @@ const T = {
     lead: 'A project, a brand to build, or a question about its place in AI answers: your message goes straight to the partners.',
     form: { k: 'Write to the partners', name: 'Name', company: 'Company', email: 'E-mail', phone: 'Phone', subject: 'Subject', multi: 'more than one possible', message: 'Your message', optional: 'optional', send: 'Send message', sending: 'Sending…',
       subjects: ['BrunierObadia Creation & Art Direction', 'BrunierObadia AI Endorsement', 'Other request'],
-      to: 'Your message is sent to Jonas Obadia, Jean-Paul Brunier and Tom Cottu. Your details are only used to reply to you.',
+      to: 'Your message is sent to Jonas Obadia, Jean-Paul Brunier and Tom Cottu. Your details are only used to reply to you and are kept for three years at most.',
+      privacy: 'Privacy policy',
       ok: 'Thank you, your message has been sent to the partners.', ko: 'Sending failed. Please call us at +33 1 89 71 33 00.' },
     address: 'Address',
     phone: 'Phone',
@@ -65,7 +67,7 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
     </fieldset>
     <label class="ct-field ct-field--full"><span>{T.form.message}</span><textarea name="message" rows="6" required maxlength="5000"></textarea></label>
     <div class="ct-actions ct-field--full">
-      <p class="ct-to">{T.form.to}</p>
+      <p class="ct-to">{T.form.to} <a href={localizePath('/confidentialite', lang)} style="color:inherit;text-decoration:underline">{T.form.privacy}</a></p>
       <button class="ct-send" type="submit" data-label={T.form.send} data-sending={T.form.sending}><span>{T.form.send}</span><i class="arw arw--right" aria-hidden="true"></i></button>
     </div>
     <p class="ct-status ct-field--full" role="status" aria-live="polite" data-status data-ok={T.form.ok} data-ko={T.form.ko}></p>
