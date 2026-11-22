@@ -55,7 +55,7 @@ export const sectors = [
       title: 'Agence de création pour musées, livres d’art et culture',
       desc: "Catalogues, livres d'art, expositions et films pour les institutions culturelles : MAD Paris, Natural History Museum, CNRS, collection Al Thani. Fondée par l'ex-président de Leo Burnett France.",
       h1: 'Culture, musées et édition',
-      lead: "BrunierObadia conçoit l'identité, les éditions et les expériences des institutions culturelles. Agence parisienne fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia, elle compte parmi les références de ses associés le MAD Paris, le Natural History Museum de Londres, le CNRS et le Centre Pompidou.",
+      lead: "BrunierObadia est une agence parisienne de création pour les musées et les institutions culturelles, fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia. Elle conçoit leur identité, leurs éditions et leurs expériences ; ses associés comptent parmi leurs références le MAD Paris, le Natural History Museum de Londres, le CNRS et le Centre Pompidou.",
       what: [
         ['creation', 'Édition et livres d’art', "Mettre en valeur une collection en livre (Metal Design pour le Musée des Arts décoratifs), une édition enrichie du Rire d'Henri Bergson, la mise en page d'un magazine d'architecture (Archistorm), la photographie de la collection Al Thani."],
         ['creation', 'Films et expériences numériques', "Donner vie à des œuvres multiséculaires pour faire visiter un musée (Life's Journey, Natural History Museum de Londres), un film pour la Fondation Mimi Ullens qui a fait le tour du monde, le site de l'école Penninghen."],
@@ -74,7 +74,7 @@ export const sectors = [
       title: 'Creative agency for museums, cultural institutions and publishing',
       desc: 'Catalogues, art books, exhibitions and films for cultural institutions: MAD Paris, Natural History Museum, CNRS, the Al Thani Collection. Founded by the former president of Leo Burnett France.',
       h1: 'Culture, museums and publishing',
-      lead: 'BrunierObadia designs the identity, publications and experiences of cultural institutions. A Paris agency founded by Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia, its partners’ references include MAD Paris, the Natural History Museum in London, the CNRS and the Centre Pompidou.',
+      lead: 'BrunierObadia is a Paris creative agency for museums and cultural institutions, founded by Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia. It designs their identity, publications and experiences; its partners’ references include MAD Paris, the Natural History Museum in London, the CNRS and the Centre Pompidou.',
       what: [
         ['creation', 'Publishing and art books', 'Showcasing a collection in a book (Metal Design for the Musée des Arts décoratifs), an enriched edition of Henri Bergson’s Laughter, the layout of an architecture magazine (Archistorm), the photography of the Al Thani Collection.'],
         ['creation', 'Films and digital experiences', 'Bringing centuries-old works to life to guide visitors through a museum (Life’s Journey, Natural History Museum, London), a film for the Mimi Ullens Foundation that travelled the world, the website of the Penninghen school.'],
@@ -98,7 +98,7 @@ export const sectors = [
       title: 'Agence de création automobile : lancements, films 3D, identités',
       desc: "Identités de lancement, films 3D et campagnes pour Aston Martin, Peugeot, Nissan, Jeep et Valeo. Agence parisienne fondée par l'ex-président de Leo Burnett France.",
       h1: 'Automobile et mobilité',
-      lead: "BrunierObadia crée l'identité des lancements, les films et les campagnes des marques automobiles. Agence parisienne fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia, elle compte parmi les références de ses associés Renault, Peugeot, Aston Martin, BMW, Jeep et Nissan.",
+      lead: "BrunierObadia est une agence parisienne de création pour les marques automobiles, fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia. Elle crée l'identité de leurs lancements, leurs films et leurs campagnes ; ses associés comptent parmi leurs références Renault, Peugeot, Aston Martin, BMW, Jeep et Nissan.",
       what: [
         ['creation', 'Identité de lancement', "Créer l'identité d'un nouveau modèle : Futureship pour la Peugeot 508, X-Trail Escapes pour se démarquer des clichés du 4x4 chez Nissan, un univers graphique radical pour évoquer la technologie de pointe de Valeo."],
         ['creation', 'Films et motion design 3D', "Le film 3D des 60 ans de la DB4 d'Aston Martin, pour célébrer un mythe tout en projetant la marque dans le futur. Et la direction artistique de campagne, comme Jeep Animaux."],
@@ -117,7 +117,7 @@ export const sectors = [
       title: 'Automotive creative agency: launches, 3D films, identities',
       desc: 'Launch identities, 3D films and campaigns for Aston Martin, Peugeot, Nissan, Jeep and Valeo. A Paris agency founded by the former president of Leo Burnett France.',
       h1: 'Automotive and mobility',
-      lead: 'BrunierObadia creates launch identities, films and campaigns for car brands. A Paris agency founded by Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia, its partners’ references include Renault, Peugeot, Aston Martin, BMW, Jeep and Nissan.',
+      lead: 'BrunierObadia is a Paris creative agency for car brands, founded by Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia. It creates their launch identities, films and campaigns; its partners’ references include Renault, Peugeot, Aston Martin, BMW, Jeep and Nissan.',
       what: [
         ['creation', 'Launch identity', 'Creating the identity of a new model: Futureship for the Peugeot 508, X-Trail Escapes to break away from 4x4 clichés for Nissan, a radical graphic universe to convey Valeo’s cutting-edge technology.'],
         ['creation', 'Films and 3D motion design', 'The 3D film for the 60th anniversary of the Aston Martin DB4, celebrating a legend while projecting the brand into the future. And campaign art direction, such as Jeep Animaux.'],
@@ -141,7 +141,7 @@ export const sectors = [
       title: 'Agence de branding pour la banque, la finance et l’assurance',
       desc: "Naming, identité et campagnes pour la banque et l'assurance : Milleis, Société Générale, AXA, BNP Paribas. Fondée par l'ex-président de Leo Burnett France.",
       h1: 'Banque, finance et assurance',
-      lead: "BrunierObadia accompagne banques et assureurs dans la création de leur marque. Agence parisienne fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia, elle compte parmi les références de ses associés Société Générale, BNP Paribas, AXA, Allianz et Crédit Agricole.",
+      lead: "BrunierObadia est une agence parisienne de branding pour la banque, la finance et l'assurance, fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia. Elle accompagne banques et assureurs dans la création de leur marque ; ses associés comptent parmi leurs références Société Générale, BNP Paribas, AXA, Allianz et Crédit Agricole.",
       what: [
         ['creation', 'Naming et identité', "Donner naissance à une marque : Milleis, ex-Barclays France reprise par le fonds AnaCap, a reçu en neuf mois son nom, sa promesse et son identité, déployée sur les cartes, le site, la papeterie et les brochures."],
         ['creation', 'Sponsoring et campagnes', "Créer l'univers d'un grand partenariat : Société Générale, sponsor officiel de la Coupe du monde de rugby 2023, avec Ensemble, tout se joue."],
@@ -159,7 +159,7 @@ export const sectors = [
       title: 'Branding agency for banking, finance and insurance',
       desc: 'Naming, identity and campaigns for banks and insurers: Milleis, Société Générale, AXA, BNP Paribas. Founded by the former president of Leo Burnett France.',
       h1: 'Banking, finance and insurance',
-      lead: 'BrunierObadia helps banks and insurers create their brands. A Paris agency founded by Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia, its partners’ references include Société Générale, BNP Paribas, AXA, Allianz and Crédit Agricole.',
+      lead: 'BrunierObadia is a Paris branding agency for banking, finance and insurance, founded by Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia. It helps banks and insurers create their brands; its partners’ references include Société Générale, BNP Paribas, AXA, Allianz and Crédit Agricole.',
       what: [
         ['creation', 'Naming and identity', 'Giving birth to a brand: Milleis, formerly Barclays France, acquired by the AnaCap fund, received its name, promise and identity in nine months, rolled out across cards, website, stationery and brochures.'],
         ['creation', 'Sponsorship and campaigns', 'Creating the world of a major partnership: Société Générale, official sponsor of the 2023 Rugby World Cup, with “Ensemble, tout se joue”.'],

@@ -32,6 +32,7 @@ export const projectDetails = {
     ],
   },
   'mad-paris-metal-design': {
+    videoUploadDate: '2026-11-18', // vidéo ajoutée au site ce jour-là (git)
     deliverables: {
       fr: 'Conception éditoriale, mise en page, direction artistique du livre',
       en: 'Editorial design, layout, art direction of the book',
@@ -46,6 +47,7 @@ export const projectDetails = {
     ],
   },
   'aston-martin-db4-60-ans': {
+    videoUploadDate: '2026-11-18', // vidéo ajoutée au site ce jour-là (git)
     deliverables: {
       fr: 'Film en 3D, direction artistique',
       en: '3D film, art direction',
@@ -60,6 +62,7 @@ export const projectDetails = {
     ],
   },
   'museum-of-natural-history-london-life-s-journey': {
+    videoUploadDate: '2026-11-18', // vidéo ajoutée au site ce jour-là (git)
     deliverables: {
       fr: 'Direction artistique, site web',
       en: 'Art direction, website',
@@ -85,6 +88,7 @@ export const projectDetails = {
     ],
   },
   'jeep-jeep-animaux': {
+    videoUploadDate: '2026-11-18', // vidéo ajoutée au site ce jour-là (git)
     deliverables: { fr: 'Campagne d’affichage, direction artistique', en: 'Poster campaign, art direction' },
     fr: [
       'Chaque affiche porte la signature « See whatever you want to see » et le logo Jeep deux fois : à l’endroit en haut, à l’envers en bas. Retournée, l’image se lit autrement et laisse voir un autre animal : l’affiche se regarde dans les deux sens, comme un paysage que l’on découvre sous un nouvel angle.',

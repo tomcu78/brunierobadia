@@ -40,7 +40,7 @@ const creativeWork = {
   publisher: { '@id': abs('/') + '#organization' },
   isPartOf: { '@id': abs('/') + '#website' },
   inLanguage: 'en',
-  ...(project.video ? { video: { '@type': 'VideoObject', name: `${project.client} – ${project.name_en}`, description: text || project.name_en, thumbnailUrl: abs(project.image), contentUrl: abs(project.video) } } : {}),
+  ...(project.video ? { video: { '@type': 'VideoObject', ...(details?.videoUploadDate ? { uploadDate: details.videoUploadDate } : {}), name: `${project.client} – ${project.name_en}`, description: text || project.name_en, thumbnailUrl: abs(project.image), contentUrl: abs(project.video) } } : {}),
 };
 const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/en') },

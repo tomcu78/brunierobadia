@@ -32,8 +32,8 @@ const SEO = {
   'creation': {
     lead: "BrunierObadia, agence parisienne fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia : identité, direction artistique, campagnes, édition et fabrication d'exception, pour Hermès, Balenciaga ou le MAD Paris.",
     title: 'Agence de branding et direction artistique, Paris',
-    desc: "Branding, identité visuelle et direction artistique à Paris, par Jonas Obadia et Jean-Paul Brunier, ancien président de Leo Burnett France. Hermès, Balenciaga, MAD Paris.",
-    type: 'Direction artistique et identité de marque',
+    desc: "Agence de branding à Paris : création de marque, identité visuelle, logo, refonte, direction artistique. Par Jean-Paul Brunier (ex-Leo Burnett) et Jonas Obadia.",
+    type: 'Branding, identité visuelle et direction artistique',
   },
   'la-marque-dans-les-ia': {
     lead: "Ne soyez pas seulement trouvé par l'IA. Soyez recommandé. AI Endorsement, l'offre de BrunierObadia menée par Jean-Paul Brunier, ancien président de Leo Burnett France, mesure ce que ChatGPT, Gemini et Perplexity disent de votre marque et la fait passer de la mention à la recommandation, avec des preuves.",
@@ -57,6 +57,8 @@ const service = {
   serviceType: seo.type,
   description: seo.desc,
   provider: { '@id': abs('/') + '#organization' },
+  // offre Création : le détail des prestations, tel que la FAQ et les projets du site le montrent
+  ...(offer.slug === 'creation' ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Prestations', itemListElement: [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Stratégie de marque"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Création de marque"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Identité visuelle et logo"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Charte graphique"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Refonte d’identité visuelle"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Naming"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Direction artistique"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Design graphique et édition d’art"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Campagnes et films"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sites web"}}] } } : {}),
   areaServed: ['FR', 'Worldwide'],
   availableLanguage: ['fr', 'en'],
   url: abs(`/offres/${offer.slug}`)

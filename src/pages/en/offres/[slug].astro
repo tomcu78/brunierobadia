@@ -32,8 +32,8 @@ const SEO = {
   'creation': {
     lead: 'BrunierObadia, the Paris agency founded by Jean-Paul Brunier, former president of Leo Burnett France, and creative director Jonas Obadia: identity, art direction, campaigns, publishing and exceptional craftsmanship, for Hermès, Balenciaga and MAD Paris.',
     title: 'Branding and art direction agency in Paris',
-    desc: 'Branding, visual identity and art direction in Paris, by Jonas Obadia and Jean-Paul Brunier, former president of Leo Burnett France. Hermès, Balenciaga, MAD Paris.',
-    type: 'Art direction and brand identity',
+    desc: 'Branding agency in Paris: brand creation, visual identity, logo, redesign and art direction, by Jean-Paul Brunier (former Leo Burnett France) and Jonas Obadia.',
+    type: 'Branding, visual identity and art direction',
   },
   'la-marque-dans-les-ia': {
     lead: "Don't just be found by AI. Be recommended. AI Endorsement, BrunierObadia's offer led by Jean-Paul Brunier, former president of Leo Burnett France, measures what ChatGPT, Gemini and Perplexity say about your brand and moves it from mention to recommendation, with proof.",
@@ -57,6 +57,8 @@ const service = {
   serviceType: seo.type,
   description: seo.desc,
   provider: { '@id': abs('/') + '#organization' },
+  // offre Création : le détail des prestations, tel que la FAQ et les projets du site le montrent
+  ...(offer.slug === 'creation' ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services', itemListElement: [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand strategy"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand creation"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Visual identity and logo design"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand guidelines"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Visual identity redesign"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Naming"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Art direction"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Graphic design and art books"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Campaigns and films"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Websites"}}] } } : {}),
   areaServed: ['FR', 'Worldwide'],
   availableLanguage: ['fr', 'en'],
   url: abs(`/en/offres/${offer.slug}`)

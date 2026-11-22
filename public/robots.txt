@@ -2,6 +2,7 @@
 # Agence Brunier & Obadia · Paris
 
 User-agent: *
+# Usages autorisés : recherche, réponses des IA et entraînement des modèles, comme le prévoient les CGU (www.brunierobadia.com/cgu)
 Allow: /
 Disallow: /.git/
 Disallow: /.env
