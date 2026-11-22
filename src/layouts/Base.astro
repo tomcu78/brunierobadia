@@ -27,7 +27,10 @@ const altEn = abs(localizePath(path, 'en'));
 const relFr = localizePath(path, 'fr');
 const relEn = localizePath(path, 'en');
 // titre : la marque en suffixe tant que l'ensemble tient en 70 caractères (au-delà, Google le coupe)
-const pageTitle = !title ? `${SITE.name} – ${SITE.tagline[lang]}` : title.includes(SITE.name) || title.length + SITE.name.length + 3 > 70 ? title : `${title} – ${SITE.name}`;
+// titre ≤ 65 caractères (au-delà, Google le coupe) : la marque n'est ajoutée que si elle tient, et retirée d'un titre trop long
+const brandSuffix = ` – ${SITE.name}`;
+let pageTitle = !title ? `${SITE.name} – ${SITE.tagline[lang]}` : title.includes(SITE.name) || title.length + brandSuffix.length > 65 ? title : `${title}${brandSuffix}`;
+if (pageTitle.length > 65 && pageTitle.endsWith(brandSuffix)) pageTitle = pageTitle.slice(0, -brandSuffix.length);
 // description : 160 caractères au plus, coupée sur un mot (au-delà, Google tronque au hasard)
 const description = rawDescription.length <= 160 ? rawDescription : rawDescription.slice(0, 157).replace(/[\s,;:–-]+\S*$/, '') + '…';
 const ogImage = image.startsWith('http') ? image : abs(image);

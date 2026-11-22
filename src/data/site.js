@@ -27,7 +27,7 @@ export const SITE = {
     url: 'https://www.ovhcloud.com',
   },
   tagline: {
-    fr: 'Agence de branding et de direction artistique, Paris',
+    fr: 'Agence de branding et direction artistique, Paris',
     en: 'Branding and art direction agency, Paris',
   },
   emails: ['jonasobadia@brunierobadia.com', 'jeanpaulbrunier@brunierobadia.com'],

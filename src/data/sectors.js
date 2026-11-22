@@ -9,7 +9,7 @@ export const sectors = [
     projects: ['hermes-maison-hermes-les-podiums', 'balenciaga-global-retail-meeting-2023', 'safilo-group-oeil-pour-oeil', 'al-thani-collection-comment-saisir-une-passion-eclectique', 'wander-wonder-hotel-accor-m-gallery-cagliari', 'clinic-bar-clinic-bar-nyc-brand-design'],
     fr: {
       nav: 'Luxe et joaillerie',
-      title: 'Agence de branding pour le luxe et la joaillerie à Paris',
+      title: 'Agence de branding et direction artistique pour le luxe, Paris',
       desc: "Identité, direction artistique et édition pour les maisons de luxe : Hermès, Balenciaga, Safilo, la collection Al Thani. Fondée par l'ex-président de Leo Burnett France.",
       h1: 'Luxe, joaillerie et art de vivre',
       lead: "BrunierObadia est une agence parisienne de branding et de direction artistique pour les maisons de luxe, fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia. Ses associés ont travaillé pour Hermès, Balenciaga, Cartier, Dior, Chanel et Guerlain.",
@@ -52,7 +52,7 @@ export const sectors = [
     projects: ['mad-paris-metal-design', 'museum-of-natural-history-london-life-s-journey', 'al-thani-collection-comment-saisir-une-passion-eclectique', 'ullens-foundation-if-only-for-a-second', 'le-rire-henri-bergson', 'micro-macro-cnrs', 'archistorm-refonte-mise-en-page-magazine', 'penninghen-creation-site-web'],
     fr: {
       nav: 'Culture et musées',
-      title: 'Agence de création pour musées, institutions culturelles et édition',
+      title: 'Agence de création pour musées, livres d’art et culture',
       desc: "Catalogues, livres d'art, expositions et films pour les institutions culturelles : MAD Paris, Natural History Museum, CNRS, collection Al Thani. Fondée par l'ex-président de Leo Burnett France.",
       h1: 'Culture, musées et édition',
       lead: "BrunierObadia conçoit l'identité, les éditions et les expériences des institutions culturelles. Agence parisienne fondée par Jean-Paul Brunier, ancien président de Leo Burnett France, et le directeur de création Jonas Obadia, elle compte parmi les références de ses associés le MAD Paris, le Natural History Museum de Londres, le CNRS et le Centre Pompidou.",
