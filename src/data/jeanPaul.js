@@ -4,7 +4,7 @@ export const JP = {
   fr: {
       kicker: 'Co-fondateur · BrunierObadia',
       role: 'Stratège, ancien président de Leo Burnett France',
-      alt: 'Portrait de Jean-Paul Brunier',
+      alt: 'Portrait de Jean-Paul Brunier, co-fondateur de BrunierObadia, ancien président de Leo Burnett France',
       lead: 'Jean-Paul Brunier est un publicitaire français, co-fondateur de BrunierObadia, l’agence de branding et de direction artistique qu’il a fondée à Paris en 2024 avec le directeur de création Jonas Obadia. Président de Leo Burnett France à partir de 2008, il a passé vingt-deux ans chez Publicis Groupe (2000-2022), dont il est devenu global client leader en 2018.',
       factsTitle: 'En bref',
       facts: [
@@ -71,7 +71,7 @@ export const JP = {
   en: {
       kicker: 'Co-founder · BrunierObadia',
       role: 'Strategist, former president of Leo Burnett France',
-      alt: 'Portrait of Jean-Paul Brunier',
+      alt: 'Portrait of Jean-Paul Brunier, co-founder of BrunierObadia, former president of Leo Burnett France',
       lead: 'Jean-Paul Brunier is a French advertising executive and co-founder of BrunierObadia, the branding and art direction agency he founded in Paris in 2024 with creative director Jonas Obadia. President of Leo Burnett France from 2008, he spent twenty-two years at Publicis Groupe (2000-2022), becoming a global client leader in 2018.',
       factsTitle: 'At a glance',
       facts: [

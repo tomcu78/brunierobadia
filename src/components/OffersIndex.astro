@@ -1,4 +1,5 @@
 ---
+import { coverAlt } from '../lib/projectAlt.js';
 // Page Offres (FR / EN) : deux offres traitées exactement de la même façon, l'une sous l'autre.
 //  1. bandeau bordeaux : ce que fait l'agence, en une phrase, et qui la porte ;
 //  2. chaque offre : numéro et responsables, très grand titre et sa boule, puis trois colonnes identiques
@@ -114,7 +115,7 @@ const CARDS = [
               const img = p.image.replace('.jpg', '.webp').replace('.webp', '-800w.webp');
               return (
                 <li><a href={L(`/projets/${p.slug}`)}>
-                  <img src={img} alt={`${p.client} – ${en ? p.name_en : p.name_fr}`} width="800" height="533" loading="lazy" decoding="async" />
+                  <img src={img} alt={coverAlt(p, lang, en ? p.name_en : p.name_fr)} width="800" height="533" loading="lazy" decoding="async" />
                   <span>{p.client}</span>
                 </a></li>
               );

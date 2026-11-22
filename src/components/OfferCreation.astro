@@ -1,4 +1,5 @@
 ---
+import { coverAlt } from '../lib/projectAlt.js';
 // Corps de la page « Création & Direction artistique ». Même esprit que la page AI Endorsement (bordeaux, boules,
 // Styrene serré, filets, mono) : on montre le travail plutôt que de l'énumérer.
 //  1. l'index des disciplines : chaque ligne est illustrée par un vrai projet, affiché à côté ;
@@ -165,7 +166,7 @@ const sectorOf = (p) => (en ? p.sector_en || p.sector_fr : p.sector_fr);
       {WORK.map((p, i) => (
         <a class="ocr-card" style={`--i:${i}`} href={localizePath(`/projets/${p.slug}`, lang)}>
           <span class="ocr-card-media">
-            <img src={p.image} srcset={srcset(p.image)} sizes={i === 0 ? '(max-width: 760px) 100vw, 58vw' : '(max-width: 760px) 100vw, 40vw'} alt={`${p.client} – ${nameOf(p)}`} width="1920" height="1280" loading="lazy" decoding="async" />
+            <img src={p.image} srcset={srcset(p.image)} sizes={i === 0 ? '(max-width: 760px) 100vw, 58vw' : '(max-width: 760px) 100vw, 40vw'} alt={coverAlt(p, lang, nameOf(p))} width="1920" height="1280" loading="lazy" decoding="async" />
           </span>
           <span class="ocr-card-meta">
             <span class="ocr-card-client">{p.client}</span>

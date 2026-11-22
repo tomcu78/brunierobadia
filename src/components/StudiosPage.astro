@@ -1,4 +1,5 @@
 ---
+import { coverAlt } from '../lib/projectAlt.js';
 // Page « Le studio » (FR / EN) : présenter le studio et les personnes, pas les offres.
 //  1. en-tête : un stratège et un créatif ;
 //  2. le manifeste et les chiffres entre filets ;
@@ -39,7 +40,7 @@ const T = {
         ['Aujourd’hui', 'Co-fondateur de BrunierObadia'],
       ],
       pressTitle: 'Il écrit',
-      alt: 'Portrait de Jean-Paul Brunier',
+      alt: 'Portrait de Jean-Paul Brunier, co-fondateur de BrunierObadia, ancien président de Leo Burnett France',
     },
     jonas: {
       kicker: 'Co-fondateur · Création',
@@ -101,7 +102,7 @@ const T = {
         ['Today', 'Co-founder of BrunierObadia'],
       ],
       pressTitle: 'He writes',
-      alt: 'Portrait of Jean-Paul Brunier',
+      alt: 'Portrait of Jean-Paul Brunier, co-founder of BrunierObadia, former president of Leo Burnett France',
     },
     jonas: {
       kicker: 'Co-founder · Creation',
@@ -206,7 +207,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
     <ul class="st-mate-works">
       {WORKS.map((p) => (
         <li><a href={localizePath(`/projets/${p.slug}`, lang)}>
-          <img src={p.image.replace('.webp', '-800w.webp')} alt={`${p.client} – ${nameOf(p)}`} width="800" height="533" loading="lazy" decoding="async" />
+          <img src={p.image.replace('.webp', '-800w.webp')} alt={coverAlt(p, lang, nameOf(p))} width="800" height="533" loading="lazy" decoding="async" />
           <span>{p.client}</span>
         </a></li>
       ))}

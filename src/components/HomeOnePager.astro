@@ -1,4 +1,5 @@
 ---
+import { coverAlt } from '../lib/projectAlt.js';
 // Page d'accueil « One pager » — reproduction de la maquette Figma
 // JOSPARIS BRUNIER OBADIA (frame ONE PAGER, 5400 px = 3,75 × 1440 px).
 // Toutes les cotes sont exprimées en --u (1 px de la maquette à 1440 px de large).
@@ -268,7 +269,7 @@ const HOME_ROWS = [
                 data-src={i === 0 ? undefined : s.p.image}
                 data-srcset={i === 0 ? undefined : `${s.p.image.replace('.webp', '-800w.webp')} 800w, ${s.p.image.replace('.webp', '-1200w.webp')} 1200w, ${s.p.image.replace('.webp', '-1440w.webp')} 1440w, ${s.p.image} 1920w`}
                 sizes={`(max-width: 820px) 100vw, ${(Math.max(s.w, s.h * 1.24 * 1.5) * 1.08 / 14.4).toFixed(1)}vw`}
-                alt={`${s.p.client} – ${fr ? s.p.name_fr : s.p.name_en}`}
+                alt={coverAlt(s.p, lang, fr ? s.p.name_fr : s.p.name_en)}
                 width="1920"
                 height="1280"
                 loading={i === 0 ? 'eager' : 'lazy'}

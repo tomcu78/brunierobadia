@@ -265,7 +265,7 @@ const s0 = T.states[0];
         {T.team.map((m) => (
           <li>
             <a href={localizePath('/studios', lang) + '#' + m.id}>
-              <img src={m.img} alt={m.name} width="120" height="120" loading="lazy" decoding="async" />
+              <img src={m.img} alt={`${lang === 'en' ? 'Portrait of' : 'Portrait de'} ${m.name}, ${m.role.replace(' · ', ', ')}`} width="120" height="120" loading="lazy" decoding="async" />
               <span><b>{m.name}</b><small>{m.role}</small></span>
             </a>
           </li>
