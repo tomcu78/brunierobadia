@@ -1,6 +1,7 @@
 ---
 import { projectStories } from '../../data/projectStories.js';
 import { projectDetails } from '../../data/projectDetails.js';
+import { projectAlts } from '../../data/projectAlts.js';
 import { projectSeo } from '../../data/projectSeo.js';
 import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
@@ -32,9 +33,10 @@ const creativeWork = {
   about: { '@type': 'Organization', name: project.client },
   description: text || undefined,
   genre: project.tags_fr?.length ? project.tags_fr : (deliverables ? deliverables.split(', ') : undefined), keywords: [project.client, ...project.tags_fr, ...(deliverables ? deliverables.split(', ') : []), 'BrunierObadia'].join(', '),
-  image: (project.allImages?.length ? project.allImages : [project.image]).map((i) => abs(i)),
+  // chaque image : légende (ce qu'elle montre), crédit, conditions de réutilisation (Google Images, IA multimodales)
+  image: (project.allImages?.length ? project.allImages : [project.image]).map((i, n) => ({ '@type': 'ImageObject', contentUrl: abs(i), url: abs(i), ...(projectAlts[project.slug]?.fr?.[n] ? { caption: projectAlts[project.slug].fr[n] } : {}), ...(details?.madeBy ? {} : { creditText: 'BrunierObadia', creator: { '@id': abs('/') + '#organization' }, license: abs('/cgu'), acquireLicensePage: abs('/contact') }) })),
   url: abs(`/projets/${project.slug}`),
-  creator: { '@id': abs('/') + '#organization' },
+  creator: details?.madeBy ? { '@type': 'Organization', name: details.madeBy } : { '@id': abs('/') + '#organization' },
   publisher: { '@id': abs('/') + '#organization' },
   isPartOf: { '@id': abs('/') + '#website' },
   inLanguage: 'fr',

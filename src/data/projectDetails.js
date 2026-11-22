@@ -233,6 +233,8 @@ export const projectDetails = {
     ],
   },
   'ullens-foundation-if-only-for-a-second': {
+    // projet conçu par Leo Burnett France, alors présidée par Jean-Paul Brunier (voir la base) : pas attribué à BrunierObadia
+    madeBy: 'Leo Burnett France',
     deliverables: { fr: 'Film', en: 'Film' },
     fr: [
       'L’image du projet rassemble les reprises du film dans la presse en ligne internationale, de La Libre à Time et au Monde, disposées comme une revue de presse en trois dimensions.',

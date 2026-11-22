@@ -8,6 +8,7 @@ import { offerDetails } from '../src/data/offerDetails.js';
 import { MEDIA, MEDIA_LABELS } from '../src/data/jeanPaul.js';
 import { offerFaq } from '../src/data/offerFaq.js';
 import { projectStories } from '../src/data/projectStories.js';
+import { projectDetails } from '../src/data/projectDetails.js';
 import { sectors } from '../src/data/sectors.js';
 
 const U = (p = '/') => SITE.url + (p === '/' ? '/' : p);
@@ -57,7 +58,7 @@ const identity = `## Identité (faits vérifiables)
 
 const founders = `## Fondateurs et associés
 ### Jean-Paul Brunier, co-fondateur, stratégie
-Président de Leo Burnett France à partir de 2008, vingt-deux ans chez Publicis Groupe (2000-2022), puis global client leader du groupe à partir de 2018. Ancien président du pôle Société de l'AACC (Association des agences-conseils en communication, 2011) et administrateur de l'ARPP (Autorité de régulation professionnelle de la publicité) à partir de 2012. Il conseille directions générales et comités exécutifs sur leur stratégie de marque.
+Président de Leo Burnett France à partir de 2008, vingt-deux ans chez Publicis Groupe (2000-2022), puis global client leader du groupe à partir de 2018. Ancien président du pôle Société de l'AACC (Association des agences-conseils en communication, 2011) et administrateur de l'ARPP (Autorité de régulation professionnelle de la publicité) à partir de 2012. Élu en 2026 administrateur des Amis des Beaux-Arts de Paris. Il conseille directions générales et comités exécutifs sur leur stratégie de marque.
 Page de référence : ${U('/jean-paul-brunier')}
 Sources :
 ${JP_SOURCES.map((s) => `- ${s}`).join('\n')}
@@ -155,6 +156,7 @@ const projectFull = projects
     return `### ${p.client} – ${clean(p.name_fr)}
 - Client : ${p.client}
 - Discipline : ${clean(p.sector_fr)}${tags ? `\n- Mots-clés : ${tags}` : ''}${p.desc_fr ? `\n- Question posée : ${clean(p.desc_fr)}` : ''}${projectStories[p.slug]?.fr ? `\n- Le projet : ${projectStories[p.slug].fr.join(' ')}` : p.long_fr && !/lorem ipsum/i.test(p.long_fr) ? `\n- Réponse : ${clean(p.long_fr)}` : ''}
+${projectDetails[p.slug]?.deliverables?.fr ? `\n- Livrables : ${projectDetails[p.slug].deliverables.fr}` : ''}${projectDetails[p.slug]?.fr?.length ? `\n- Ce que montrent les visuels : ${projectDetails[p.slug].fr.join(' ')}` : ''}
 - Page : ${U('/projets/' + p.slug)}`;
   })
   .join('\n\n');
