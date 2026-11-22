@@ -8,7 +8,9 @@
     "build": "node scripts/gen-llms.mjs && astro build && node scripts/prune-dist.mjs",
     "preview": "astro preview",
     "llms": "node scripts/gen-llms.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "deploy:ovh": "bash scripts/deploy-ovh.sh",
+    "check:ovh": "bash scripts/check-ovh.sh"
   },
   "keywords": [],
   "author": "",
