@@ -27,6 +27,7 @@ export const JP = {
           p: [
             'Administrateur de l’AACC, l’Association des agences-conseils en communication, il en préside le pôle Société à partir de mai 2011 et porte les Journées agences ouvertes, destinées à faire connaître les métiers des agences.',
             'Membre du Conseil paritaire de la publicité, il siège ensuite au conseil d’administration de l’ARPP, l’Autorité de régulation professionnelle de la publicité, à partir de 2012-2013. Il a présidé le jury de Communication Sans Frontières (2008) et siégé dans ceux du Grand Prix de la communication solidaire (2007), du Prix Marie-Dominique Hagelsteen pour une publicité responsable (ARPP) et de l’Open ISEG (2023).',
+            'En 2026, il est élu administrateur des Amis des Beaux-Arts de Paris, une association qui soutient les jeunes artistes.',
           ],
         },
         {
@@ -93,6 +94,7 @@ export const JP = {
           p: [
             'A board member of the AACC, the French association of communication agencies, he chaired its Society committee from May 2011 and led its Open Agencies Days, designed to make agency careers better known.',
             'A member of the Joint Advertising Council (CPP), he then joined the board of the ARPP, the French advertising self-regulatory authority, from 2012-2013. He chaired the Communication Sans Frontières jury (2008) and sat on the juries of the Grand Prix of solidarity communication (2007), the Marie-Dominique Hagelsteen Prize for responsible advertising (ARPP) and Open ISEG (2023).',
+            'In 2026, he was elected to the board of the Amis des Beaux-Arts de Paris, an association that supports young artists.',
           ],
         },
         {

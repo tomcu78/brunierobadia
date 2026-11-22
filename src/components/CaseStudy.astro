@@ -1,5 +1,6 @@
 ---
 import { projectStories } from '../data/projectStories.js';
+import { projectDetails } from '../data/projectDetails.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -13,8 +14,8 @@ const k = (field) => project[`${field}_${lang}`];
 const sectorPage = sectors.find((s) => s.projects.includes(project.slug));
 const base = en ? '/en/projets' : '/projets';
 const L = en
-  ? { back: 'All projects', client: 'Client', sector: 'Sector', disc: 'Disciplines', cta: 'Start a project', prev: 'Previous project', next: 'Next project', nav: 'Project navigation', fallback: 'A project led by BrunierObadia, from strategy to delivery.' }
-  : { back: 'Tous les projets', client: 'Client', sector: 'Secteur', disc: 'Disciplines', cta: "Parler d'un projet", prev: 'Projet précédent', next: 'Projet suivant', nav: 'Navigation entre projets', fallback: "Un projet mené par BrunierObadia, de la stratégie à l'exécution." };
+  ? { back: 'All projects', client: 'Client', sector: 'Sector', disc: 'Disciplines', deliv: 'Deliverables', cta: 'Start a project', prev: 'Previous project', next: 'Next project', nav: 'Project navigation', fallback: 'A project led by BrunierObadia, from strategy to delivery.' }
+  : { back: 'Tous les projets', client: 'Client', sector: 'Secteur', disc: 'Disciplines', deliv: 'Livrables', cta: "Parler d'un projet", prev: 'Projet précédent', next: 'Projet suivant', nav: 'Navigation entre projets', fallback: "Un projet mené par BrunierObadia, de la stratégie à l'exécution." };
 
 const pub = (src) => path.join(process.cwd(), 'public', src);
 const variant = (src, w) => src.replace(/\.(webp|jpe?g|png)$/i, `-${w}w.webp`);
@@ -53,7 +54,11 @@ if (pending.length) {
 // texte de la fiche : le récit complet du projet (projectStories.js) quand il existe, sinon le texte d'origine de la base
 const story = projectStories[project.slug]?.[lang === 'en' ? 'en' : 'fr'];
 const original = (k('long') || k('desc') || '').split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p && !/lorem ipsum/i.test(p) && p.replace(/[.…\s]/g, '').length > 3);
-const paragraphs = story?.length ? story : original;
+// compléments (projectDetails.js) : paragraphes décrivant les visuels, ajoutés à la suite du récit, et livrables
+const details = projectDetails[project.slug];
+const extra = details?.[lang === 'en' ? 'en' : 'fr'] || [];
+const deliverables = details?.deliverables?.[lang === 'en' ? 'en' : 'fr'];
+const paragraphs = [...(story?.length ? story : original), ...extra];
 // texte alternatif des images : client, projet, discipline et agence (invisible, lu par Google Images et les IA)
 const altBase = () => [project.client, k('name'), k('sector')].filter(Boolean).join(', ') + ' – BrunierObadia';
 const title = project.client.toLowerCase() === (k('name') || '').toLowerCase() ? project.client : `${project.client} – ${k('name')}`;
@@ -85,6 +90,7 @@ let n = 1;
         {sectorPage && <div><dt>{L.sector}</dt><dd><a href={localizePath(`/clients/${sectorPage.slug}`, lang)} style="color:inherit">{sectorPage[lang].nav}</a></dd></div>}
         {k('client_type') && !/^(client|customer)$/i.test(k('client_type')) && <div><dt>{L.sector}</dt><dd>{k('client_type')}</dd></div>}
         {k('tags')?.length > 0 && <div><dt>{L.disc}</dt><dd>{k('tags').join(' · ')}</dd></div>}
+        {deliverables && <div><dt>{L.deliv}</dt><dd>{deliverables}</dd></div>}
       </dl>
       <div class="cs-text">
         {paragraphs.length ? paragraphs.map((p) => <p>{p}</p>) : <p>{title}. {L.fallback}</p>}
