@@ -1,5 +1,6 @@
 ---
 import { projectStories } from '../../../data/projectStories.js';
+import { projectDetails } from '../../../data/projectDetails.js';
 import { projectSeo } from '../../../data/projectSeo.js';
 import Base from '../../../layouts/Base.astro';
 import CaseStudy from '../../../components/CaseStudy.astro';
@@ -17,7 +18,9 @@ export function getStaticPaths() {
 }
 
 const { project, next, prev } = Astro.props;
-const text = projectStories[project.slug]?.en?.join(' ') || project.long_en || project.desc_en;
+const details = projectDetails[project.slug];
+const text = [projectStories[project.slug]?.en?.join(' ') || project.long_en || project.desc_en, ...(details?.en || [])].filter(Boolean).join(' ');
+const deliverables = details?.deliverables?.en;
 const descBase = `${project.client} – ${project.name_en}. ${(project.desc_en || '').trim()}`.replace(/\s+/g, ' ').trim();
 const descSuffix = "BrunierObadia, the Paris agency of Jean-Paul Brunier and Jonas Obadia.";
 // la question du projet d'abord ; l'agence et ses fondateurs ensuite, si l'ensemble tient en 160 caractères
@@ -28,7 +31,7 @@ const creativeWork = {
   // le client est une organisation nommée : c'est ce qui relie la marque cliente à BrunierObadia
   about: { '@type': 'Organization', name: project.client },
   description: text || undefined,
-  genre: project.tags_en, keywords: [project.client, ...project.tags_en, 'BrunierObadia'].join(', '),
+  genre: project.tags_en?.length ? project.tags_en : (deliverables ? deliverables.split(', ') : undefined), keywords: [project.client, ...project.tags_en, ...(deliverables ? deliverables.split(', ') : []), 'BrunierObadia'].join(', '),
   image: (project.allImages?.length ? project.allImages : [project.image]).map((i) => abs(i)),
   url: abs(`/en/projets/${project.slug}`),
   creator: { '@id': abs('/') + '#organization' },
