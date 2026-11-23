@@ -528,17 +528,17 @@ const s0 = T.states[0];
   .oai-mini { display: flex; gap: 3px; }
   .oai-mini i { width: 7px; height: 7px; border-radius: 50%; background: #ebe9e2; }
   .oai-mini i.on { background: #a8a59c; }
-  .oai-viz li.is-me .oai-mini i.on { background: #ff4a4a; }
+  .oai-viz li.is-me .oai-mini i.on { background: var(--bordeaux); }
   /* objectif du plan : le score actuel en gris, les points gagnés en rouge */
   .oai-viz li.is-me .oai-mini i.on:not(.is-gain):has(~ i.is-gain) { background: #a8a59c; }
-  .oai-gain { grid-column: 3; color: #ff4a4a; }
+  .oai-gain { grid-column: 3; color: var(--bordeaux); }
   .oai-offer.is-pending:not(.is-in) .oai-mini i.on { background: #ebe9e2; }
   .oai-offer.is-in .oai-mini i { transition: background 300ms ease calc(0.9s + var(--k) * 45ms); }
   .oai-offer-foot { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid var(--rule); }
   .oai-offer-foot p { max-width: 520px; font-size: 14px; line-height: 1.4; color: var(--muted); }
-  .oai-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 230px; height: 46px; padding: 0 20px; background: var(--brique); border: 1px solid var(--brique); color: #fff; font-family: var(--sans-a); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 220ms ease, border-color 220ms ease, color 220ms ease; }
+  .oai-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 230px; height: 46px; padding: 0 20px; background: var(--bordeaux); border: 1px solid var(--bordeaux); color: #fff; font-family: var(--sans-a); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 220ms ease, border-color 220ms ease, color 220ms ease; }
   .oai-btn .arw { width: 17px; height: auto; transition: transform 220ms var(--ease); }
-  .oai-btn:hover { background: var(--bordeaux); border-color: var(--bordeaux); color: #fff; }
+  .oai-btn:hover { background: var(--ink, #0a0a0a); border-color: var(--ink, #0a0a0a); color: #fff; }
   .oai-btn:hover .arw { transform: translate(2px, -2px); }
 
   /* Apparitions */

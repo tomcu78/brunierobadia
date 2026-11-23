@@ -10,7 +10,7 @@
 //     (View Transitions du routeur d'Astro). Navigateurs sans View Transitions : navigation normale.
 // Rien sur mobile (collage empilé) ni avec « réduire les animations ».
 
-const INK = '#a10000';
+const INK = '#510000';   // bordeaux du site
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const reduce = () => false /* animations jouées même si le système demande de les réduire (choix BrunierObadia) */;
