@@ -788,7 +788,7 @@ section:first-of-type { border-top: 0; }
   margin-left: 3px;
 }
 .chip:hover { color: var(--ink); }
-.chip.is-on { color: var(--ink); border-bottom-color: #ff4a4a; }
+.chip.is-on { color: var(--ink); border-bottom-color: var(--bordeaux); }
 .filters-empty {
   font-family: var(--mono);
   text-transform: uppercase;
