@@ -286,13 +286,13 @@ const sectorOf = (p) => (en ? p.sector_en || p.sector_fr : p.sector_fr);
   .ocr-method { padding: clamp(110px, 11vw, 180px) 0 clamp(110px, 11vw, 180px); }
   .ocr-method > ol { list-style: none; margin: clamp(48px, 6vw, 96px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); }
   .ocr-stage { position: relative; height: clamp(110px, 11vw, 170px); margin-bottom: clamp(22px, 2.4vw, 36px); border-bottom: 1px solid var(--ink); }
-  .ocr-orb { position: absolute; left: 0; bottom: 18px; width: clamp(80px, 8vw, 128px); aspect-ratio: 1; animation: ocr-float calc(6s + var(--i) * 1.4s) ease-in-out calc(var(--i) * -1.3s) infinite; }
-  .ocr-orb img { display: block; width: 100%; height: 100%; animation: ocr-spin calc(40s + var(--i) * 14s) linear infinite; }
+  .ocr-orb { position: absolute; left: 0; bottom: 18px; width: clamp(80px, 8vw, 128px); aspect-ratio: 1; animation: ocr-float 9s ease-in-out calc(var(--i) * -1.3s) infinite; }
+  .ocr-orb img { display: block; width: 100%; height: 100%; animation: ocr-spin 60s linear infinite; }
   .ocr-method h3 { margin-top: 12px; font-size: clamp(20px, 1.7vw, 24px); letter-spacing: -0.06em; line-height: 1.1; margin-bottom: 8px; }
   .ocr-method li p { font-size: clamp(13px, 1vw, 15px); line-height: 1.4; color: #2b2b2b; max-width: 30ch; }
   .ocr-get { list-style: none; margin: 22px 0 0; padding: 0; max-width: 300px; border-bottom: 1px solid var(--rule); }
   .ocr-get li { padding: 9px 0; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
-  @keyframes ocr-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+  @keyframes ocr-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
   @keyframes ocr-spin { to { rotate: 360deg; } }
 
   /* 4. Réalisations : une grande image, trois plus petites */

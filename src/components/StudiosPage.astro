@@ -361,7 +361,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   .st-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1600ms cubic-bezier(.16, 1, .3, 1); }
   .st-photo--card { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
   .st-photo--orb { display: grid; place-items: center; }
-  .st-photo--orb img { width: 62%; height: auto; object-fit: contain; animation: st-spin 60s linear infinite; }
+  .st-photo--orb img { width: 62%; height: auto; object-fit: contain; animation: orb-float 9s ease-in-out infinite, st-spin 60s linear infinite; }
   @keyframes st-spin { to { rotate: 360deg; } }
   .st-person-copy { grid-area: copy; }
   .st-person-extra { grid-area: extra; }

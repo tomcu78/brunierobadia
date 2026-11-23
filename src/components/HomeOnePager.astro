@@ -1343,9 +1343,12 @@ const HOME_ROWS = [
   .op-stat--empty { border-right: 0; }
   .op-stat { padding-bottom: calc(40 * var(--u)) !important; }
   .op-stat-orb { display: block; width: calc(58 * var(--u)); height: auto; margin: 0 auto calc(22 * var(--u)); } /* une boule du logo au-dessus de chaque chiffre */
+  .op-stat-orb { --float: -4px; animation: orb-float 9s ease-in-out infinite, orb-spin 60s linear infinite; } /* même animation que toutes les boules (sur ordinateur, ce sont les boules du script qui s'y posent) */
+  .op-stat:nth-child(2) .op-stat-orb { animation-delay: -3s, 0s; } .op-stat:nth-child(3) .op-stat-orb { animation-delay: -6s, 0s; }
   .op-stat b { display: block; font-family: var(--sans); font-weight: 700; font-size: calc(64 * var(--u)); letter-spacing: -0.04em; line-height: 1; }
   .op-stat > div > span { display: block; margin-top: calc(8 * var(--u)); font-family: var(--mono); font-size: max(8px, calc(8.2 * var(--u))); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .op-studios .op-btn--ink { margin-top: calc(24.4 * var(--u)); position: relative; z-index: 2; background: rgba(255, 255, 255, 0.6); }
+  .op-studios .op-btn--ink:hover { background: var(--ink); border-color: var(--ink); color: #fff; } /* sinon le fond blanc ci-dessus reste au survol : texte blanc sur blanc */
 
 
   /* ---------- ANIMATIONS ---------- */
