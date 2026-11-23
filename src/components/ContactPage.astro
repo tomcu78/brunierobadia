@@ -100,7 +100,7 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
     if (!f || f.dataset.ready) return;
     f.dataset.ready = '1';
     const st = f.querySelector('[data-status]'), btn = f.querySelector('.ct-send'), lbl = btn.querySelector('span');
-    f.querySelector('[data-t]').value = String(Date.now());
+    const t0 = performance.now();                                   // temps passé sur le formulaire (indépendant de l'horloge de l'ordinateur)
     const q = new URLSearchParams(location.search);
     if (q.has('envoye')) { st.textContent = st.dataset.ok; st.className = 'ct-status ct-field--full is-ok'; }
     if (q.has('erreur')) { st.textContent = st.dataset.ko; st.className = 'ct-status ct-field--full is-ko'; }
@@ -108,6 +108,7 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
       e.preventDefault();
       btn.disabled = true; lbl.textContent = btn.dataset.sending; st.textContent = ''; st.className = 'ct-status ct-field--full';
       try {
+        f.querySelector('[data-t]').value = String(Math.round(performance.now() - t0));
         const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
         const j = await r.json().catch(() => null);
         if (r.ok && j && j.ok) { f.reset(); st.textContent = j.message || st.dataset.ok; st.classList.add('is-ok'); }
