@@ -712,7 +712,7 @@ const HOME_ROWS = [
       const sy = scrollY;
       const isMobile = mobile();
 
-      // --- Sphères : rotation lente et léger décalage de profondeur avec la souris (rien d'autre) ---
+      // --- Sphères : flottement passif, respiration, rotation, magnétisme ---
       const heroScreenTop = heroTop - sy;
       if (hero && spheres.length && heroScreenTop + heroH > 0) {
         hm.x += (hm.tx - hm.x) * 0.05;
@@ -724,15 +724,15 @@ const HOME_ROWS = [
         for (const sp of spheres) {
           const rest = sphereRest.get(sp.key);
           if (!rest) continue;
-          // plus de dérive aléatoire (Tom : « ultra léger, pas d'effet pulsation ») : la boule reste à sa place et tourne
-          let ax = 0, ay = 0;
+          sp.th = (sp.th ?? sp.ph) + (Math.sin(t * 0.4 + sp.ph * 3) * 0.6 + (Math.random() - 0.5)) * 0.025 * F;
+          let ax = Math.cos(sp.th) * 0.02 * U, ay = Math.sin(sp.th) * 0.016 * U;
           ax -= sp.mx * 0.00016; ay -= sp.my * 0.0002;                 // élastique vers la position Figma
           const cx = heroLeft + rest.x + sp.mx, cy = heroScreenTop + rest.y + sp.my;
           const dx = hm.cx - cx, dy = hm.cy - cy, dm = Math.hypot(dx, dy) || 1;
           const kk = Math.max(0, 1 - dm / (rest.R * 2.2));
           const ease = kk * kk * (3 - 2 * kk);
           sp.k += (ease - sp.k) * 0.06;
-          void U;                                                      // plus d'attraction par le curseur
+          ax += (dx / dm) * ease * 0.22 * U; ay += (dy / dm) * ease * 0.22 * U; // attirée par le curseur
           sp.vx = (sp.vx + ax * F) * Math.pow(0.978, F);
           sp.vy = (sp.vy + ay * F) * Math.pow(0.978, F);
           const v = Math.hypot(sp.vx, sp.vy), vmax = 1.1 * U;
@@ -775,7 +775,8 @@ const HOME_ROWS = [
         }
         // 3) rendu
         for (const sp of spheres) {
-          sp.ms += (1 - sp.ms) * 0.1;                                  // taille fixe : plus de « respiration »
+          const breathe = 1 + Math.sin(t * 0.9 + sp.ph) * 0.035;
+          sp.ms += (breathe + 0.07 * sp.k - sp.ms) * 0.1;
           sp.spin = (sp.spin || 0) * Math.pow(0.96, F);
           // ressort de la déformation : quelques petites oscillations puis retour à la forme ronde
           if (sp.sq) {
@@ -783,7 +784,7 @@ const HOME_ROWS = [
             sp.sq += sp.sqv * F;
             if (Math.abs(sp.sq) < 0.0008 && Math.abs(sp.sqv) < 0.0008) sp.sq = 0;
           }
-          sp.ang += (sp.speed + sp.spin) * dt;
+          sp.ang += (sp.speed * (1 + sp.k * 4) + sp.spin) * dt;
           const st = sp.el.style;
           st.setProperty('--hx', (sp.mx + hm.x * 30 * sp.d).toFixed(1) + 'px');
           st.setProperty('--hy', (sp.my + hm.y * 22 * sp.d).toFixed(1) + 'px');
@@ -1336,7 +1337,7 @@ const HOME_ROWS = [
     .op-studios .op-stats { margin-top: calc(48 * var(--u)); }
     .op-studios-text { width: auto; max-width: calc(780 * var(--u)); margin: calc(48 * var(--u)) auto 0; text-align: center; font-size: max(15px, calc(19 * var(--u))); line-height: 1.5; }
     /* les 3 boules qui descendent de la page viennent se poser sur celles des chiffres (voir artist-motion.js) */
-    .op-studios.has-trio .op-stat-orb { visibility: hidden; }
+    .op-studios.has-trio .op-stat-orb { visibility: hidden; animation: none; } /* immobile : la boule du script se cale sur son cadre (une image qui tourne change de cadre et la fait pulser) */
   }
   @media (min-width: 821px) { .op-studios .op-studios-text + .op-btn { display: flex; width: fit-content; margin-left: auto; margin-right: auto; } } /* bouton centré sous la bande */
   .op-stat--empty { border-right: 0; }
