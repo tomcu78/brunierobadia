@@ -381,7 +381,7 @@ export function initArtistMotion(root) {
         const zTop = wF > 0.72;
         if (zTop !== stageTop) { stageTop = zTop; stage.style.zIndex = zTop ? '50' : ''; }
         const pulse = 1 + 0.08 * Math.sin(Math.PI * smooth(0.84, 1, wF)); // petite pulsation en se posant
-        sigRot += ((sigHover ? 25 : 0) - sigRot) * (1 - Math.exp(-dt * 4)); // survol du logo : le trio tourne, comme avant
+        // survol du logo : plus aucune rotation du trio (sigRot reste à 0)
         const darkScr = [hero, offers, footer].filter(Boolean).map((el) => { const r = rectOf(el); return [r.top, r.bottom]; });
         const mk = 1 - Math.exp(-dt * 3);                              // souris lissée
         mouse.x += (mouse.tx - mouse.x) * mk; mouse.y += (mouse.ty - mouse.y) * mk;
