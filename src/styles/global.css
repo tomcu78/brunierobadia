@@ -1956,13 +1956,8 @@ main > article > .case-hero::after,
   pointer-events: none;
   z-index: -1;
   /* la boule vit : elle flotte, tourne lentement et respire, sans jamais attirer l'œil plus que le titre */
-  animation: orb-float 9s ease-in-out infinite, orb-spin 60s linear infinite;
+  animation: orb-spin 60s linear infinite;
   will-change: transform;
-}
-/* UNE seule animation pour toutes les boules du site : flottement léger (sans pulsation) + rotation lente */
-@keyframes orb-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 var(--float, -10px); }
 }
 @keyframes orb-spin { to { rotate: 360deg; } }
 @media not all /* réglage système « réduire les animations » ignoré */ {
@@ -2082,7 +2077,7 @@ body:not(:has(.op)) :is(main, .site-head) { zoom: var(--z, 1); }
   mix-blend-mode: screen;
   pointer-events: none;
   z-index: -1;
-  animation: orb-float 9s ease-in-out infinite, orb-spin 60s linear infinite;
+  animation: orb-spin 60s linear infinite;
 }
 /* petit écran : version allégée de la boule quand elle existe (même dessin, à la taille affichée) */
 @media (max-width: 820px) { .odh-orb { background-image: var(--orb-sm, var(--orb)); } }
@@ -2130,7 +2125,7 @@ body:not(:has(.op)) :is(main, .site-head) { zoom: var(--z, 1); }
 ::view-transition-new(offer-title-creation),
 ::view-transition-new(offer-title-la-marque-dans-les-ia) { animation: 0.3s ease both fade-in-plain; }
 /* la boule se pose : une lueur de sa couleur s'allume puis s'éteint */
-.odh-orb.is-landing { animation: orb-float 9s ease-in-out infinite, orb-spin 60s linear infinite, orb-land 1.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.odh-orb.is-landing { animation: orb-spin 60s linear infinite, orb-land 1.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes orb-land {
   0% { filter: brightness(1.9) drop-shadow(0 0 28px rgba(255, 70, 90, 0.75)); }
   100% { filter: brightness(1) drop-shadow(0 0 0 rgba(255, 70, 90, 0)); }
@@ -2198,15 +2193,8 @@ html.lenis, html.lenis body { height: auto; }
 .cta-light .btn-contact:hover{background:var(--ink);color:#fff}
 .cta-light .btn-contact:hover .arw{transform:translateX(3px)}
 
-/* boules de la page d'accueil pilotées par le script (hero, offres, Studios, logo) : le script les place et les fait
-   tourner ; elles flottent en plus, chacune avec son décalage (les copies d'une même boule restent synchrones) */
-.am-ball > img { --float: -6px; animation: orb-float 9s ease-in-out infinite; }
-.am-ball > img:is([src*="rose"], [src*="-b1"]) { animation-delay: -3s; }
-.am-ball > img:is([src*="rouge"], [src*="-b2"]) { animation-delay: -6s; }
-/* petites boules posées dans les pages (Studios, offres, contact) */
-.st-metier img, .st-method-orb, .offer-pair-card > img, .ox-orb { animation: orb-float 9s ease-in-out infinite, orb-spin 60s linear infinite; }
-.st-metier img, .offer-pair-card > img { --float: -3px; }
-.st-method-orb { --float: -5px; }
+/* toutes les boules du site : rotation lente seule (pas de flottement, qui donnait un effet de pulsation) */
+.st-metier img, .st-method-orb, .offer-pair-card > img, .ox-orb { animation: orb-spin 60s linear infinite; }
 .st-metier:nth-child(2n) img, :nth-child(2) > .st-method-orb { animation-delay: -3s, 0s; }
 .st-metier:nth-child(3n) img, :nth-child(3) > .st-method-orb { animation-delay: -6s, 0s; }
 @media (prefers-reduced-motion: reduce) { .am-ball > img, .st-metier img, .st-method-orb, .offer-pair-card > img, .ox-orb { animation: none; } }

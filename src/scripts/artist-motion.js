@@ -475,7 +475,7 @@ export function initArtistMotion(root) {
           } else if (b.px !== null && Math.abs(x - b.px) < 300) b.rot += ((x - b.px) / Math.max(24, R)) * 57.3;
           b.gCard = glide ? glide.card : null; b.gS = glide ? glide.s : 0;
           b.px = x;
-          b.rot += SPIN[i] * dt * 0.3;
+          b.rot += SPIN[i] * dt * 1.5;                                   // même rythme lent que les autres boules du site (~1 tour / min)
           let rot = b.rot;
           if (p) { rot = mix(b.rot, p.rot, he); if (he > 0.98) b.rot = p.rot; }
           rot -= rollIn;
