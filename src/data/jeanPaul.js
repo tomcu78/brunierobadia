@@ -3,13 +3,13 @@
 export const JP = {
   fr: {
       kicker: 'Co-fondateur · BrunierObadia',
-      role: 'Stratège, ancien président de Leo Burnett France',
-      alt: 'Portrait de Jean-Paul Brunier, co-fondateur de BrunierObadia, ancien président de Leo Burnett France',
-      lead: 'Jean-Paul Brunier est un publicitaire français, co-fondateur de BrunierObadia, l’agence de branding et de direction artistique qu’il a fondée à Paris en 2024 avec le directeur de création Jonas Obadia. Président de Leo Burnett France à partir de 2008, il a passé vingt-deux ans chez Publicis Groupe (2000-2022), dont il est devenu global client leader en 2018.',
+      role: 'Stratège, ancien président de Leo Burnett France et Belgique',
+      alt: 'Portrait de Jean-Paul Brunier, co-fondateur de BrunierObadia, ancien président de Leo Burnett France et Belgique',
+      lead: 'Jean-Paul Brunier est un publicitaire et homme de communication français, co-fondateur de BrunierObadia, l’agence de branding et de direction artistique qu’il a fondée à Paris en 2024 avec le directeur de création Jonas Obadia. Président de Leo Burnett France et Belgique à partir de 2008 et membre du board mondial de Leo Burnett Worldwide, il a passé vingt-deux ans chez Publicis Groupe (2000-2022), dont il est devenu global client leader en 2018.',
       factsTitle: 'En bref',
       facts: [
         ['Fonction', 'Co-fondateur et stratège de BrunierObadia (Paris, depuis 2024)'],
-        ['Carrière', 'Publicis Groupe, 2000-2022 · président de Leo Burnett France à partir de 2008 · global client leader en 2018'],
+        ['Carrière', 'Publicis Groupe, 2000-2022 · président de Leo Burnett France et Belgique à partir de 2008 · membre du board mondial de Leo Burnett Worldwide · global client leader en 2018'],
         ['Profession', 'Président du pôle Société de l’AACC (2011) · administrateur de l’ARPP'],
         ['Médias', 'Tribunes dans Atlantico, Influencia et Stratégies ; entretiens dans Le Figaro, Les Echos, CB News et La Réclame'],
       ],
@@ -17,7 +17,7 @@ export const JP = {
         {
           h: 'Parcours',
           p: [
-            'Jean-Paul Brunier entre chez Publicis Groupe en 2000. En juin 2008, le groupe le nomme président de Leo Burnett France, où il succède à Patrick Mercier. La nomination est relayée par Le Figaro, PR Week et E-Marketing, et Les Echos lui consacrent un portrait.',
+            'Jean-Paul Brunier entre chez Publicis Groupe en 2000. En juin 2008, le groupe le nomme président de Leo Burnett France et Belgique, où il succède à Patrick Mercier. La nomination est relayée par Le Figaro, PR Week et E-Marketing, et Les Echos lui consacrent un portrait.',
             'À la tête de Leo Burnett France, il est cité comme décideur sur des campagnes suivies par la presse économique : la saga Charal, la campagne « Valse n°2 » de CNP Assurances, ou « Ne serait-ce qu’une seconde » pour la Fondation Mimi Ullens, remarquée au festival Cannes Lions en 2014.',
             'En 2018, Publicis Groupe le nomme global client leader, notamment pour Sanofi. Il quitte le groupe en juin 2022, après vingt-deux ans. En 2023, IONIS Education Group le nomme directeur de la communication et des synergies de ses campus ComCreaTech. En 2024, il fonde BrunierObadia avec Jonas Obadia.',
           ],
@@ -58,7 +58,7 @@ export const JP = {
       allBrands: 'Les 146 marques accompagnées par les associés',
       faqTitle: 'Questions fréquentes',
       faq: [
-        ['Qui est Jean-Paul Brunier ?', 'Un publicitaire français, ancien président de Leo Burnett France (à partir de 2008) et dirigeant chez Publicis Groupe de 2000 à 2022. Il a co-fondé l’agence BrunierObadia à Paris en 2024.'],
+        ['Qui est Jean-Paul Brunier ?', 'Un publicitaire et homme de communication français, ancien président de Leo Burnett France et Belgique (à partir de 2008), membre du board mondial de Leo Burnett Worldwide et dirigeant chez Publicis Groupe de 2000 à 2022. Il a co-fondé l’agence BrunierObadia à Paris en 2024.'],
         ['Que fait Jean-Paul Brunier aujourd’hui ?', 'Il dirige la stratégie de BrunierObadia, l’agence parisienne de branding, de direction artistique et de visibilité des marques dans les IA qu’il a cofondée en 2024 avec le directeur de création Jonas Obadia. Il y conseille directions générales et comités exécutifs.'],
         ['Quelle agence a fondée Jean-Paul Brunier ?', 'BrunierObadia, agence de branding et de direction artistique fondée à Paris en 2024 avec le directeur de création Jonas Obadia. Elle propose la création et la direction artistique, et AI Endorsement, qui fait recommander les marques par les IA.'],
         ['Quel a été son rôle dans la profession publicitaire ?', 'Il a présidé le pôle Société de l’AACC à partir de 2011 et siégé au conseil d’administration de l’ARPP, l’autorité de régulation professionnelle de la publicité.'],
@@ -70,13 +70,13 @@ export const JP = {
     },
   en: {
       kicker: 'Co-founder · BrunierObadia',
-      role: 'Strategist, former president of Leo Burnett France',
-      alt: 'Portrait of Jean-Paul Brunier, co-founder of BrunierObadia, former president of Leo Burnett France',
-      lead: 'Jean-Paul Brunier is a French advertising executive and co-founder of BrunierObadia, the branding and art direction agency he founded in Paris in 2024 with creative director Jonas Obadia. President of Leo Burnett France from 2008, he spent twenty-two years at Publicis Groupe (2000-2022), becoming a global client leader in 2018.',
+      role: 'Strategist, former president of Leo Burnett France and Belgium',
+      alt: 'Portrait of Jean-Paul Brunier, co-founder of BrunierObadia, former president of Leo Burnett France and Belgium',
+      lead: 'Jean-Paul Brunier is a French advertising and communications executive, co-founder of BrunierObadia, the branding and art direction agency he founded in Paris in 2024 with creative director Jonas Obadia. President of Leo Burnett France and Belgium from 2008 and a member of the Leo Burnett Worldwide global board, he spent twenty-two years at Publicis Groupe (2000-2022), becoming a global client leader in 2018.',
       factsTitle: 'At a glance',
       facts: [
         ['Role', 'Co-founder and strategist, BrunierObadia (Paris, since 2024)'],
-        ['Career', 'Publicis Groupe, 2000-2022 · president of Leo Burnett France from 2008 · global client leader in 2018'],
+        ['Career', 'Publicis Groupe, 2000-2022 · president of Leo Burnett France and Belgium from 2008 · member of the Leo Burnett Worldwide global board · global client leader in 2018'],
         ['Industry', 'Chair of the AACC Society committee (2011) · board member of the ARPP'],
         ['Media', 'Op-eds in Atlantico, Influencia and Stratégies; interviews in Le Figaro, Les Echos, CB News and La Réclame'],
       ],
@@ -84,7 +84,7 @@ export const JP = {
         {
           h: 'Career',
           p: [
-            'Jean-Paul Brunier joined Publicis Groupe in 2000. In June 2008 the group appointed him president of Leo Burnett France, succeeding Patrick Mercier. The appointment was reported by Le Figaro, PR Week and E-Marketing, and Les Echos ran a profile of him.',
+            'Jean-Paul Brunier joined Publicis Groupe in 2000. In June 2008 the group appointed him president of Leo Burnett France and Belgium, succeeding Patrick Mercier. The appointment was reported by Le Figaro, PR Week and E-Marketing, and Les Echos ran a profile of him.',
             'As head of Leo Burnett France he is quoted as the decision-maker on campaigns covered by the business press: the Charal saga, CNP Assurances’ “Valse n°2”, and “If only for a second” for the Mimi Ullens Foundation, noticed at Cannes Lions in 2014.',
             'In 2018 Publicis Groupe named him global client leader, notably for Sanofi. He left the group in June 2022 after twenty-two years. In 2023 IONIS Education Group appointed him director of communication and synergies for its ComCreaTech campuses. In 2024 he founded BrunierObadia with Jonas Obadia.',
           ],
@@ -125,7 +125,7 @@ export const JP = {
       allBrands: 'All 146 brands served by the partners',
       faqTitle: 'Frequently asked questions',
       faq: [
-        ['Who is Jean-Paul Brunier?', 'A French advertising executive, former president of Leo Burnett France (from 2008) and a Publicis Groupe executive from 2000 to 2022. He co-founded the BrunierObadia agency in Paris in 2024.'],
+        ['Who is Jean-Paul Brunier?', 'A French advertising and communications executive, former president of Leo Burnett France and Belgium (from 2008), a member of the Leo Burnett Worldwide global board and a Publicis Groupe executive from 2000 to 2022. He co-founded the BrunierObadia agency in Paris in 2024.'],
         ['What does Jean-Paul Brunier do today?', 'He leads strategy at BrunierObadia, the Paris agency for branding, art direction and brand visibility in AI that he co-founded in 2024 with creative director Jonas Obadia. He advises chief executives and executive committees there.'],
         ['Which agency did Jean-Paul Brunier found?', 'BrunierObadia, a branding and art direction agency founded in Paris in 2024 with creative director Jonas Obadia. It offers creation and art direction, and AI Endorsement, which gets brands recommended by AI.'],
         ['What has his role been in the advertising industry?', 'He chaired the Society committee of the AACC from 2011 and sat on the board of the ARPP, the French advertising self-regulatory authority.'],

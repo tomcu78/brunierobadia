@@ -87,7 +87,7 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
     <span class="ct-k">{T.offers}</span>
     <ul>
       {offers.map((o) => (
-        <li><a href={localizePath(`/offres/${o.slug}`, lang)}><img src={ORBS[o.slug]} alt="" width="22" height="22" />{o[lang].title}</a></li>
+        <li><a href={localizePath(`/offres/${o.slug}`, lang)}><img src={ORBS[o.slug]} srcset={`${ORBS[o.slug].replace('.webp', '-128.webp')} 128w, ${ORBS[o.slug]} 480w`} sizes="22px" alt="" width="22" height="22" />{o[lang].title}</a></li>
       ))}
     </ul>
   </div>

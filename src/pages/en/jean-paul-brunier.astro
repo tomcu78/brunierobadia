@@ -27,7 +27,7 @@ const person = {
   '@id': JPID,
   name: 'Jean-Paul Brunier',
   url,
-  jobTitle: lang === 'fr' ? 'Co-fondateur de BrunierObadia, ancien président de Leo Burnett France' : 'Co-founder of BrunierObadia, former president of Leo Burnett France',
+  jobTitle: lang === 'fr' ? 'Co-fondateur de BrunierObadia, ancien président de Leo Burnett France et Belgique' : 'Co-founder of BrunierObadia, former president of Leo Burnett France and Belgium',
   worksFor: { '@id': abs('/') + '#organization' },
   nationality: { '@type': 'Country', name: 'France' },
   subjectOf: [...MEDIA.tribunes.map((a) => art(a, true)), ...MEDIA.entretiens.map((a) => art(a, false)), ...MEDIA.nominations.map((a) => art(a, false))],
@@ -44,7 +44,7 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
   { '@type': 'ListItem', position: 3, name: 'Jean-Paul Brunier', item: url },
 ] };
 ---
-<Base lang={lang} path="/jean-paul-brunier" title={lang === 'fr' ? 'Jean-Paul Brunier, ex-président de Leo Burnett France' : 'Jean-Paul Brunier, former president of Leo Burnett France'} description={T.lead.slice(0, 158).replace(/\s\S*$/, '') + '…'} image="/equipe/jean-paul-brunier.jpg" ogType="profile" jsonLd={[profile, person, faq, breadcrumb]}>
+<Base lang={lang} path="/jean-paul-brunier" title={lang === 'fr' ? 'Jean-Paul Brunier, ex-président de Leo Burnett France et Belgique' : 'Jean-Paul Brunier, former president of Leo Burnett France and Belgium'} description={T.lead.slice(0, 158).replace(/\s\S*$/, '') + '…'} image="/equipe/jean-paul-brunier.jpg" ogType="profile" jsonLd={[profile, person, faq, breadcrumb]}>
   <div class="wrap">
     <JeanPaulPage lang={lang} />
   </div>

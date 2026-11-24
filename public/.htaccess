@@ -20,6 +20,9 @@ AddCharset utf-8 .html .css .js .mjs .json .txt .xml .svg .webmanifest
   AddType image/svg+xml .svg
   AddType text/javascript .js .mjs
   AddType application/manifest+json .webmanifest
+  <Files "license.xml">
+    ForceType application/rsl+xml
+  </Files>
   AddType text/plain .txt
 </IfModule>
 

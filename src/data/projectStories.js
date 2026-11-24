@@ -45,7 +45,7 @@ export const projectStories = {
       'The photography isolates each piece in black and white: ewers, vases and cups in worked metal, sculpted by grazing light against black, or set in backlight against white. The reflections of the metal and the relief of the decoration become the subject, object by object.',
     ],
   },
-  'jeep-jeep-animaux': {
+  'jeep-animaux': {
     fr: [
       'Jeep, marque américaine née en 1941, associe son nom à l’aventure et à l’exploration. La question posée : comment inviter à la découverte et à l’observation de la nature ?',
       'La réponse prend la forme d’une série d’affiches sur un fond de papier kraft : un manchot, une girafe, un éléphant, un oiseau, une biche, un phoque, dessinés au trait comme des gravures naturalistes, chacun seul au centre de la page, avec le logo Jeep. L’aventure commence par le regard que l’on pose sur l’animal.',
@@ -135,7 +135,7 @@ export const projectStories = {
       'Layout, art direction and photography play on black and white: a close-up portrait split by the binding, pages covered in lines, text set in a circle, a deliberately blurred sentence, “à force de lire on finit par comprendre”, and huge titles such as “Spinoza”, the philosopher who was also a lens grinder.',
     ],
   },
-  'clinic-bar-clinic-bar-nyc-brand-design': {
+  'clinic-bar-nyc-brand-design': {
     fr: [
       'Clinic Bar est le bar d’un hôtel de Manhattan, à New York. Il fallait créer son identité : un univers graphique unique, de l’enseigne au menu.',
       'L’identité part d’une croix, clin d’œil au nom, découpée ou gaufrée dans un papier blanc épais. Les cartes et menus, dont un accordéon qui déplie vins, bières et cocktails, utilisent une typographie au pochoir évidée dans le papier : les noms des cocktails, Sidecar, Scorpion, Eggnog, apparaissent en creux.',
@@ -165,7 +165,7 @@ export const projectStories = {
       '“Ensemble, tout se joue” (together, everything is at play): the line, set in tight capitals, rests on two brushstrokes, red and midnight blue, recalling the bank’s colours and the supporters’ painted faces. The system runs from the French team players to the stands, all the way to the trophy’s silhouette.',
     ],
   },
-  'valeo-move-up-valeo': {
+  'valeo-move-up': {
     fr: [
       'Valeo, équipementier automobile français, apporte une forte contribution technologique aux véhicules d’aujourd’hui. Comment l’évoquer par un univers graphique radical ?',
       'Move Up joue sur un fond bleu nuit traversé d’une spirale de particules vertes, comme une onde en mouvement. Les lettres M et U, tracées en simple contour, structurent la composition et se superposent à la signature. L’univers devient l’écrin des innovations de Valeo.',
@@ -175,7 +175,7 @@ export const projectStories = {
       'Move Up plays on a midnight blue background crossed by a spiral of green particles, like a wave in motion. The letters M and U, drawn in simple outline, structure the composition and overlap the signature. The world becomes the showcase for Valeo’s innovations.',
     ],
   },
-  'milleis-milleis-nouvelle-banque-privee': {
+  'milleis-nouvelle-banque-privee': {
     fr: [
       'Barclays France, cédée au fonds d’investissement AnaCap, devait devenir une nouvelle banque : un nom, de nouvelles clientèles, une identité. En neuf mois, Milleis est née, repositionnée comme une banque privée plus accessible.',
       'L’identité a été déployée sur tous les supports de la banque : cartes bancaires, site web et application, papeterie, brochures, coffrets, et une charte graphique de 2018. Le logotype, aux lettres fines et aux deux traits verticaux, se pose sur des tons anthracite, gris et caramel.',
@@ -185,7 +185,7 @@ export const projectStories = {
       'The identity was rolled out across every touchpoint of the bank: bank cards, website and app, stationery, brochures, boxes, and a 2018 brand guideline. The logotype, with fine letters and two vertical strokes, sits on charcoal, grey and caramel tones.',
     ],
   },
-  'solvr-make-i-t-great-again': {
+  'solvr-make-it-great-again': {
     fr: [
       'Solvr est une entreprise de conseil en informatique. Il fallait lui donner une identité forte et singulière, à contre-courant des standards de la profession : incarner une tech heureuse.',
       'Le logotype est construit sur une grille de quarts de cercle, en jaune vif. Autour, une palette de couleurs franches, des motifs typographiques et un site web au ton direct, « Tech the right way », qui présente l’accompagnement en étapes.',
@@ -215,7 +215,7 @@ export const projectStories = {
       'The Emma campaign chose to speak openly about a subject nobody raises, through a film shot close to everyday life. By sparking a public debate, a brand can win back its place in the conversation, and in the shopping basket.',
     ],
   },
-  'sopalin-comment-relancer-l-interet-et-les-ventes-d-une-marqu': {
+  'sopalin-relancer-la-marque': {
     fr: [
       'Sopalin est devenu un nom commun : on dit « un sopalin » pour parler de n’importe quel essuie-tout. Une réussite qui a un revers, puisque la marque se confond avec sa catégorie.',
       'La campagne remet la marque au cœur des petits moments de la cuisine, à travers un film tourné dans une scène familière du quotidien. L’objectif : rendre à une marque iconique ce qui la distingue. D’après la base du studio, les ventes ont fortement progressé à la suite de la campagne.',
@@ -225,7 +225,7 @@ export const projectStories = {
       'The campaign puts the brand back at the heart of small kitchen moments, through a film set in a familiar everyday scene. The aim: give an iconic brand back what sets it apart. According to the studio’s records, sales rose sharply after the campaign.',
     ],
   },
-  'samsung-samsung': {
+  'samsung-generations': {
     fr: [
       'Certains produits divisent les générations : les plus jeunes et leurs parents n’en ont ni le même usage ni la même image. La question posée par Samsung : comment réconcilier les générations autour d’une marque et d’un produit qui les divise ?',
       'La direction artistique passe par le film et donne la parole à une jeune fille, filmée en plan rapproché dans un décor épuré baigné de lumière bleue. Le ton est celui de la confidence plutôt que de la démonstration.',
@@ -245,7 +245,7 @@ export const projectStories = {
       'Heat is Life shifts register: rather than price, the comfort and life that warmth brings, evoked through sensitive images such as these blooming white flowers. Changing how a product is seen to change habits.',
     ],
   },
-  'k-s-brasil-identite-visuelle-et-site-web-pour-k-s-brasil': {
+  'k-s-brasil-identite-visuelle-site-web': {
     fr: [
       'K&S Brasil est une marque brésilienne de soins capillaires haut de gamme. Le projet accompagne son lancement en Europe : identité visuelle et site web.',
       'L’identité associe un monogramme élégant, une typographie à empattements et une palette de tons chauds, sable, caramel, ambre. Le site mêle pages éditoriales, portraits et gestes de soin, et une boutique en ligne où chaque produit est présenté sur fond clair.',

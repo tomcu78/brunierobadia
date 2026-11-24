@@ -25,7 +25,7 @@ const CONTENT = {
       { name: 'Édition d’art', text: 'Beaux livres et catalogues, du chemin de fer au façonnage.', slug: 'mad-paris-metal-design' },
       { name: 'Mise en page & typographie', text: 'Hiérarchie, titrage, blancs : la voix visuelle de la marque.', slug: 'safilo-group-oeil-pour-oeil' },
       { name: 'Photographie & scénographie', text: 'Des images et des espaces qui racontent la maison.', slug: 'al-thani-collection-comment-saisir-une-passion-eclectique' },
-      { name: 'Campagnes', text: 'Une idée forte, déclinée partout sans s’affaiblir.', slug: 'jeep-jeep-animaux' },
+      { name: 'Campagnes', text: 'Une idée forte, déclinée partout sans s’affaiblir.', slug: 'jeep-animaux' },
     ],
     also: 'Aussi : packaging, signalétique, objets et façonnages d’exception (dorure, gaufrage, reliure).',
     stat: '50 ans',
@@ -53,7 +53,7 @@ const CONTENT = {
       { name: 'Art publishing', text: 'Art books and catalogues, from flatplan to binding.', slug: 'mad-paris-metal-design' },
       { name: 'Layout & typography', text: 'Hierarchy, titling, white space: the brand’s visual voice.', slug: 'safilo-group-oeil-pour-oeil' },
       { name: 'Photography & scenography', text: 'Images and spaces that tell the house’s story.', slug: 'al-thani-collection-comment-saisir-une-passion-eclectique' },
-      { name: 'Campaigns', text: 'One strong idea, rolled out everywhere without losing strength.', slug: 'jeep-jeep-animaux' },
+      { name: 'Campaigns', text: 'One strong idea, rolled out everywhere without losing strength.', slug: 'jeep-animaux' },
     ],
     also: 'Also: packaging, signage, objects and exceptional finishes (gilding, embossing, binding).',
     stat: '50 years',
@@ -140,7 +140,7 @@ const sectorOf = (p) => (en ? p.sector_en || p.sector_fr : p.sector_fr);
       {T.method.map((m, i) => (
         <li style={`--i:${i}`}>
           <div class="ocr-stage" aria-hidden="true">
-            <span class="ocr-orb"><img src={ORBS[i]} alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+            <span class="ocr-orb"><img src={ORBS[i]} srcset={`${ORBS[i].replace('.webp', '-128.webp')} 128w, ${ORBS[i].replace('.webp', '-256.webp')} 256w, ${ORBS[i]} 480w`} sizes="128px" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
           </div>
           <span class="ocr-num">{pad(i)}</span>
           <h3>{m.name}</h3>

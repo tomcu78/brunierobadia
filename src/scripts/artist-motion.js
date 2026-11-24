@@ -168,8 +168,13 @@ export function initArtistMotion(root) {
           trigger: offers, start: 'top 62%', end: 'bottom top',
           onEnter: () => show.timeScale(1).play(),
           onEnterBack: () => show.timeScale(1).play(),
-          onLeaveBack: () => show.timeScale(1.15).reverse(),
           onRefresh: (self) => { if (self.progress > 0 && show.progress() === 0) show.progress(1); },
+        });
+        // les boules ne repartent vers le haut que si la section des offres quitte vraiment l'écran par le bas : un petit
+        // retour en arrière (inertie du pavé tactile) ne les fait plus remonter à toute vitesse pour replonger aussitôt
+        ScrollTrigger.create({
+          trigger: offers, start: 'top bottom',
+          onLeaveBack: () => show.timeScale(1).reverse(),
         });
       }
     }

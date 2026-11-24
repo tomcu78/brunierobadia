@@ -28,7 +28,8 @@ const descSuffix = "BrunierObadia, l'agence de Jean-Paul Brunier et Jonas Obadia
 const description = descBase.length + descSuffix.length + 1 <= 160 ? `${descBase} ${descSuffix}` : descBase;
 const creativeWork = {
   '@context': 'https://schema.org', '@type': 'CreativeWork',
-  name: project.name_fr, headline: `${project.client} – ${project.name_fr}`,
+  // titre descriptif (projectSeo) : évite les doublons du type « SAMSUNG – SAMSUNG »
+  name: projectSeo[project.slug]?.fr || project.name_fr, headline: projectSeo[project.slug]?.fr || `${project.client} – ${project.name_fr}`,
   // le client est une organisation nommée : c'est ce qui relie la marque cliente à BrunierObadia
   about: { '@type': 'Organization', name: project.client },
   description: text || undefined,

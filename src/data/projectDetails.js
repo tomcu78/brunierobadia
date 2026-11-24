@@ -87,7 +87,7 @@ export const projectDetails = {
       'A close-up goes inside a bowl: a central medallion, ringed with animals, reflected in the polished metal. The whole series holds to one choice, black and white, so the eye keeps only form and material.',
     ],
   },
-  'jeep-jeep-animaux': {
+  'jeep-animaux': {
     videoUploadDate: '2026-11-18', // vidéo ajoutée au site ce jour-là (git)
     deliverables: { fr: 'Campagne d’affichage, direction artistique', en: 'Poster campaign, art direction' },
     fr: [
@@ -164,7 +164,7 @@ export const projectDetails = {
       'One spread opens on a text with its vowels removed: a reading exercise in which the eye fills in what is missing. Further on, black lines drawn ever closer form a gradient, like an optician’s test chart.',
     ],
   },
-  'clinic-bar-clinic-bar-nyc-brand-design': {
+  'clinic-bar-nyc-brand-design': {
     deliverables: { fr: 'Identité, carte de visite, menus, papeterie', en: 'Identity, business card, menus, stationery' },
     fr: [
       'La carte de visite découpe la croix dans le papier et y glisse un point noir. Le menu accordéon s’ouvre sur l’happy hour, « everyday from 5 pm to 7 pm », aligne les prix, vin 15, bière 7, cocktail 12, alcools 25, puis les listes : Médoc, Rully, Corton, Riesling, Gamay, Syrah pour les vins, Dubbel, Pilsener, Pale Ale pour les bières. Dans le livret des cocktails, B-52, Rob Roy ou Old Pal s’impriment en creux, page après page.',
@@ -191,7 +191,7 @@ export const projectDetails = {
       'Fans with cheeks painted red and midnight blue look up at the match; three players from the French XV place a finger under one eye, where the stands wear their colours. Each visual pairs the Rugby World Cup France 2023 logo with the bank’s, with the words “Partenaire majeur”, and the social versions sign off “@ParAmourduRugby”.',
     ],
   },
-  'valeo-move-up-valeo': {
+  'valeo-move-up': {
     deliverables: { fr: 'Brand design, identité de campagne', en: 'Brand design, campaign identity' },
     fr: [
       'La spirale de particules part d’un point lumineux, comme une comète, puis se resserre ou s’ouvre d’une image à l’autre. Ailleurs, une sphère de points verts est coupée en deux par une diagonale, et « Move Up » passe du contour au plein, du blanc au vert : un même système qui se met en mouvement.',
@@ -200,7 +200,7 @@ export const projectDetails = {
       'The spiral of particles starts from a point of light, like a comet, then tightens or opens from one image to the next. Elsewhere, a sphere of green dots is split by a diagonal, and “Move Up” shifts from outline to solid, from white to green: one system set in motion.',
     ],
   },
-  'milleis-milleis-nouvelle-banque-privee': {
+  'milleis-nouvelle-banque-privee': {
     deliverables: { fr: 'Identité, cartes bancaires, site et application, papeterie, édition, charte graphique', en: 'Identity, bank cards, website and app, stationery, print, brand guidelines' },
     fr: [
       'La brochure de lancement, « Une nouvelle banque », datée de 2018, affiche l’ambition de devenir « le leader indépendant de la gestion patrimoniale en France auprès d’une cible de clientèle aisée ». Une double page retrace l’histoire de la maison de 1917 à 2018, sous le titre « D’hier à demain, une banque toujours en phase avec son époque ». Sur le site, la promesse tient en une ligne : « Une banque près de chez vous et en ligne ».',
@@ -209,7 +209,7 @@ export const projectDetails = {
       'The launch brochure, “Une nouvelle banque”, dated 2018, states the ambition to become “the independent leader in wealth management in France for an affluent clientele”. One spread traces the bank’s history from 1917 to 2018 under the title “From yesterday to tomorrow, a bank always in step with its time”. On the website, the promise fits in one line: “A bank near you and online”.',
     ],
   },
-  'solvr-make-i-t-great-again': {
+  'solvr-make-it-great-again': {
     deliverables: { fr: 'Logotype, identité visuelle, webdesign', en: 'Logotype, visual identity, web design' },
     fr: [
       'Les planches montrent la construction du logotype, d’abord tracé au trait, puis rempli de jaune. Les mêmes quarts de cercle forment des trames répétées à l’infini et se déclinent sur des cartes vertes, orange, bleues et roses. Le site met en scène un ruban de verre en forme d’infini, violet et jaune, et découpe l’accompagnement en trois étapes : Staffer, Kick off, Onboarding.',
@@ -227,7 +227,7 @@ export const projectDetails = {
       'The film’s image sets a man seated in a bathroom, facing the camera, next to the roll holder: the tone of a confession, with no detour.',
     ],
   },
-  'sopalin-comment-relancer-l-interet-et-les-ventes-d-une-marqu': {
+  'sopalin-relancer-la-marque': {
     deliverables: { fr: 'Film, direction artistique', en: 'Film, art direction' },
     fr: [
       'Le film se déroule dans une cuisine baignée de lumière, un rouleau d’essuie-tout sur le plan de travail, entre deux personnages saisis au milieu d’un moment ordinaire.',
@@ -247,13 +247,13 @@ export const projectDetails = {
       'The project image gathers the film’s coverage in the international online press, from La Libre to Time and Le Monde, arranged like a three-dimensional press review.',
     ],
   },
-  'samsung-samsung': {
+  'samsung-generations': {
     deliverables: { fr: 'Film, direction artistique', en: 'Film, art direction' },
   },
   'atlantic-heat-is-life': {
     deliverables: { fr: 'Film, direction artistique', en: 'Film, art direction' },
   },
-  'k-s-brasil-identite-visuelle-et-site-web-pour-k-s-brasil': {
+  'k-s-brasil-identite-visuelle-site-web': {
     deliverables: { fr: 'Identité visuelle, site web, boutique en ligne', en: 'Visual identity, website, online shop' },
     fr: [
       'Le site s’adresse aussi aux salons : « Expert en soins capillaires brésiliens pour les professionnels ». Il présente les techniques de soin, les meilleures ventes, une communauté à rejoindre et la promesse de la marque, « Kint & Sencia Brasil en trois points ». Chaque fiche produit, comme le lait protecteur BBOIL, isole le flacon blanc sur un aplat couleur sable.',

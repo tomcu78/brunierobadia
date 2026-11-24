@@ -156,7 +156,7 @@ export const projects = [
     "order": 4
   },
   {
-    "slug": "jeep-jeep-animaux",
+    "slug": "jeep-animaux",
     "client": "JEEP",
     "name_fr": "JEEP ANIMAUX",
     "name_en": "JEEP ANIMALS",
@@ -464,7 +464,7 @@ export const projects = [
     "order": 13
   },
   {
-    "slug": "clinic-bar-clinic-bar-nyc-brand-design",
+    "slug": "clinic-bar-nyc-brand-design",
     "client": "CLINIC BAR",
     "name_fr": "Clinic Bar NYC brand design",
     "name_en": "Clinic Bar NYC brand design",
@@ -571,7 +571,7 @@ export const projects = [
     "order": 16
   },
   {
-    "slug": "valeo-move-up-valeo",
+    "slug": "valeo-move-up",
     "client": "VALEO",
     "name_fr": "Move up Valeo",
     "name_en": "Move up",
@@ -610,7 +610,7 @@ export const projects = [
     "order": 17
   },
   {
-    "slug": "milleis-milleis-nouvelle-banque-privee",
+    "slug": "milleis-nouvelle-banque-privee",
     "client": "MILLEIS",
     "name_fr": "Milleis, nouvelle Banque Privée",
     "name_en": "Complete repositioning and rebranding",
@@ -643,7 +643,7 @@ export const projects = [
     "order": 18
   },
   {
-    "slug": "solvr-make-i-t-great-again",
+    "slug": "solvr-make-it-great-again",
     "client": "SOLVR",
     "name_fr": "Make I.T. great again",
     "name_en": "Make I.T. great again",
@@ -732,7 +732,7 @@ export const projects = [
     "order": 21
   },
   {
-    "slug": "sopalin-comment-relancer-l-interet-et-les-ventes-d-une-marqu",
+    "slug": "sopalin-relancer-la-marque",
     "client": "SOPALIN",
     "name_fr": "Comment relancer l'intérêt et les ventes d'une marque iconique devenue générique?",
     "name_en": "The SOPALIN brand had become generic, opening the path to private labels",
@@ -776,7 +776,7 @@ export const projects = [
     "order": 23
   },
   {
-    "slug": "samsung-samsung",
+    "slug": "samsung-generations",
     "client": "SAMSUNG",
     "name_fr": "SAMSUNG",
     "name_en": "SAMSUNG",
@@ -820,7 +820,7 @@ export const projects = [
     "order": 25
   },
   {
-    "slug": "k-s-brasil-identite-visuelle-et-site-web-pour-k-s-brasil",
+    "slug": "k-s-brasil-identite-visuelle-site-web",
     "client": "K&S Brasil",
     "name_fr": "Identité visuelle et site web pour K&S Brasil",
     "name_en": "Visual identity and website for K&S Brasil",

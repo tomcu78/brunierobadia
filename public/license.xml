@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Licence RSL 1.0 (rslstandard.org) : tout le contenu du site peut être utilisé par les IA
+     (entraînement, recherche, réponses), gratuitement, en citant BrunierObadia avec un lien vers la source. -->
+<rsl xmlns="https://rslstandard.org/rsl">
+  <content url="/">
+    <license>
+      <permits type="usage">all</permits>
+      <payment type="attribution"/>
+    </license>
+  </content>
+</rsl>

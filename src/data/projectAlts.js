@@ -26,7 +26,7 @@ export const projectAlts = {
     fr: ['Deux aiguières à décors incrustés qui se chevauchent, sur fond noir', 'Aiguière et longue ombre courbe sur fond gris', 'Deux aiguières en contre-jour sur fond blanc, l’une basculée', 'Vase au décor gravé et incrusté, incliné sur fond noir', 'Aiguière en silhouette, soulignée par une lumière rasante', 'Gros plan sur l’intérieur d’une coupe : médaillon central et animaux'],
     en: ['Two ewers with inlaid decoration overlapping on black', 'Ewer and a long curved shadow on a grey ground', 'Two backlit ewers on white, one tilted', 'Vase with engraved and inlaid decoration, tilted on black', 'Ewer in silhouette, edged by raking light', 'Close-up inside a bowl: central medallion and animals'],
   },
-  'jeep-jeep-animaux': {
+  'jeep-animaux': {
     fr: ['Affiche Jeep : manchot dessiné au trait', 'Affiche Jeep : girafe dessinée au trait', 'Affiche Jeep : éléphant dessiné au trait', 'Affiche Jeep : oiseau au long cou dessiné au trait', 'Affiche Jeep : biche dessinée au trait', 'Affiche Jeep : phoque dessiné au trait'],
     en: ['Jeep poster: line-drawn penguin', 'Jeep poster: line-drawn giraffe', 'Jeep poster: line-drawn elephant', 'Jeep poster: line-drawn long-necked bird', 'Jeep poster: line-drawn fawn', 'Jeep poster: line-drawn seal'],
   },
@@ -58,7 +58,7 @@ export const projectAlts = {
     fr: ['Livre Œil pour œil : texte privé de ses voyelles', 'Portrait en gros plan coupé par la reliure', 'Lignes noires de plus en plus serrées formant un dégradé', 'Texte composé en cercle sur la double page', 'Phrase floue : « à force de lire on finit par comprendre »', 'Titre immense « Spinoza » sur la double page'],
     en: ['Œil pour œil book: text with its vowels removed', 'Close-up portrait cut by the binding', 'Black lines drawn ever closer into a gradient', 'Text set in a circle across the spread', 'Blurred sentence: “by reading you end up understanding”', 'Huge title “Spinoza” across the spread'],
   },
-  'clinic-bar-clinic-bar-nyc-brand-design': {
+  'clinic-bar-nyc-brand-design': {
     fr: ['Menu accordéon du Clinic Bar déplié : vins, bières, cocktails', 'Noms de cocktails découpés au pochoir dans le papier', 'Carte de visite : croix découpée et point noir', 'Carte Clinic Bar et croix gaufrée', 'Couverture blanche marquée d’une croix gaufrée', 'Page blanche et croix noire', 'Livret aux lettres « Clinic Bar » découpées', 'Livret des cocktails : B-52, Rob Roy, Old Pal en creux'],
     en: ['Clinic Bar accordion menu unfolded: wine, beer, cocktails', 'Cocktail names stencil-cut into the paper', 'Business card: cut-out cross and black dot', 'Clinic Bar card and embossed cross', 'White cover marked with an embossed cross', 'White page and black cross', 'Booklet with cut-out “Clinic Bar” letters', 'Cocktail booklet: B-52, Rob Roy, Old Pal cut into the paper'],
   },
@@ -70,19 +70,19 @@ export const projectAlts = {
     fr: ['« Ensemble, tout se joue » : coups de pinceau rouge et bleu nuit, supportrice, la joue peinte', 'Trois joueurs du XV de France et la signature', 'Supportrice en tribune et trophée de la Coupe du monde aux couleurs de la banque'],
     en: ['“Ensemble, tout se joue”: red and midnight-blue brushstrokes, fan with a painted cheek', 'Three French XV players and the signature', 'Fan in the stands and the World Cup trophy in the bank’s colours'],
   },
-  'valeo-move-up-valeo': {
+  'valeo-move-up': {
     fr: ['Move Up : spirale de particules vertes sur fond bleu nuit', 'Spirale de particules partant d’un point lumineux', 'Lettres M et U en contour autour de la spirale', 'Sphère de points verts coupée en diagonale et lettres M et U', '« Move Up » en vert plein dans la spirale', '« Move » en blanc, « Up » en contour', 'Lettres M et U en contour, signature Move Up'],
     en: ['Move Up: spiral of green particles on midnight blue', 'Particle spiral starting from a point of light', 'Outlined M and U letters around the spiral', 'Sphere of green dots split diagonally, M and U letters', '“Move Up” in solid green within the spiral', '“Move” in white, “Up” in outline', 'Outlined M and U letters, Move Up signature'],
   },
-  'milleis-milleis-nouvelle-banque-privee': {
+  'milleis-nouvelle-banque-privee': {
     fr: ['Cartes bancaires Milleis noire et grise', 'Site web et application de Milleis', 'Papeterie Milleis : lettre, brochure, cartes de visite', 'Brochures « Une nouvelle banque » et histoire de 1917 à 2018', 'Couverture de la charte graphique 2018', 'Carnets Milleis gris anthracite'],
     en: ['Black and grey Milleis bank cards', 'Milleis website and app', 'Milleis stationery: letter, brochure, business cards', '“Une nouvelle banque” brochures and the 1917-2018 history', 'Cover of the 2018 brand guidelines', 'Charcoal grey Milleis notebooks'],
   },
-  'solvr-make-i-t-great-again': {
+  'solvr-make-it-great-again': {
     fr: ['Construction du logotype Solvr, du trait au jaune plein', 'Cartes de couleur et déclinaisons du logo Solvr', 'Trames de quarts de cercle répétées', 'Écrans du site « Tech the right way »', 'Étapes de l’accompagnement : Staffer, Kick off, Onboarding'],
     en: ['Construction of the Solvr logotype, from outline to solid yellow', 'Colour cards and Solvr logo variations', 'Repeated quarter-circle patterns', '“Tech the right way” website screens', 'Service steps: Staffer, Kick off, Onboarding'],
   },
-  'k-s-brasil-identite-visuelle-et-site-web-pour-k-s-brasil': {
+  'k-s-brasil-identite-visuelle-site-web': {
     fr: ['Page d’accueil du site K&S Brasil', 'Pages mobiles : qui sommes-nous, meilleures ventes', 'Page des techniques de soins capillaires', 'Fiche produit : lait protecteur BBOIL', 'Boutique en ligne : flacons sur fond clair', 'Pages mobiles : la marque en trois points'],
     en: ['K&S Brasil home page', 'Mobile pages: about us, best sellers', 'Hair care techniques page', 'Product page: BBOIL protective milk', 'Online shop: bottles on a light ground', 'Mobile pages: the brand in three points'],
   },
@@ -94,7 +94,7 @@ export const projectAlts = {
     fr: ['Image du film : un homme assis dans une salle de bains, face caméra'],
     en: ['Film still: a man seated in a bathroom, facing the camera'],
   },
-  'sopalin-comment-relancer-l-interet-et-les-ventes-d-une-marqu': {
+  'sopalin-relancer-la-marque': {
     fr: ['Image du film : deux personnages dans une cuisine, un rouleau d’essuie-tout sur le plan de travail'],
     en: ['Film still: two characters in a kitchen, a roll of kitchen towel on the counter'],
   },
@@ -102,7 +102,7 @@ export const projectAlts = {
     fr: ['Reprises du film dans la presse en ligne : La Libre, Time, Le Monde'],
     en: ['The film’s coverage in the online press: La Libre, Time, Le Monde'],
   },
-  'samsung-samsung': {
+  'samsung-generations': {
     fr: ['Image du film : une jeune fille filmée en plan rapproché, lumière bleue'],
     en: ['Film still: a young woman in close-up, blue light'],
   },

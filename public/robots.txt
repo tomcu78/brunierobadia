@@ -1,6 +1,9 @@
 # robots.txt — brunierobadia.com
 # Agence Brunier & Obadia · Paris
 
+# Licence IA (RSL 1.0) : usage libre, en citant la source
+License: https://www.brunierobadia.com/license.xml
+
 User-agent: *
 # Usages autorisés : recherche, réponses des IA et entraînement des modèles, comme le prévoient les CGU (www.brunierobadia.com/cgu)
 Allow: /
