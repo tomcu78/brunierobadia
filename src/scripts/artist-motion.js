@@ -188,8 +188,8 @@ export function initArtistMotion(root) {
       riseLines(studios.querySelector('.op-studios-title'), studios, 'top 80%', 'top 45%');
       // le texte des Studios contient des liens (Jean-Paul Brunier) : pas de découpe en lignes, qui les cacherait aux
       // lecteurs d'écran et aux agents IA (aria-hidden) ; il apparaît avec l'effet commun [data-reveal] (pas de 2e animation)
-      // la rose (sans offre) arrive la première et attend à sa place dans le logo ; la rouge et la corail quittent
-      // ensuite leurs offres pour la rejoindre et compléter le logo
+      // les trois boules (rose : Andaman Signal, rouge : Création, corail : AI Endorsement) quittent ensemble leurs
+      // offres, à peine décalées, pour former le trio des chiffres
       const play = (idx, start, dur) => {
         const tl = gsap.timeline({ paused: true });
         idx.forEach((i, n) => {
@@ -204,8 +204,7 @@ export function initArtistMotion(root) {
           onRefresh: (self) => { if (self.progress > 0 && tl.progress() === 0) tl.progress(1); },
         });
       };
-      play([1], 'top 88%', 1.2);
-      play([0, 2], 'top 58%', 1.1);
+      play([2, 1, 0], 'top 58%', 1.1);
     }
 
     // LOGO : à l'arrivée du pied de page, le trio rejoint le logo en bas à gauche et le forme, dans le temps ;
@@ -233,9 +232,9 @@ export function initArtistMotion(root) {
       const DEPTH = [0.14, 0.2, 0.1];                                // parallaxe : profondeur derrière les cartes
       const BEND = [0.16, -0.14, 0.18];                              // courbure des trajectoires (côté et amplitude)
       const HUE = ['253,74,73', '254,0,115', '180,0,1'];
-      // ligne de chaque boule (corail → AI Endorsement, rouge → Création ; la rose n'a pas d'offre : elle attend aux Studios), retrouvée par le lien
+      // ligne de chaque boule (corail → AI Endorsement, rose → Andaman Signal, rouge → Création), retrouvée par le lien
       // de la ligne : une offre absente de l'accueil laisse sa boule hors de l'écran pendant la séquence des offres
-      const BALL_SLUG = ['la-marque-dans-les-ia', 'contact', 'creation'];
+      const BALL_SLUG = ['la-marque-dans-les-ia', 'andaman-signal', 'creation'];
       const ROW = BALL_SLUG.map((slug) => rows.findIndex((o) => (o.getAttribute('href') || '').endsWith('/' + slug)));
       // place de chaque boule dans le logo jaune (fractions de la signature : x, y, rayon) : corail en bas à droite,
       // rose en bas à gauche, rouge en haut à gauche — même ordre que la colonne des offres (rouge en haut)

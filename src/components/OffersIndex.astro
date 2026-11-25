@@ -1,6 +1,6 @@
 ---
 import { coverAlt } from '../lib/projectAlt.js';
-// Page Offres (FR / EN) : deux offres traitées exactement de la même façon, l'une sous l'autre.
+// Page Offres (FR / EN) : trois offres traitées exactement de la même façon, l'une sous l'autre.
 //  1. bandeau bordeaux : ce que fait l'agence, en une phrase, et qui la porte ;
 //  2. chaque offre : numéro et responsables, très grand titre et sa boule, puis trois colonnes identiques
 //     (promesse et accès, ce qu'elle comprend, preuves : réalisations ou trois marches) ;
@@ -18,8 +18,8 @@ const offer = (slug) => offers.find((o) => o.slug === slug);
 const T = en
   ? {
       kicker: 'Services',
-      title: 'Two complementary offers, one brand.',
-      lead: 'Creating remarkable brands, then getting them recommended by AI: two offers that extend each other, led by the partners themselves: Jean-Paul Brunier, former president of Leo Burnett France and Belgium, creative director Jonas Obadia, and Tom Cottu for AI Endorsement.',
+      title: 'Three complementary offers, one brand.',
+      lead: 'Creating remarkable brands, showing them at work in documentaries, then getting them recommended by AI: three offers that extend each other, led by the partners themselves: Jean-Paul Brunier, former president of Leo Burnett France and Belgium, creative director Jonas Obadia, and Tom Cottu for AI Endorsement.',
       led: 'Led by',
       includes: 'What it includes',
       refs: 'Recent work',
@@ -33,8 +33,8 @@ const T = en
     }
   : {
       kicker: 'Offres',
-      title: 'Deux offres complémentaires, une même marque.',
-      lead: 'Créer des marques remarquables, puis les faire recommander par les IA : deux offres qui se prolongent, portées par les associés eux-mêmes : Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, le directeur de création Jonas Obadia, et Tom Cottu pour AI Endorsement.',
+      title: 'Trois offres complémentaires, une même marque.',
+      lead: 'Créer des marques remarquables, les montrer à l’œuvre en documentaire, puis les faire recommander par les IA : trois offres qui se prolongent, portées par les associés eux-mêmes : Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, le directeur de création Jonas Obadia, et Tom Cottu pour AI Endorsement.',
       led: 'Dirigé par',
       includes: 'Ce qu’elle comprend',
       refs: 'Réalisations',
@@ -75,6 +75,20 @@ const CARDS = [
     ladder: en ? [['Mention', 'The brand appears, among others.'], ['Recommendation', 'AI suggests it as a good option.'], ['Endorsement', 'AI presents it as the reference.']]
                : [['Mention', 'La marque apparaît, parmi d’autres.'], ['Recommandation', 'L’IA la suggère comme une bonne option.'], ['Endorsement', 'L’IA la présente comme la référence.']],
   },
+  {
+    slug: 'andaman-signal',
+    num: '03',
+    orb: '/brand/sphere-rose-jour.webp',
+    led: 'Jean-Paul Brunier, Jonas Obadia & Philippe de Bourbon',
+    promise: en
+      ? 'More than a story: signals. A documentary studio, with Andaman Films, for brands that want to show what they do rather than what they sell.'
+      : 'Plus qu’une histoire, des signaux. Un studio de documentaires, avec Andaman Films, pour les marques qui veulent montrer ce qu’elles font, plutôt que ce qu’elles vendent.',
+    items: en
+      ? ['Documentary films and series', 'Editorial patronage of independent series', 'Statement of intent, scouting and pilot', 'Long-form shooting, broadcast and screenings']
+      : ['Films et séries documentaires', 'Mécénat éditorial de séries indépendantes', 'Note d’intention, repérages et pilote', 'Tournage au long cours, diffusion et projections'],
+    paths: en ? [['Documentary portrait', 'The brand is the subject; the eye stays documentary.'], ['Editorial patronage', 'The brand supports a series without being its subject.']]
+              : [['Documentaire-portrait', 'La marque est le sujet, le regard reste documentaire.'], ['Mécénat éditorial', 'La marque accompagne une série sans en être le sujet.']],
+  },
 ];
 ---
 <header class="ox-hero">
@@ -84,6 +98,9 @@ const CARDS = [
 </header>
 
 {CARDS.map((c, ci) => (<>
+{ci === 2 && (
+  <p class="ox-link"><span>{en ? 'The third shows the brand at work, in documentary form, with Andaman Films.' : 'La troisième montre la marque à l’œuvre, en documentaire, avec Andaman Films.'}</span></p>
+)}
 {ci === 1 && (
   <p class="ox-link"><span>{en ? 'The first builds the brand, the second gets it recommended by AI. Same brand, same partners.' : 'La première construit la marque, la seconde la fait recommander par les IA. Même marque, mêmes associés.'}</span></p>
 )}
@@ -121,6 +138,12 @@ const CARDS = [
               );
             })}
           </ul>
+        </>
+      )}
+      {c.paths && (
+        <>
+          <p class="ox-k">{en ? 'Two paths' : 'Deux voies'}</p>
+          <ol class="ox-ladder">{c.paths.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol>
         </>
       )}
       {c.ladder && (

@@ -50,4 +50,20 @@ export const offerFaq = {
       ['Is the first AI Endorsement audit free?', 'Yes. The first audit is free: we measure what ChatGPT, Gemini and Perplexity currently say about your brand and your competitors, then present the results to you. The rest of the project is tailor-made.'],
     ],
   },
+  'andaman-signal': {
+    fr: [
+      ['Qu’est-ce qu’Andaman Signal ?', 'Un studio de documentaires pour les marques, fondé par BrunierObadia et la société de production Andaman Films. Il filme ce que les marques font, plutôt que ce qu’elles vendent : un savoir-faire, un geste, une transmission, avec l’exigence du documentaire d’auteur.'],
+      ['Quelle différence entre documentaire-portrait et mécénat éditorial ?', 'Dans le documentaire-portrait, la marque est le sujet : elle ouvre ses ateliers, ses équipes et ses projets, et le regard reste documentaire. Dans le mécénat éditorial, la marque accompagne une série documentaire indépendante sur un sujet proche de ses valeurs, sans en être le sujet.'],
+      ['La marque garde-t-elle la main sur le film ?', 'Elle a un droit de regard factuel : elle vérifie l’exactitude, pas le propos. Le studio garde l’angle, ce qui donne sa crédibilité au film. Les sujets sensibles sont fixés ensemble dès le départ.'],
+      ['Comment se déroule un projet ?', 'En quatre temps : un échange découverte pour identifier le signal et choisir la voie, une note d’intention (angle, personnages, format, calendrier, budget), des repérages et un pilote de quelques minutes, puis le tournage au long cours et la diffusion.'],
+      ['Qui est derrière Andaman Signal ?', 'Jean-Paul Brunier et Jonas Obadia pour BrunierObadia, et Philippe de Bourbon pour Andaman Films, société de production fondée en 2020 qui a produit Le Gang d’Auber (CANAL+), Jules (Planète+) et Blue Carbon (CNN Films, NDR, CANAL+).'],
+    ],
+    en: [
+      ['What is Andaman Signal?', 'A documentary studio for brands, founded by BrunierObadia and the production company Andaman Films. It films what brands do rather than what they sell: a craft, a gesture, a transmission, with the rigour of auteur documentary.'],
+      ['What is the difference between a documentary portrait and editorial patronage?', 'In a documentary portrait, the brand is the subject: it opens its workshops, teams and projects, and the eye stays documentary. In editorial patronage, the brand supports an independent documentary series on a theme close to its values, without being its subject.'],
+      ['Does the brand control the film?', 'It has factual review rights: it checks accuracy, not the point of view. The studio keeps the angle, which is what makes the film credible. Sensitive topics are agreed together from the start.'],
+      ['How does a project work?', 'In four stages: a discovery meeting to identify the signal and choose the path, a statement of intent (angle, characters, format, schedule, budget), scouting and a pilot of a few minutes, then long-form shooting and release.'],
+      ['Who is behind Andaman Signal?', 'Jean-Paul Brunier and Jonas Obadia for BrunierObadia, and Philippe de Bourbon for Andaman Films, a production company founded in 2020 that produced Le Gang d’Auber (CANAL+), Jules (Planète+) and Blue Carbon (CNN Films, NDR, CANAL+).'],
+    ],
+  },
 };

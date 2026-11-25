@@ -2,9 +2,10 @@
 import { coverAlt } from '../../lib/projectAlt.js';
 import { offerFaq } from '../../data/offerFaq.js';
 // boule de chaque offre dans le bandeau (même couleur que sur l'accueil)
-const ORBS = { creation: '/brand/sphere-rouge.svg', 'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp' };
+const ORBS = { creation: '/brand/sphere-rouge.svg', 'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp', 'andaman-signal': '/brand/sphere-rose-560.webp' };
 import Base from '../../layouts/Base.astro';
 import OfferAI from '../../components/OfferAI.astro';
+import OfferAndaman from '../../components/OfferAndaman.astro';
 import OfferCreation from '../../components/OfferCreation.astro';
 import { offers, projects, SITE } from '../../data/site.js';
 import { offerDetails } from '../../data/offerDetails.js';
@@ -22,7 +23,8 @@ const isAI = offer.slug === 'la-marque-dans-les-ia';
 const other = offers.find((o) => o.slug !== offer.slug);
 // Création a aussi sa propre mise en page, qui inclut sa sélection de réalisations
 const isCreation = offer.slug === 'creation';
-const relatedProjects = (isAI || isCreation ? [] : offer.caseSlugs || [])
+const isAndaman = offer.slug === 'andaman-signal';
+const relatedProjects = (isAI || isCreation || isAndaman ? [] : offer.caseSlugs || [])
   .map((s: string) => projects.find((p) => p.slug === s))
   .filter(Boolean)
   .slice(0, 4);
@@ -34,6 +36,12 @@ const SEO = {
     title: 'Agence de branding et direction artistique, Paris',
     desc: "Agence de branding à Paris : création de marque, identité visuelle, logo, refonte, direction artistique. Par Jean-Paul Brunier (ex-Leo Burnett) et Jonas Obadia.",
     type: 'Branding, identité visuelle et direction artistique',
+  },
+  'andaman-signal': {
+    lead: "Plus qu'une histoire, des signaux. Andaman Signal, l'offre commune de BrunierObadia (Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, et Jonas Obadia) et d'Andaman Films (Philippe de Bourbon) : un studio de documentaires pour les marques qui veulent montrer ce qu'elles font, plutôt que ce qu'elles vendent.",
+    title: 'Andaman Signal : documentaires de marque, avec Andaman Films',
+    desc: "Studio de documentaires pour les marques : documentaire-portrait ou mécénat éditorial, avec l'exigence du documentaire d'auteur. Par BrunierObadia et Andaman Films (CANAL+, Planète+, CNN Films).",
+    type: 'Documentaire de marque et mécénat éditorial',
   },
   'la-marque-dans-les-ia': {
     lead: "Ne soyez pas seulement trouvé par l'IA. Soyez recommandé. AI Endorsement, l'offre de BrunierObadia menée par Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, mesure ce que ChatGPT, Gemini et Perplexity disent de votre marque et la fait passer de la mention à la recommandation, avec des preuves.",
@@ -87,7 +95,7 @@ const service = {
         </div>
       </div>
 
-      {isAI ? <OfferAI lang={lang} /> : isCreation ? <OfferCreation lang={lang} /> : (
+      {isAI ? <OfferAI lang={lang} /> : isCreation ? <OfferCreation lang={lang} /> : isAndaman ? <OfferAndaman lang={lang} /> : (
         <>
         <!-- Périmètre d'intervention & Livrables -->
         {offer.fr.deliverables && offer.fr.deliverables.length > 0 && (
@@ -187,10 +195,10 @@ const service = {
     <div class="wrap">
       <p class="offer-pair-k">L'offre complémentaire</p>
       <a class="offer-pair-card" href={localizePath(`/offres/${other.slug}`, lang)}>
-        <img src={isAI ? '/brand/sphere-rouge-jour.webp' : '/brand/sphere-corail-jour.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />
+        <img src={other.slug === 'creation' ? '/brand/sphere-rouge-jour.webp' : '/brand/sphere-corail-jour.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />
         <span class="offer-pair-txt">
           <b>{other.fr.title}</b>
-          <span>{isAI
+          <span>{isAndaman ? 'Un documentaire porte loin quand la marque est déjà claire et singulière. La création et la direction artistique en posent les bases : identité, campagnes, édition, par les mêmes associés.' : other.slug === 'creation'
             ? 'Pour être recommandée par les IA, une marque doit d’abord être claire, singulière et cohérente. La création et la direction artistique en posent les bases : identité, campagnes, édition. Les mêmes associés portent les deux offres.'
             : 'Une marque bien dessinée doit aussi être bien citée. AI Endorsement prolonge ce travail : ChatGPT, Gemini et Perplexity connaissent votre marque et la recommandent. Les mêmes associés portent les deux offres.'}</span>
         </span>
