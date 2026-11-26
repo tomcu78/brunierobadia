@@ -42,6 +42,7 @@ const T = {
       { tag: 'Voie 2', name: 'Le mécénat éditorial', text: 'La marque s’associe à une série documentaire indépendante, sur un territoire de sens qui lui est proche, sans en être le sujet. Elle prend position avant les autres, et le temps long joue pour elle.' },
     ],
     waysNote: 'Partir du réel pour arriver à la marque, jamais l’inverse.',
+    seriesNote: 'En cours : « La Route des Thés et autres merveilles » (15 × 26’), série d’Alfred de Montesquiou dont Andaman Signal cherche les partenaires.',
     rulesKicker: 'Nos principes',
     rulesTitle: 'Un objet documentaire, jamais un habillage publicitaire.',
     rules: [
@@ -105,6 +106,7 @@ const T = {
       { tag: 'Path 2', name: 'Editorial patronage', text: 'The brand supports an independent documentary series on a theme close to its values, without being its subject. It takes a stand before others, and time works in its favour.' },
     ],
     waysNote: 'Start from reality to reach the brand, never the other way round.',
+    seriesNote: 'In progress: “La Route des Thés et autres merveilles” (15 × 26’), a series by Alfred de Montesquiou for which Andaman Signal is finding partners.',
     rulesKicker: 'Our principles',
     rulesTitle: 'A documentary work, never an advertising veneer.',
     rules: [
@@ -166,25 +168,6 @@ const pad = (i) => String(i + 1).padStart(2, '0');
     </ol>
   </section>
 
-  <!-- 2. Trois angles : trois boules roses qui grandissent -->
-  <section class="oai-ladder oas-angles" data-oai-reveal>
-    <p class="oai-kicker">{T.anglesKicker}</p>
-    <h2 class="oai-title">{T.anglesTitle}</h2>
-    <ol>
-      {T.angles.map((s, i) => (
-        <li style={`--i:${i}`}>
-          <div class="oai-stage" aria-hidden="true">
-            <span class="oai-shadow"></span>
-            <span class="oai-orb"><img src={ORB} srcset={`${ORB.replace('.webp', '-128.webp')} 128w, ${ORB.replace('.webp', '-256.webp')} 256w, ${ORB} 480w`} sizes="128px" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
-          </div>
-          <span class="oai-num">{pad(i)}</span>
-          <h3>{s.name}</h3>
-          <p>{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
   <!-- 3. Le manifeste, sur bande bordeaux -->
   <section class="oai-stat" data-oai-reveal>
     <img class="oai-stat-orb" src="/brand/sphere-rose-560.webp" alt="" width="560" height="560" loading="lazy" aria-hidden="true" />
@@ -209,65 +192,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
         </li>
       ))}
     </ol>
-    <p class="oas-note">{T.waysNote}</p>
-  </section>
-
-  <!-- 5. Nos principes -->
-  <section class="oai-tools" data-oai-reveal>
-    <div class="oai-tools-head">
-      <div>
-        <p class="oai-kicker">{T.rulesKicker}</p>
-        <h2 class="oai-title">{T.rulesTitle}</h2>
-      </div>
-    </div>
-    <ol class="oas-two">
-      {T.rules.map((t, i) => (
-        <li style={`--i:${i}`}>
-          <span class="oai-num">{pad(i)}</span>
-          <h3>{t.name}</h3>
-          <p>{t.text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <!-- 6. Pour qui, et la série en cours -->
-  <section class="oai-tools oas-for" data-oai-reveal>
-    <div class="oai-tools-head">
-      <div>
-        <p class="oai-kicker">{T.forKicker}</p>
-        <h2 class="oai-title">{T.forTitle}</h2>
-      </div>
-      <p class="oai-text">{T.forText}</p>
-    </div>
-    <ul class="oas-sectors">{T.sectors.map((s) => <li>{s}</li>)}</ul>
-    <div class="oas-series">
-      <p class="oai-kicker">{T.seriesK}</p>
-      <h3>{T.seriesName}</h3>
-      <p class="oas-series-meta">{T.seriesMeta}</p>
-      <p>{T.seriesText}</p>
-    </div>
-  </section>
-
-  <!-- 7. Qui sommes-nous -->
-  <section class="oai-tools oas-who" data-oai-reveal>
-    <p class="oai-kicker">{T.whoKicker}</p>
-    <blockquote class="oas-quote">
-      <p>{T.quote}</p>
-      <cite>{T.quoteBy}</cite>
-    </blockquote>
-    <ol class="oas-two">
-      {T.who.map((m, i) => (
-        <li style={`--i:${i}`}>
-          <span class="oai-num">{m.people}</span>
-          <h3>{m.name}</h3>
-          <p>{m.text}</p>
-        </li>
-      ))}
-    </ol>
-    <div class="oai-team">
-      <a class="oai-more" href={localizePath('/studios', lang)}>{T.more}<i class="arw arw--right" aria-hidden="true"></i></a>
-    </div>
+    <p class="oas-note">{T.waysNote} {T.seriesNote}</p>
   </section>
 
   <!-- 8. Comment nous travaillons -->
