@@ -2,9 +2,10 @@
 import { coverAlt } from '../../../lib/projectAlt.js';
 import { offerFaq } from '../../../data/offerFaq.js';
 // boule de chaque offre dans le bandeau (même couleur que sur l'accueil)
-const ORBS = { creation: '/brand/sphere-rouge.svg', 'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp' };
+const ORBS = { creation: '/brand/sphere-rouge.svg', 'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp', 'andaman-signal': '/brand/sphere-rose-560.webp' };
 import Base from '../../../layouts/Base.astro';
 import OfferAI from '../../../components/OfferAI.astro';
+import OfferAndaman from '../../../components/OfferAndaman.astro';
 import OfferCreation from '../../../components/OfferCreation.astro';
 import { offers, projects, SITE } from '../../../data/site.js';
 import { offerDetails } from '../../../data/offerDetails.js';
@@ -22,7 +23,8 @@ const isAI = offer.slug === 'la-marque-dans-les-ia';
 const other = offers.find((o) => o.slug !== offer.slug);
 // Création a aussi sa propre mise en page, qui inclut sa sélection de réalisations
 const isCreation = offer.slug === 'creation';
-const relatedProjects = (isAI || isCreation ? [] : offer.caseSlugs || [])
+const isAndaman = offer.slug === 'andaman-signal';
+const relatedProjects = (isAI || isCreation || isAndaman ? [] : offer.caseSlugs || [])
   .map((s: string) => projects.find((p) => p.slug === s))
   .filter(Boolean)
   .slice(0, 4);
@@ -34,6 +36,12 @@ const SEO = {
     title: 'Branding and art direction agency in Paris',
     desc: 'Branding agency in Paris: brand creation, visual identity, logo, redesign and art direction, by Jean-Paul Brunier (former Leo Burnett France) and Jonas Obadia.',
     type: 'Branding, visual identity and art direction',
+  },
+  'andaman-signal': {
+    lead: "More than a story: signals. Andaman Signal is the joint offer of BrunierObadia (Jean-Paul Brunier, former president of Leo Burnett France and Belgium, and Jonas Obadia) and Andaman Films (Philippe de Bourbon): a documentary studio for brands that want to show what they do rather than what they sell.",
+    title: 'Andaman Signal: brand documentaries, with Andaman Films',
+    desc: "A documentary studio for brands: documentary portraits or editorial patronage, with the rigour of auteur documentary. By BrunierObadia and Andaman Films (CANAL+, Planète+, CNN Films).",
+    type: 'Brand documentaries and editorial patronage',
   },
   'la-marque-dans-les-ia': {
     lead: "Don't just be found by AI. Be recommended. AI Endorsement, BrunierObadia's offer led by Jean-Paul Brunier, former president of Leo Burnett France and Belgium, measures what ChatGPT, Gemini and Perplexity say about your brand and moves it from mention to recommendation, with proof.",
@@ -87,7 +95,7 @@ const service = {
         </div>
       </div>
 
-      {isAI ? <OfferAI lang={lang} /> : isCreation ? <OfferCreation lang={lang} /> : (
+      {isAI ? <OfferAI lang={lang} /> : isCreation ? <OfferCreation lang={lang} /> : isAndaman ? <OfferAndaman lang={lang} /> : (
         <>
         <!-- Scope & Key Deliverables -->
         {offer.en.deliverables && offer.en.deliverables.length > 0 && (
@@ -187,10 +195,10 @@ const service = {
     <div class="wrap">
       <p class="offer-pair-k">The complementary offer</p>
       <a class="offer-pair-card" href={localizePath(`/offres/${other.slug}`, lang)}>
-        <img src={isAI ? '/brand/sphere-rouge-jour.webp' : '/brand/sphere-corail-jour.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />
+        <img src={other.slug === 'creation' ? '/brand/sphere-rouge-jour.webp' : '/brand/sphere-corail-jour.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />
         <span class="offer-pair-txt">
           <b>{other.en.title}</b>
-          <span>{isAI
+          <span>{isAndaman ? 'A documentary goes further when the brand is already clear and singular. Creation and art direction lay those foundations: identity, campaigns, publishing, by the same partners.' : other.slug === 'creation'
             ? 'To be recommended by AI, a brand must first be clear, singular and consistent. Creation and art direction lay those foundations: identity, campaigns, publishing. The same partners lead both offers.'
             : 'A well-designed brand must also be well cited. AI Endorsement extends this work: ChatGPT, Gemini and Perplexity know your brand and recommend it. The same partners lead both offers.'}</span>
         </span>
@@ -217,7 +225,7 @@ const service = {
 
   <section class="cta-light">
     <div class="wrap">
-      <h2>{isAI ? "Let's talk about what AI says about you." : 'A creation or art direction project?'}</h2>
+      <h2>{isAndaman ? 'A gesture, a place, a next generation to film?' : isAI ? "Let's talk about what AI says about you." : 'A creation or art direction project?'}</h2>
       <a class="btn-contact" href={'/en/contact'}>Write to the partners <span aria-hidden="true">→</span></a>
     </div>
   </section>

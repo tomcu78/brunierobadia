@@ -162,6 +162,42 @@ export const offers = [
       'balenciaga-global-retail-meeting-2023'
     ]
   },
+  {
+    slug: 'andaman-signal',
+    code: 'DISCIPLINE // 03',
+    accent: '#fe0073',
+    fr: {
+      title: 'Andaman Signal',
+      text: 'Plus qu’une histoire, des signaux. Un studio de documentaires pour les marques qui veulent montrer ce qu’elles font, plutôt que ce qu’elles vendent, avec Andaman Films.',
+      scope: 'Le documentaire de marque, avec Andaman Films',
+      lead: 'Jean-Paul Brunier · Jonas Obadia · Philippe de Bourbon',
+      deliverables: [
+        'Documentaire-portrait : un film ou une série tournés dans la maison',
+        'Mécénat éditorial : la marque accompagne une série documentaire indépendante',
+        'Note d’intention : angle, personnages, format, calendrier et budget',
+        'Repérages et pilote de quelques minutes pour valider le ton',
+        'Tournage au long cours, diffusion en chaîne ou plateforme, projections et formats courts',
+      ],
+      steps: ['01. Échange découverte', '02. Note d’intention', '03. Repérages et pilote', '04. Tournage et diffusion'],
+      standard: 'Un objet documentaire, jamais un habillage publicitaire',
+    },
+    en: {
+      title: 'Andaman Signal',
+      text: 'More than a story: signals. A documentary studio for brands that want to show what they do rather than what they sell, with Andaman Films.',
+      scope: 'Brand documentaries, with Andaman Films',
+      lead: 'Jean-Paul Brunier · Jonas Obadia · Philippe de Bourbon',
+      deliverables: [
+        'Documentary portrait: a film or a series shot inside the house',
+        'Editorial patronage: the brand supports an independent documentary series',
+        'Statement of intent: angle, characters, format, schedule and budget',
+        'Scouting and a short pilot to set the tone',
+        'Long-form shooting, broadcast or streaming, screenings and short formats',
+      ],
+      steps: ['01. Discovery', '02. Statement of intent', '03. Scouting and pilot', '04. Shooting and release'],
+      standard: 'A documentary work, never an advertising veneer',
+    },
+    caseSlugs: []
+  },
 ];
 
 export const ui = {

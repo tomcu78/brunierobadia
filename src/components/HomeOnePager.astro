@@ -36,7 +36,7 @@ const T = fr
       cta2: 'Explorer le portfolio',
       projects: 'Nos projets',
       clients: 'Marques & Maisons accompagnées',
-      offers: 'Deux offres complémentaires',
+      offers: 'Trois offres complémentaires',
       kicker: "L'agence",
       studios: 'Les Studios',
       meet: "Rencontrer l'équipe",
@@ -51,7 +51,7 @@ const T = fr
       cta2: 'Explore portfolio',
       projects: 'Our projects',
       clients: 'Selected Clients & Houses',
-      offers: 'Two complementary offers',
+      offers: 'Three complementary offers',
       kicker: 'The agency',
       studios: 'The Studios',
       meet: 'Meet the team',
@@ -75,12 +75,15 @@ const slots = [
   { x: 600, y: 2160, w: 495, h: 278, bg: '#B9B2B2' },          // Aston Martin
 ];
 // projets du collage : les huit de la maquette, puis trois grandes marques
-const PICK = [...projects.slice(0, 8), ...['societe-generale-ensemble-tout-se-joue', 'peugeot-futureship', 'aston-martin-db4-60-ans'].map((slug) => projects.find((p) => p.slug === slug))].filter(Boolean);
+// projet de chaque emplacement de la maquette (emplacements 0 à 7), choisi pour l'ordre de lecture demandé :
+// Nissan, Jeep, Hermès, Al Thani, Museum, Archistorm, Balenciaga, MAD Paris (titre court d'Archistorm dans l'emplacement serré)
+const SLOT_SLUGS = ['nissan-x-trail-escapes', 'museum-of-natural-history-london-life-s-journey', 'archistorm-refonte-mise-en-page-magazine', 'jeep-animaux', 'balenciaga-global-retail-meeting-2023', 'al-thani-collection-comment-saisir-une-passion-eclectique', 'hermes-maison-hermes-les-podiums', 'mad-paris-metal-design'];
+const PICK = [...SLOT_SLUGS, 'societe-generale-ensemble-tout-se-joue', 'peugeot-futureship', 'aston-martin-db4-60-ans'].map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
 // Collage « Nos projets » (ordinateur) : la composition horizontale du Figma est gardée (chaque carte à sa place,
 // à gauche, au centre ou à droite, avec sa taille d'origine agrandie de 15 % autour de son centre), mais chaque
 // projet a sa propre marche (dans l'ordre de lecture de la maquette) : les centres des cartes sont espacés
 // régulièrement, un seul projet passe au centre à la fois, et chacun y reste le même temps, le temps de lire son nom.
-const STEP = 300, GROW = 1;                                    // images à la taille de la maquette, marches serrées : rendu proche du Figma
+const STEP = 360, GROW = 1;                                    // images à la taille de la maquette, marches serrées : rendu proche du Figma
 const JITTER = [0, 8, -7, 8, 20, 8, -7, 4, -6, 8, -4];             // léger décalage ; MAD Paris (5e) plus d'espace avant lui : son nom restait trop peu de temps              // très léger décalage : l'esprit collage, sans déséquilibrer le rythme
 const order0 = slots.map((s, i) => i).sort((a, b) => slots[a].y - slots[b].y || slots[a].x - slots[b].x);
 const collage0 = slots.map((s, i) => {
@@ -101,16 +104,20 @@ const placed = [];                                            // noms déjà pla
 const capOf = {};
 [...collage0].sort((a, b) => a.k - b.k).forEach((s) => {
   const i = collage0.indexOf(s);
+  // tailles réelles des noms (mesurées) : sous la carte, le nom prend la largeur de la carte (430 au minimum) ;
+  // à côté, 300 de large ; un nom long (ALTHANI COLLECTION, MUSEUM OF…) passe sur plus de lignes
+  const capH = (s.p?.client || '').length > 12 ? 165 : 125;
+  const BW = Math.max(s.w, 430);
   const cands = {
-    right: [s.x + s.w + 28, s.y + s.h - CAP_H, CAP_W, CAP_H],
-    left: [s.x - 28 - CAP_W, s.y + s.h - CAP_H, CAP_W, CAP_H],
-    'right-top': [s.x + s.w + 28, s.y, CAP_W, CAP_H],
-    'left-top': [s.x - 28 - CAP_W, s.y, CAP_W, CAP_H],
-    'right-mid': [s.x + s.w + 28, s.y + s.h / 2 - CAP_H / 2, CAP_W, CAP_H],
-    'left-mid': [s.x - 28 - CAP_W, s.y + s.h / 2 - CAP_H / 2, CAP_W, CAP_H],
-    below: [s.x, s.y + s.h + 20, CAP_W + 60, CAP_H],
-    'below-r': [s.x + s.w - CAP_W - 60, s.y + s.h + 20, CAP_W + 60, CAP_H],
-    above: [s.x, s.y - CAP_H - 20, CAP_W + 60, CAP_H],
+    right: [s.x + s.w + 28, s.y + s.h - capH, CAP_W, capH],
+    left: [s.x - 28 - CAP_W, s.y + s.h - capH, CAP_W, capH],
+    'right-top': [s.x + s.w + 28, s.y, CAP_W, capH],
+    'left-top': [s.x - 28 - CAP_W, s.y, CAP_W, capH],
+    'right-mid': [s.x + s.w + 28, s.y + s.h - capH, CAP_W, capH],   // affiché comme « right » (aligné en bas)
+    'left-mid': [s.x - 28 - CAP_W, s.y + s.h - capH, CAP_W, capH],
+    below: [s.x, s.y + s.h + 26, BW, capH],
+    'below-r': [s.x + s.w - BW, s.y + s.h + 26, BW, capH],
+    above: [s.x, s.y - capH - 26, BW, capH],
   };
   const isLast = s.k === collage0.length - 1;                   // à droite du dernier : la sphère
   const tall = s.h > 440;                                       // carte haute : le nom à mi-hauteur, à côté (dessous, il sortirait de l'écran)
@@ -192,16 +199,20 @@ const rows = [0, 1, 2].map((r) => mix(marquee.filter((_, i) => i % 3 === r)));
 
 const stats = about.stats.slice(0, 3);
 const HOME_OFFER_TEXT = {
+  'andaman-signal': {
+    fr: { title: 'Andaman Signal', text: 'Plus qu’une histoire, des signaux. Des documentaires pour les marques qui veulent montrer ce qu’elles font, plutôt que ce qu’elles vendent, avec Andaman Films.' },
+    en: { title: 'Andaman Signal', text: 'More than a story: signals. Documentaries for brands that want to show what they do rather than what they sell, with Andaman Films.' },
+  },
   'la-marque-dans-les-ia': {
     fr: { title: 'BrunierObadia AI Endorsement', text: "Ne soyez pas seulement trouvé par l'IA. Soyez recommandé. Nous mesurons ce que les IA disent de votre marque et nous la faisons passer de la mention à la recommandation, avec des preuves, pour des résultats." },
     en: { title: 'BrunierObadia AI Endorsement', text: "Don't just be found by AI. Be recommended. We measure what AI assistants say about your brand and move it from mention to recommendation, with proof, for results." },
   },
 };
-// section offres dessinée comme le logo (trois points) : Création en haut à gauche (boule rouge), AI Endorsement en bas
-// à droite (boule corail), et en bas à gauche la boule rose, qui ouvre la prise de contact.
+// section offres : trois colonnes égales, Création (boule rouge), Andaman Signal (boule rose), AI Endorsement (boule corail)
 const offerRow = (o) => ({ href: L(`/offres/${o.slug}`), title: HOME_OFFER_TEXT[o.slug]?.[lang]?.title || o[lang].title, text: HOME_OFFER_TEXT[o.slug]?.[lang]?.text || o[lang].text });
 const HOME_ROWS = [
   { ...offerRow(offers.find((o) => o.slug === 'creation')), pos: 'l' },
+  { ...offerRow(offers.find((o) => o.slug === 'andaman-signal')), pos: 'c' },
   { ...offerRow(offers.find((o) => o.slug === 'la-marque-dans-les-ia')), pos: 'r' },
 ];
 ---
@@ -1285,9 +1296,9 @@ const HOME_ROWS = [
   .op-offer-list { list-style: none; margin: calc(70.4 * var(--u)) 0 0 calc(190.9 * var(--u)); padding: 0; width: calc(1109.6 * var(--u)); }
   .op-offer-list li + li { margin-top: calc(34.4 * var(--u)); }
 
-  /* offres en forme de logo : deux colonnes, Création en haut à gauche, contact en bas à gauche, AI Endorsement en bas à droite */
+  /* offres : trois colonnes égales (Création, Andaman Signal, AI Endorsement) */
   @media (min-width: 821px) {
-    .op-offer-list--logo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(120 * var(--u)); align-items: stretch; }
+    .op-offer-list--logo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(150 * var(--u)); align-items: stretch; width: calc(1180 * var(--u)); margin-left: calc(130 * var(--u)); }
     .op-offer-list--logo li + li { margin-top: 0; }
     .op-offer-list--logo .op-offer { height: 100%; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: calc(24 * var(--u)); row-gap: calc(14 * var(--u)); min-height: 0; padding-bottom: calc(26 * var(--u)); }
     .op-offer-list--logo .op-offer h3 { grid-column: 1; grid-row: 1; }

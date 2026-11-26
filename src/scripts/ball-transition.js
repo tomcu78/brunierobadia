@@ -9,6 +9,7 @@
 const ORBS = {
   creation: '/brand/sphere-rouge.svg',
   'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp',
+  'andaman-signal': '/brand/sphere-rose-560.webp',
 };
 const KEY = 'bo-ball-from';
 const DUR = 1150;
@@ -21,9 +22,11 @@ let flight = null;                                              // { slug, from:
 
 // position de la boule posée sur sa ligne d'offre (même calcul que l'animation des boules)
 function ballOf(link) {
-  const r = (link.querySelector('h3') || link).getBoundingClientRect();
-  const d = clamp(r.height * 2.6, 64, 96);
-  return { x: r.left - 26 - d / 2, y: r.top + r.height / 2, d };
+  const h3 = link.querySelector('h3') || link;
+  const r = h3.getBoundingClientRect();
+  const lh = parseFloat(getComputedStyle(h3).fontSize) * 1.1;        // une ligne de titre : même taille pour toutes les boules
+  const d = clamp(lh * 2.6, 64, 96);
+  return { x: r.left - 26 - d / 2, y: r.top + lh / 2, d };
 }
 
 addEventListener('click', (e) => {
