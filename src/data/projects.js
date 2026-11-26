@@ -1,101 +1,79 @@
 // Projets BrunierObadia complets extraits en direct de la base Airtable du studio (27 projets, carrousels multi-images)
 export const projects = [
   {
-    "slug": "nissan-x-trail-escapes",
-    "client": "Nissan",
-    "name_fr": "X-trail escapes",
-    "name_en": "X-trail escapes",
-    "sector_fr": "X-trail escapes",
-    "sector_en": "X-trail escapes",
+    "slug": "balenciaga-global-retail-meeting-2023",
+    "client": "Balenciaga",
+    "name_fr": "Global Retail Meeting 2023",
+    "name_en": "Global Retail Meeting 2023",
+    "sector_fr": "identité visuelle",
+    "sector_en": "visual identity",
     "client_type_fr": "Client",
     "client_type_en": "Client",
-    "desc_fr": "Comment créer une identité singulière pour présenter le  nouveau 4x4 Nissan X-Trail et se différencier des clichés du 4X4",
-    "desc_en": "A singular Identity to introduce the new 4×4 Nissan X-Trail",
-    "long_fr": "Comment célébrer à la fois les rêves d'aventure et un haut contenu technologique.",
-    "long_en": "Celebrating both escape dreams and a high technological content",
+    "desc_fr": "Comment vendre une nouvelle collection à celles et ceux qui vont la vendre?",
+    "desc_en": "Visual identity for Balenciaga's key event in Paris",
+    "long_fr": " Cette identité visuelle symbolise la convergence, la réunion, le spectacle et le mouvement.",
+    "long_en": "The visual identity embodies the convergence, the meeting, the show and the movement.",
     "tags_fr": [
-      "X-trail escapes",
-      "identité"
+      "identité visuelle"
     ],
     "tags_en": [
-      "X-trail escapes",
-      "identity"
+      "visual identity"
     ],
-    "image": "/projets/nissan-x-trail-escapes.webp",
+    "image": "/projets/balenciaga-global-retail-meeting-2023.webp",
     "gallery": [
-      "/projets/nissan-x-trail-escapes-2.webp",
-      "/projets/nissan-x-trail-escapes-3.webp",
-      "/projets/nissan-x-trail-escapes-4.webp",
-      "/projets/nissan-x-trail-escapes-5.webp",
-      "/projets/nissan-x-trail-escapes-6.webp",
-      "/projets/nissan-x-trail-escapes-7.webp"
+      "/projets/balenciaga-global-retail-meeting-2023-2.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-3.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-4.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-5.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-6.webp"
     ],
     "allImages": [
-      "/projets/nissan-x-trail-escapes.webp",
-      "/projets/nissan-x-trail-escapes-2.webp",
-      "/projets/nissan-x-trail-escapes-3.webp",
-      "/projets/nissan-x-trail-escapes-4.webp",
-      "/projets/nissan-x-trail-escapes-5.webp",
-      "/projets/nissan-x-trail-escapes-6.webp",
-      "/projets/nissan-x-trail-escapes-7.webp"
+      "/projets/balenciaga-global-retail-meeting-2023.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-2.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-3.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-4.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-5.webp",
+      "/projets/balenciaga-global-retail-meeting-2023-6.webp"
     ],
     "order": 1
   },
   {
-    "slug": "jeep-animaux",
-    "client": "JEEP",
-    "name_fr": "JEEP ANIMAUX",
-    "name_en": "JEEP ANIMALS",
-    "sector_fr": "direction artistique",
-    "sector_en": "art direction",
+    "slug": "mad-paris-metal-design",
+    "client": "MAD PARIS",
+    "name_fr": "METAL DESIGN",
+    "name_en": "METAL DESIGN",
+    "sector_fr": "édition",
+    "sector_en": "layout",
     "client_type_fr": "Client",
     "client_type_en": "Client",
-    "desc_fr": "Comment Jeep veut nous inviter à la découverte et l'observation de la nature?",
-    "desc_en": "JEEP, SEE WHATEVER YOU WANT TO SEE",
-    "long_fr": "Jeep évoque l'aventure, la découverte et l'aventure et la découverte c'est dans nos propres yeux qu'elle prend corps. Une invitation à la liberté.",
-    "long_en": "Jeep is about adventure, discovery and this discovery and adventure exist through our eyes. An invitation to freedom.",
-    "tags_fr": [],
-    "tags_en": [],
-    "image": "/projets/jeep-jeep-animaux.webp",
-    "video": "/projets/jeep-jeep-animaux.webm",
+    "desc_fr": "Comment mettre en valeur la collection de mobiliers de métal du Musée des Arts Décoratifs",
+    "desc_en": "A book about the metal furniture collection at the Musée des Arts Décoratifs of Paris",
+    "long_fr": "Mise en page et illustrations / photos pour ce livre présentant les collections de mobilier métallique du MAD PARIS.",
+    "long_en": "Layout, photography and illustrations for this book presenting MAD PARIS's collections of metal furniture. ",
+    "tags_fr": [
+      "édition"
+    ],
+    "tags_en": [
+      "layout"
+    ],
+    "image": "/projets/mad-paris-metal-design.webp",
+    "video": "/projets/mad-paris-metal-design.webm",
     "gallery": [
-      "/projets/jeep-jeep-animaux-2.webp",
-      "/projets/jeep-jeep-animaux-3.webp",
-      "/projets/jeep-jeep-animaux-4.webp",
-      "/projets/jeep-jeep-animaux-5.webp",
-      "/projets/jeep-jeep-animaux-6.webp"
+      "/projets/mad-paris-metal-design-2.webp",
+      "/projets/mad-paris-metal-design-3.webp",
+      "/projets/mad-paris-metal-design-4.webp",
+      "/projets/mad-paris-metal-design-5.webp",
+      "/projets/mad-paris-metal-design-6.webp"
     ],
     "allImages": [
-      "/projets/jeep-jeep-animaux.webp",
-      "/projets/jeep-jeep-animaux-2.webp",
-      "/projets/jeep-jeep-animaux-3.webp",
-      "/projets/jeep-jeep-animaux-4.webp",
-      "/projets/jeep-jeep-animaux-5.webp",
-      "/projets/jeep-jeep-animaux-6.webp"
+      "/projets/mad-paris-metal-design.webp",
+      "/projets/mad-paris-metal-design-2.webp",
+      "/projets/mad-paris-metal-design-3.webp",
+      "/projets/mad-paris-metal-design-4.webp",
+      "/projets/mad-paris-metal-design-5.webp",
+      "/projets/mad-paris-metal-design-6.webp"
     ],
     "order": 2
-  },
-  {
-    "slug": "le-trefle-emma",
-    "client": "LE TREFLE",
-    "name_fr": "EMMA",
-    "name_en": "EMMA",
-    "sector_fr": "direction artistique",
-    "sector_en": "art direction",
-    "client_type_fr": "Client",
-    "client_type_en": "Client",
-    "desc_fr": "Comment faire ré-émerger une marque et booster les ventes  dans une catégorie qui n'intéresse personne?",
-    "desc_en": "Revive a brand in the most banalized category",
-    "long_fr": "Il n'y a pas plus banal que le papier toilette. Résultat: les consommateurs choisissent de plus en plus les marques distributeurs. Mais une marque peut ré-émerger de façon spectaculaire en suscitant un débat de société et....battre des records de part de marché.",
-    "long_en": "People cannot care less about toilet paper. As a result they are more and more buying distributor brands. But a brand can change the course of history by promoting a society debate. Record market shares gains followed.",
-    "tags_fr": [],
-    "tags_en": [],
-    "image": "/projets/le-trefle-emma.webp",
-    "gallery": [],
-    "allImages": [
-      "/projets/le-trefle-emma.webp"
-    ],
-    "order": 3
   },
   {
     "slug": "hermes-maison-hermes-les-podiums",
@@ -136,7 +114,7 @@ export const projects = [
       "/projets/hermes-maison-hermes-les-podiums-9.webp",
       "/projets/hermes-maison-hermes-les-podiums-10.webp"
     ],
-    "order": 4
+    "order": 3
   },
   {
     "slug": "al-thani-collection-comment-saisir-une-passion-eclectique",
@@ -175,7 +153,82 @@ export const projects = [
       "/projets/al-thani-collection-comment-saisir-une-passion-eclectique-5.webp",
       "/projets/al-thani-collection-comment-saisir-une-passion-eclectique-6.webp"
     ],
+    "order": 4
+  },
+  {
+    "slug": "jeep-animaux",
+    "client": "JEEP",
+    "name_fr": "JEEP ANIMAUX",
+    "name_en": "JEEP ANIMALS",
+    "sector_fr": "direction artistique",
+    "sector_en": "art direction",
+    "client_type_fr": "Client",
+    "client_type_en": "Client",
+    "desc_fr": "Comment Jeep veut nous inviter à la découverte et l'observation de la nature?",
+    "desc_en": "JEEP, SEE WHATEVER YOU WANT TO SEE",
+    "long_fr": "Jeep évoque l'aventure, la découverte et l'aventure et la découverte c'est dans nos propres yeux qu'elle prend corps. Une invitation à la liberté.",
+    "long_en": "Jeep is about adventure, discovery and this discovery and adventure exist through our eyes. An invitation to freedom.",
+    "tags_fr": [],
+    "tags_en": [],
+    "image": "/projets/jeep-jeep-animaux.webp",
+    "video": "/projets/jeep-jeep-animaux.webm",
+    "gallery": [
+      "/projets/jeep-jeep-animaux-2.webp",
+      "/projets/jeep-jeep-animaux-3.webp",
+      "/projets/jeep-jeep-animaux-4.webp",
+      "/projets/jeep-jeep-animaux-5.webp",
+      "/projets/jeep-jeep-animaux-6.webp"
+    ],
+    "allImages": [
+      "/projets/jeep-jeep-animaux.webp",
+      "/projets/jeep-jeep-animaux-2.webp",
+      "/projets/jeep-jeep-animaux-3.webp",
+      "/projets/jeep-jeep-animaux-4.webp",
+      "/projets/jeep-jeep-animaux-5.webp",
+      "/projets/jeep-jeep-animaux-6.webp"
+    ],
     "order": 5
+  },
+  {
+    "slug": "nissan-x-trail-escapes",
+    "client": "Nissan",
+    "name_fr": "X-trail escapes",
+    "name_en": "X-trail escapes",
+    "sector_fr": "X-trail escapes",
+    "sector_en": "X-trail escapes",
+    "client_type_fr": "Client",
+    "client_type_en": "Client",
+    "desc_fr": "Comment créer une identité singulière pour présenter le  nouveau 4x4 Nissan X-Trail et se différencier des clichés du 4X4",
+    "desc_en": "A singular Identity to introduce the new 4×4 Nissan X-Trail",
+    "long_fr": "Comment célébrer à la fois les rêves d'aventure et un haut contenu technologique.",
+    "long_en": "Celebrating both escape dreams and a high technological content",
+    "tags_fr": [
+      "X-trail escapes",
+      "identité"
+    ],
+    "tags_en": [
+      "X-trail escapes",
+      "identity"
+    ],
+    "image": "/projets/nissan-x-trail-escapes.webp",
+    "gallery": [
+      "/projets/nissan-x-trail-escapes-2.webp",
+      "/projets/nissan-x-trail-escapes-3.webp",
+      "/projets/nissan-x-trail-escapes-4.webp",
+      "/projets/nissan-x-trail-escapes-5.webp",
+      "/projets/nissan-x-trail-escapes-6.webp",
+      "/projets/nissan-x-trail-escapes-7.webp"
+    ],
+    "allImages": [
+      "/projets/nissan-x-trail-escapes.webp",
+      "/projets/nissan-x-trail-escapes-2.webp",
+      "/projets/nissan-x-trail-escapes-3.webp",
+      "/projets/nissan-x-trail-escapes-4.webp",
+      "/projets/nissan-x-trail-escapes-5.webp",
+      "/projets/nissan-x-trail-escapes-6.webp",
+      "/projets/nissan-x-trail-escapes-7.webp"
+    ],
+    "order": 6
   },
   {
     "slug": "museum-of-natural-history-london-life-s-journey",
@@ -198,7 +251,7 @@ export const projects = [
     "allImages": [
       "/projets/museum-of-natural-history-london-life-s-journey.webp"
     ],
-    "order": 6
+    "order": 7
   },
   {
     "slug": "archistorm-refonte-mise-en-page-magazine",
@@ -229,7 +282,7 @@ export const projects = [
       "/projets/archistorm-refonte-mise-en-page-magazine-3.webp",
       "/projets/archistorm-refonte-mise-en-page-magazine-4.webp"
     ],
-    "order": 7
+    "order": 8
   },
   {
     "slug": "merci-raymond-pour-des-villes-plus-vertes",
@@ -274,7 +327,7 @@ export const projects = [
       "/projets/merci-raymond-pour-des-villes-plus-vertes-8.webp",
       "/projets/merci-raymond-pour-des-villes-plus-vertes-9.webp"
     ],
-    "order": 8
+    "order": 9
   },
   {
     "slug": "penninghen-creation-site-web",
@@ -309,7 +362,7 @@ export const projects = [
       "/projets/penninghen-creation-site-web-4.webp",
       "/projets/penninghen-creation-site-web-5.webp"
     ],
-    "order": 9
+    "order": 10
   },
   {
     "slug": "micro-macro-cnrs",
@@ -334,7 +387,7 @@ export const projects = [
       "/projets/micro-macro-cnrs.webp",
       "/projets/micro-macro-cnrs-2.webp"
     ],
-    "order": 10
+    "order": 11
   },
   {
     "slug": "peugeot-futureship",
@@ -375,7 +428,7 @@ export const projects = [
       "/projets/peugeot-futureship-7.webp",
       "/projets/peugeot-futureship-8.webp"
     ],
-    "order": 11
+    "order": 12
   },
   {
     "slug": "safilo-group-oeil-pour-oeil",
@@ -408,7 +461,7 @@ export const projects = [
       "/projets/safilo-group-oeil-pour-oeil-5.webp",
       "/projets/safilo-group-oeil-pour-oeil-6.webp"
     ],
-    "order": 12
+    "order": 13
   },
   {
     "slug": "clinic-bar-nyc-brand-design",
@@ -449,7 +502,7 @@ export const projects = [
       "/projets/clinic-bar-clinic-bar-nyc-brand-design-7.webp",
       "/projets/clinic-bar-clinic-bar-nyc-brand-design-8.webp"
     ],
-    "order": 13
+    "order": 14
   },
   {
     "slug": "le-rire-henri-bergson",
@@ -484,7 +537,7 @@ export const projects = [
       "/projets/le-rire-henri-bergson-4.webp",
       "/projets/le-rire-henri-bergson-5.webp"
     ],
-    "order": 14
+    "order": 15
   },
   {
     "slug": "societe-generale-ensemble-tout-se-joue",
@@ -515,7 +568,7 @@ export const projects = [
       "/projets/societe-generale-ensemble-tout-se-joue-2.webp",
       "/projets/societe-generale-ensemble-tout-se-joue-3.webp"
     ],
-    "order": 15
+    "order": 16
   },
   {
     "slug": "valeo-move-up",
@@ -554,7 +607,7 @@ export const projects = [
       "/projets/valeo-move-up-valeo-6.webp",
       "/projets/valeo-move-up-valeo-7.webp"
     ],
-    "order": 16
+    "order": 17
   },
   {
     "slug": "milleis-nouvelle-banque-privee",
@@ -587,7 +640,7 @@ export const projects = [
       "/projets/milleis-milleis-nouvelle-banque-privee-5.webp",
       "/projets/milleis-milleis-nouvelle-banque-privee-6.webp"
     ],
-    "order": 17
+    "order": 18
   },
   {
     "slug": "solvr-make-it-great-again",
@@ -624,7 +677,7 @@ export const projects = [
       "/projets/solvr-make-i-t-great-again-4.webp",
       "/projets/solvr-make-i-t-great-again-5.webp"
     ],
-    "order": 18
+    "order": 19
   },
   {
     "slug": "aston-martin-db4-60-ans",
@@ -654,7 +707,29 @@ export const projects = [
       "/projets/aston-martin-db4-60-ans.webp",
       "/projets/aston-martin-db4-60-ans-2.webp"
     ],
-    "order": 19
+    "order": 20
+  },
+  {
+    "slug": "le-trefle-emma",
+    "client": "LE TREFLE",
+    "name_fr": "EMMA",
+    "name_en": "EMMA",
+    "sector_fr": "direction artistique",
+    "sector_en": "art direction",
+    "client_type_fr": "Client",
+    "client_type_en": "Client",
+    "desc_fr": "Comment faire ré-émerger une marque et booster les ventes  dans une catégorie qui n'intéresse personne?",
+    "desc_en": "Revive a brand in the most banalized category",
+    "long_fr": "Il n'y a pas plus banal que le papier toilette. Résultat: les consommateurs choisissent de plus en plus les marques distributeurs. Mais une marque peut ré-émerger de façon spectaculaire en suscitant un débat de société et....battre des records de part de marché.",
+    "long_en": "People cannot care less about toilet paper. As a result they are more and more buying distributor brands. But a brand can change the course of history by promoting a society debate. Record market shares gains followed.",
+    "tags_fr": [],
+    "tags_en": [],
+    "image": "/projets/le-trefle-emma.webp",
+    "gallery": [],
+    "allImages": [
+      "/projets/le-trefle-emma.webp"
+    ],
+    "order": 21
   },
   {
     "slug": "sopalin-relancer-la-marque",
@@ -676,7 +751,7 @@ export const projects = [
     "allImages": [
       "/projets/sopalin-comment-relancer-l-interet-et-les-ventes-d-une-marqu.webp"
     ],
-    "order": 20
+    "order": 22
   },
   {
     "slug": "ullens-foundation-if-only-for-a-second",
@@ -698,7 +773,7 @@ export const projects = [
     "allImages": [
       "/projets/ullens-foundation-if-only-for-a-second.webp"
     ],
-    "order": 21
+    "order": 23
   },
   {
     "slug": "samsung-generations",
@@ -720,7 +795,7 @@ export const projects = [
     "allImages": [
       "/projets/samsung-samsung.webp"
     ],
-    "order": 22
+    "order": 24
   },
   {
     "slug": "atlantic-heat-is-life",
@@ -742,7 +817,7 @@ export const projects = [
     "allImages": [
       "/projets/atlantic-heat-is-life.webp"
     ],
-    "order": 23
+    "order": 25
   },
   {
     "slug": "k-s-brasil-identite-visuelle-site-web",
@@ -781,7 +856,7 @@ export const projects = [
       "/projets/k-s-brasil-identite-visuelle-et-site-web-pour-k-s-brasil-5.webp",
       "/projets/k-s-brasil-identite-visuelle-et-site-web-pour-k-s-brasil-6.webp"
     ],
-    "order": 24
+    "order": 26
   },
   {
     "slug": "wander-wonder-hotel-accor-m-gallery-cagliari",
@@ -823,81 +898,6 @@ export const projects = [
       "/projets/wander-wonder-hotel-accor-m-gallery-cagliari-7.webp",
       "/projets/wander-wonder-hotel-accor-m-gallery-cagliari-8.webp",
       "/projets/wander-wonder-hotel-accor-m-gallery-cagliari-9.webp"
-    ],
-    "order": 25
-  },
-  {
-    "slug": "balenciaga-global-retail-meeting-2023",
-    "client": "Balenciaga",
-    "name_fr": "Global Retail Meeting 2023",
-    "name_en": "Global Retail Meeting 2023",
-    "sector_fr": "identité visuelle",
-    "sector_en": "visual identity",
-    "client_type_fr": "Client",
-    "client_type_en": "Client",
-    "desc_fr": "Comment vendre une nouvelle collection à celles et ceux qui vont la vendre?",
-    "desc_en": "Visual identity for Balenciaga's key event in Paris",
-    "long_fr": " Cette identité visuelle symbolise la convergence, la réunion, le spectacle et le mouvement.",
-    "long_en": "The visual identity embodies the convergence, the meeting, the show and the movement.",
-    "tags_fr": [
-      "identité visuelle"
-    ],
-    "tags_en": [
-      "visual identity"
-    ],
-    "image": "/projets/balenciaga-global-retail-meeting-2023.webp",
-    "gallery": [
-      "/projets/balenciaga-global-retail-meeting-2023-2.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-3.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-4.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-5.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-6.webp"
-    ],
-    "allImages": [
-      "/projets/balenciaga-global-retail-meeting-2023.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-2.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-3.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-4.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-5.webp",
-      "/projets/balenciaga-global-retail-meeting-2023-6.webp"
-    ],
-    "order": 26
-  },
-  {
-    "slug": "mad-paris-metal-design",
-    "client": "MAD PARIS",
-    "name_fr": "METAL DESIGN",
-    "name_en": "METAL DESIGN",
-    "sector_fr": "édition",
-    "sector_en": "layout",
-    "client_type_fr": "Client",
-    "client_type_en": "Client",
-    "desc_fr": "Comment mettre en valeur la collection de mobiliers de métal du Musée des Arts Décoratifs",
-    "desc_en": "A book about the metal furniture collection at the Musée des Arts Décoratifs of Paris",
-    "long_fr": "Mise en page et illustrations / photos pour ce livre présentant les collections de mobilier métallique du MAD PARIS.",
-    "long_en": "Layout, photography and illustrations for this book presenting MAD PARIS's collections of metal furniture. ",
-    "tags_fr": [
-      "édition"
-    ],
-    "tags_en": [
-      "layout"
-    ],
-    "image": "/projets/mad-paris-metal-design.webp",
-    "video": "/projets/mad-paris-metal-design.webm",
-    "gallery": [
-      "/projets/mad-paris-metal-design-2.webp",
-      "/projets/mad-paris-metal-design-3.webp",
-      "/projets/mad-paris-metal-design-4.webp",
-      "/projets/mad-paris-metal-design-5.webp",
-      "/projets/mad-paris-metal-design-6.webp"
-    ],
-    "allImages": [
-      "/projets/mad-paris-metal-design.webp",
-      "/projets/mad-paris-metal-design-2.webp",
-      "/projets/mad-paris-metal-design-3.webp",
-      "/projets/mad-paris-metal-design-4.webp",
-      "/projets/mad-paris-metal-design-5.webp",
-      "/projets/mad-paris-metal-design-6.webp"
     ],
     "order": 27
   }

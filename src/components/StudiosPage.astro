@@ -70,28 +70,6 @@ const T = {
         ['GEO Press', 'La présence de la marque dans la presse en ligne : jours de présence, part de voix, ton.'],
       ],
     },
-    andaman: {
-      kicker: 'Studio associé · Documentaire',
-      name: 'Andaman Signal',
-      role: 'BrunierObadia × Andaman Films',
-      bio: [
-        'Plus qu’une histoire, des signaux. Andaman Signal est le studio de documentaires que BrunierObadia a fondé avec Andaman Films, pour les marques qui veulent montrer ce qu’elles font, plutôt que ce qu’elles vendent.',
-        'Un savoir-faire, un geste, une transmission, filmés avec l’exigence du documentaire d’auteur : la marque est le terrain, et le studio garde l’angle.',
-      ],
-      focus: 'Documentaire-portrait · mécénat éditorial · séries',
-      cta: 'Découvrir l’offre',
-      person: {
-        kicker: 'Associé · Andaman Films',
-        name: 'Philippe de Bourbon',
-        role: 'Co-fondateur d’Andaman Signal',
-        bio: [
-          'Andaman Films, fondée en 2020, développe et produit des documentaires unitaires et des séries pour le cinéma et la télévision.',
-          '« Une marque ne se raconte plus : elle se donne à voir, elle donne à penser et à s’émouvoir. »',
-        ],
-        worksTitle: 'Productions d’Andaman Films',
-        works: [['Le Gang d’Auber', '4 × 26’, CANAL+'], ['Jules', '5 × 52’, Planète+'], ['Blue Carbon', '90 min, CNN Films, NDR, CANAL+']],
-      },
-    },
     methodKicker: 'Notre façon de travailler',
     method: [
       { title: 'Les associés, en personne', text: 'Pas de couches hiérarchiques ni d’équipes juniors interposées.' },
@@ -153,28 +131,6 @@ const T = {
         ['GEO Qualifier', 'How readable the site is for Google and AI crawlers: a score out of 100 and the fix plan.'],
         ['GEO Press', 'The brand’s presence in online press: days of presence, share of voice, tone.'],
       ],
-    },
-    andaman: {
-      kicker: 'Partner studio · Documentary',
-      name: 'Andaman Signal',
-      role: 'BrunierObadia × Andaman Films',
-      bio: [
-        'More than a story: signals. Andaman Signal is the documentary studio BrunierObadia founded with Andaman Films, for brands that want to show what they do rather than what they sell.',
-        'A craft, a gesture, a transmission, filmed with the rigour of auteur documentary: the brand is the field, and the studio keeps the angle.',
-      ],
-      focus: 'Documentary portraits · editorial patronage · series',
-      cta: 'Discover the offer',
-      person: {
-        kicker: 'Partner · Andaman Films',
-        name: 'Philippe de Bourbon',
-        role: 'Co-founder of Andaman Signal',
-        bio: [
-          'Andaman Films, founded in 2020, develops and produces one-off documentaries and series for cinema and television.',
-          '“A brand no longer tells its story: it lets itself be seen, it makes people think and feel.”',
-        ],
-        worksTitle: 'Andaman Films productions',
-        works: [['Le Gang d’Auber', '4 × 26’, CANAL+'], ['Jules', '5 × 52’, Planète+'], ['Blue Carbon', '90 min, CNN Films, NDR, CANAL+']],
-      },
     },
     methodKicker: 'How we work',
     method: [
@@ -265,26 +221,6 @@ const pad = (i) => String(i + 1).padStart(2, '0');
     <p class="st-focus">{T.tom.focus}</p>
     <p class="st-mate-k">{T.tom.toolsTitle}</p>
     <ul class="st-mate-tools">{T.tom.tools.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul>
-  </article>
-</section>
-
-<!-- Andaman Signal : le studio de documentaires fondé avec Andaman Films, même mise en page que Jonas et Tom -->
-<section class="st-duo" data-st-reveal>
-  <article class="st-mate" id="andaman-signal">
-    <p class="st-kicker">{T.andaman.kicker}</p>
-    <h2 class="st-mate-name">{T.andaman.name}</h2>
-    <p class="st-role">{T.andaman.role}</p>
-    <div class="st-mate-bio">{T.andaman.bio.map((b) => <p>{b}</p>)}</div>
-    <p class="st-focus">{T.andaman.focus}</p>
-    <p class="st-mate-k"><a class="st-mate-link" href={localizePath('/offres/andaman-signal', lang)}>{T.andaman.cta} →</a></p>
-  </article>
-  <article class="st-mate" id="philippe-de-bourbon">
-    <p class="st-kicker">{T.andaman.person.kicker}</p>
-    <h2 class="st-mate-name">{T.andaman.person.name}</h2>
-    <p class="st-role">{T.andaman.person.role}</p>
-    <div class="st-mate-bio">{T.andaman.person.bio.map((b) => <p>{b}</p>)}</div>
-    <p class="st-mate-k">{T.andaman.person.worksTitle}</p>
-    <ul class="st-mate-tools">{T.andaman.person.works.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul>
   </article>
 </section>
 
@@ -449,8 +385,6 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   .st-mate-bio p { margin: 16px 0 0; max-width: 54ch; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; color: #2b2b2b; }
   .st-mate .st-focus { margin-top: 20px; }
   .st-mate-k { margin: 36px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .st-mate-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
-  .st-mate-link:hover { color: var(--bordeaux); border-color: var(--bordeaux); }
   .st-mate-works { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
   .st-mate-works a { display: block; color: var(--ink); text-decoration: none; }
   .st-mate-works img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #f2efeb; transition: opacity 300ms ease; }

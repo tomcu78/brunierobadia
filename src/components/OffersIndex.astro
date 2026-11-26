@@ -1,6 +1,6 @@
 ---
 import { coverAlt } from '../lib/projectAlt.js';
-// Page Offres (FR / EN) : trois offres traitées exactement de la même façon, l'une sous l'autre.
+// Page Offres (FR / EN) : deux offres traitées exactement de la même façon, l'une sous l'autre.
 //  1. bandeau bordeaux : ce que fait l'agence, en une phrase, et qui la porte ;
 //  2. chaque offre : numéro et responsables, très grand titre et sa boule, puis trois colonnes identiques
 //     (promesse et accès, ce qu'elle comprend, preuves : réalisations ou trois marches) ;
@@ -18,32 +18,32 @@ const offer = (slug) => offers.find((o) => o.slug === slug);
 const T = en
   ? {
       kicker: 'Services',
-      title: 'Three complementary offers, one brand.',
-      lead: 'Creating remarkable brands, showing them at work in documentaries, then getting them recommended by AI: three offers that extend each other, led by the partners themselves: Jean-Paul Brunier, former president of Leo Burnett France and Belgium, creative director Jonas Obadia, and Tom Cottu for AI Endorsement.',
+      title: 'Two complementary offers, one brand.',
+      lead: 'Creating remarkable brands, then getting them recommended by AI: two offers that extend each other, led by the partners themselves: Jean-Paul Brunier, former president of Leo Burnett France and Belgium, creative director Jonas Obadia, and Tom Cottu for AI Endorsement.',
       led: 'Led by',
       includes: 'What it includes',
       refs: 'Recent work',
       steps: 'The three steps',
       more: 'Discover the offer',
       free: 'First audit free',
-      togetherK: 'Why all three',
-      togetherT: 'One brand, designed, shown and recommended.',
-      togetherP: 'Creation gives the brand its form, its voice and its proof. Andaman Signal shows it at work, in documentaries. AI Endorsement makes sure ChatGPT, Gemini and Perplexity know it and recommend it. The same partners carry all three, so that the brand, its films and what AI repeats stay aligned.',
+      togetherK: 'Why both',
+      togetherT: 'A well-designed brand must also be well cited.',
+      togetherP: 'Creation gives the brand its form, its voice and its proof. AI Endorsement makes sure ChatGPT, Gemini and Perplexity know it and recommend it when your clients ask. The same partners carry both, so what the brand says and what AI repeats stay aligned.',
       mail: 'Write to the partners',
     }
   : {
       kicker: 'Offres',
-      title: 'Trois offres complémentaires, une même marque.',
-      lead: 'Créer des marques remarquables, les montrer à l’œuvre en documentaire, puis les faire recommander par les IA : trois offres qui se prolongent, portées par les associés eux-mêmes : Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, le directeur de création Jonas Obadia, et Tom Cottu pour AI Endorsement.',
+      title: 'Deux offres complémentaires, une même marque.',
+      lead: 'Créer des marques remarquables, puis les faire recommander par les IA : deux offres qui se prolongent, portées par les associés eux-mêmes : Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, le directeur de création Jonas Obadia, et Tom Cottu pour AI Endorsement.',
       led: 'Dirigé par',
       includes: 'Ce qu’elle comprend',
       refs: 'Réalisations',
       steps: 'Les trois marches',
       more: 'Découvrir l’offre',
       free: 'Premier audit offert',
-      togetherK: 'Pourquoi les trois',
-      togetherT: 'Une marque dessinée, montrée et recommandée.',
-      togetherP: 'La création donne à la marque sa forme, sa voix et ses preuves. Andaman Signal la montre à l’œuvre, en documentaire. AI Endorsement fait en sorte que ChatGPT, Gemini et Perplexity la connaissent et la recommandent. Les mêmes associés portent les trois : la marque, ses films et ce que répètent les IA restent alignés.',
+      togetherK: 'Pourquoi les deux',
+      togetherT: 'Une marque bien dessinée doit aussi être bien citée.',
+      togetherP: 'La création donne à la marque sa forme, sa voix et ses preuves. AI Endorsement fait en sorte que ChatGPT, Gemini et Perplexity la connaissent et la recommandent quand vos clients les interrogent. Les mêmes associés portent les deux : ce que dit la marque et ce que répètent les IA restent alignés.',
       mail: 'Écrire aux associés',
     };
 
@@ -75,20 +75,6 @@ const CARDS = [
     ladder: en ? [['Mention', 'The brand appears, among others.'], ['Recommendation', 'AI suggests it as a good option.'], ['Endorsement', 'AI presents it as the reference.']]
                : [['Mention', 'La marque apparaît, parmi d’autres.'], ['Recommandation', 'L’IA la suggère comme une bonne option.'], ['Endorsement', 'L’IA la présente comme la référence.']],
   },
-  {
-    slug: 'andaman-signal',
-    num: '03',
-    orb: '/brand/sphere-rose-jour.webp',
-    led: 'Jean-Paul Brunier, Jonas Obadia & Philippe de Bourbon',
-    promise: en
-      ? 'More than a story: signals. A documentary studio, with Andaman Films, for brands that want to show what they do rather than what they sell.'
-      : 'Plus qu’une histoire, des signaux. Un studio de documentaires, avec Andaman Films, pour les marques qui veulent montrer ce qu’elles font, plutôt que ce qu’elles vendent.',
-    items: en
-      ? ['Documentary films and series', 'Editorial patronage of independent series', 'Statement of intent, scouting and pilot', 'Long-form shooting, broadcast and screenings']
-      : ['Films et séries documentaires', 'Mécénat éditorial de séries indépendantes', 'Note d’intention, repérages et pilote', 'Tournage au long cours, diffusion et projections'],
-    paths: en ? [['Documentary portrait', 'The brand is the subject; the eye stays documentary.'], ['Editorial patronage', 'The brand supports a series without being its subject.']]
-              : [['Documentaire-portrait', 'La marque est le sujet, le regard reste documentaire.'], ['Mécénat éditorial', 'La marque accompagne une série sans en être le sujet.']],
-  },
 ];
 ---
 <header class="ox-hero">
@@ -98,9 +84,6 @@ const CARDS = [
 </header>
 
 {CARDS.map((c, ci) => (<>
-{ci === 2 && (
-  <p class="ox-link"><span>{en ? 'The third shows the brand at work, in documentary form, with Andaman Films.' : 'La troisième montre la marque à l’œuvre, en documentaire, avec Andaman Films.'}</span></p>
-)}
 {ci === 1 && (
   <p class="ox-link"><span>{en ? 'The first builds the brand, the second gets it recommended by AI. Same brand, same partners.' : 'La première construit la marque, la seconde la fait recommander par les IA. Même marque, mêmes associés.'}</span></p>
 )}
@@ -138,12 +121,6 @@ const CARDS = [
               );
             })}
           </ul>
-        </>
-      )}
-      {c.paths && (
-        <>
-          <p class="ox-k">{en ? 'Two paths' : 'Deux voies'}</p>
-          <ol class="ox-ladder">{c.paths.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol>
         </>
       )}
       {c.ladder && (

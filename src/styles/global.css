@@ -2095,17 +2095,14 @@ body:not(:has(.op)) :is(main, .site-head) { zoom: var(--z, 1); }
 /* le voyage de la boule : départ en douceur, accélération, arrivée posée ; le dessin net d'arrivée prend le relais
    dès le début pour qu'elle reste nette pendant tout le trajet */
 ::view-transition-group(offer-orb-creation),
-::view-transition-group(offer-orb-la-marque-dans-les-ia),
-::view-transition-group(offer-orb-andaman-signal) {
+::view-transition-group(offer-orb-la-marque-dans-les-ia) {
   animation-duration: 1s;
   animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
 }
 ::view-transition-old(offer-orb-creation),
-::view-transition-old(offer-orb-la-marque-dans-les-ia),
-::view-transition-old(offer-orb-andaman-signal) { animation: 0.22s ease both fade-out-plain; mix-blend-mode: screen; }
+::view-transition-old(offer-orb-la-marque-dans-les-ia) { animation: 0.22s ease both fade-out-plain; mix-blend-mode: screen; }
 ::view-transition-new(offer-orb-creation),
-::view-transition-new(offer-orb-la-marque-dans-les-ia),
-::view-transition-new(offer-orb-andaman-signal) { animation: 0.22s ease both fade-in-plain; mix-blend-mode: screen; }
+::view-transition-new(offer-orb-la-marque-dans-les-ia) { animation: 0.22s ease both fade-in-plain; mix-blend-mode: screen; }
 @keyframes fade-out-plain { to { opacity: 0; } }
 @keyframes fade-in-plain { from { opacity: 0; } }
 
@@ -2123,17 +2120,14 @@ body:not(:has(.op)) :is(main, .site-head) { zoom: var(--z, 1); }
 .bo-trans::view-transition-new(root) { animation: 520ms cubic-bezier(0, 0, 0.2, 1) 140ms both fade-in-plain; }
 @keyframes bo-root-out { to { transform: scale(0.96); filter: brightness(0.55); } }
 ::view-transition-group(offer-title-creation),
-::view-transition-group(offer-title-la-marque-dans-les-ia),
-::view-transition-group(offer-title-andaman-signal) {
+::view-transition-group(offer-title-la-marque-dans-les-ia) {
   animation-duration: 1s;
   animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
 }
 ::view-transition-old(offer-title-creation),
-::view-transition-old(offer-title-la-marque-dans-les-ia),
-::view-transition-old(offer-title-andaman-signal) { animation: 0.3s ease both fade-out-plain; }
+::view-transition-old(offer-title-la-marque-dans-les-ia) { animation: 0.3s ease both fade-out-plain; }
 ::view-transition-new(offer-title-creation),
-::view-transition-new(offer-title-la-marque-dans-les-ia),
-::view-transition-new(offer-title-andaman-signal) { animation: 0.3s ease both fade-in-plain; }
+::view-transition-new(offer-title-la-marque-dans-les-ia) { animation: 0.3s ease both fade-in-plain; }
 /* la boule se pose : une lueur de sa couleur s'allume puis s'éteint */
 .odh-orb.is-landing { animation: orb-float 9s ease-in-out infinite, orb-spin 48s linear infinite, orb-land 1.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes orb-land {

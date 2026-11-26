@@ -9,7 +9,6 @@
 const ORBS = {
   creation: '/brand/sphere-rouge.svg',
   'la-marque-dans-les-ia': '/brand/sphere-corail-560.webp',
-  'andaman-signal': '/brand/sphere-rose-560.webp',
 };
 const KEY = 'bo-ball-from';
 const DUR = 1150;

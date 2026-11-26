@@ -36,7 +36,7 @@ const T = fr
       cta2: 'Explorer le portfolio',
       projects: 'Nos projets',
       clients: 'Marques & Maisons accompagnées',
-      offers: 'Trois offres complémentaires',
+      offers: 'Deux offres complémentaires',
       kicker: "L'agence",
       studios: 'Les Studios',
       meet: "Rencontrer l'équipe",
@@ -51,7 +51,7 @@ const T = fr
       cta2: 'Explore portfolio',
       projects: 'Our projects',
       clients: 'Selected Clients & Houses',
-      offers: 'Three complementary offers',
+      offers: 'Two complementary offers',
       kicker: 'The agency',
       studios: 'The Studios',
       meet: 'Meet the team',
@@ -85,11 +85,11 @@ const JITTER = [0, 8, -7, 8, 20, 8, -7, 4, -6, 8, -4];             // léger dé
 const order0 = slots.map((s, i) => i).sort((a, b) => slots[a].y - slots[b].y || slots[a].x - slots[b].x);
 const collage0 = slots.map((s, i) => {
   const k = order0.indexOf(i);
-  const g = PICK[k]?.slug?.startsWith('hermes') ? 0.8 : GROW;      // Hermès (portrait très haut) : plus petit
+  const g = PICK[i]?.slug?.startsWith('hermes') ? 0.8 : GROW;      // Hermès (portrait très haut) : plus petit
   const w = s.w * g, h = s.h * g;
   const cx = 720 + (s.x + s.w / 2 - 720) * 0.82;                // composition resserrée vers le centre de la page
   const x = Math.min(1440 - 40 - w, Math.max(40, cx - w / 2));
-  return { ...s, k, x, w, h, y: k * STEP + (JITTER[k] ?? 0) - h / 2, p: PICK[k] };   // projets attribués dans l'ordre de lecture : le 1er de la liste sort en 01   // la marche fixe le CENTRE de la carte
+  return { ...s, k, x, w, h, y: k * STEP + (JITTER[k] ?? 0) - h / 2, p: PICK[i] };   // la marche fixe le CENTRE de la carte
 }).map((s, _, all) => ({ ...s, y: s.y - Math.min(...all.map((o) => o.y)) })).filter((s) => s.p);
 // place du nom de chaque projet, calculée UNE fois ici et jamais changée ensuite : à côté de l'image si la place est
 // libre, sinon dessous ou au-dessus ; jamais sur une autre carte (marge comprise), jamais sur le titre
@@ -120,13 +120,7 @@ const capOf = {};
   const cap = order.find((k) => {
     const c = cands[k];
     return c[0] >= 10 && c[0] + c[2] <= 1430 && c[1] > 40 && !collage0.some((o, j) => j !== i && hit(c, [o.x, o.y, o.w, o.h])) && !placed.some((p) => hit(c, p));
-  }) || (() => {
-    // aucune place libre : on prend celle qui chevauche le moins les autres cartes et les noms déjà posés
-    const ov = (a, b) => Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
-    const cost = (k) => { const c = cands[k]; const pad = [c[0] - M, c[1] - MV, c[2] + 2 * M, c[3] + 2 * MV];
-      return (c[0] < 10 || c[0] + c[2] > 1430 ? 1e9 : 0) + collage0.reduce((n, o, j) => n + (j !== i ? ov(pad, [o.x, o.y, o.w, o.h]) : 0), 0) + placed.reduce((n, q) => n + ov(pad, q), 0); };
-    return order.reduce((best, k) => (cost(k) < cost(best) ? k : best), order[0]);
-  })();
+  }) || 'below';
   placed.push(cands[cap]);
   capOf[i] = cap;
 });
@@ -198,22 +192,17 @@ const rows = [0, 1, 2].map((r) => mix(marquee.filter((_, i) => i % 3 === r)));
 
 const stats = about.stats.slice(0, 3);
 const HOME_OFFER_TEXT = {
-  'andaman-signal': {
-    fr: { title: 'Andaman Signal', text: 'Plus qu’une histoire, des signaux. Des documentaires pour les marques qui veulent montrer ce qu’elles font, plutôt que ce qu’elles vendent, avec Andaman Films.' },
-    en: { title: 'Andaman Signal', text: 'More than a story: signals. Documentaries for brands that want to show what they do rather than what they sell, with Andaman Films.' },
-  },
   'la-marque-dans-les-ia': {
     fr: { title: 'BrunierObadia AI Endorsement', text: "Ne soyez pas seulement trouvé par l'IA. Soyez recommandé. Nous mesurons ce que les IA disent de votre marque et nous la faisons passer de la mention à la recommandation, avec des preuves, pour des résultats." },
     en: { title: 'BrunierObadia AI Endorsement', text: "Don't just be found by AI. Be recommended. We measure what AI assistants say about your brand and move it from mention to recommendation, with proof, for results." },
   },
 };
-// section offres dessinée comme le logo (trois points) : Création en haut à gauche (boule rouge), Andaman Signal en bas
-// à gauche (boule rose), AI Endorsement en bas à droite (boule corail).
+// section offres dessinée comme le logo (trois points) : Création en haut à gauche (boule rouge), AI Endorsement en bas
+// à droite (boule corail), et en bas à gauche la boule rose, qui ouvre la prise de contact.
 const offerRow = (o) => ({ href: L(`/offres/${o.slug}`), title: HOME_OFFER_TEXT[o.slug]?.[lang]?.title || o[lang].title, text: HOME_OFFER_TEXT[o.slug]?.[lang]?.text || o[lang].text });
 const HOME_ROWS = [
-  { ...offerRow(offers.find((o) => o.slug === 'creation')), pos: 'tl' },
-  { ...offerRow(offers.find((o) => o.slug === 'andaman-signal')), pos: 'bl' },
-  { ...offerRow(offers.find((o) => o.slug === 'la-marque-dans-les-ia')), pos: 'br' },
+  { ...offerRow(offers.find((o) => o.slug === 'creation')), pos: 'l' },
+  { ...offerRow(offers.find((o) => o.slug === 'la-marque-dans-les-ia')), pos: 'r' },
 ];
 ---
 <div class="op">
@@ -307,7 +296,7 @@ const HOME_ROWS = [
             <span class="op-card-veil" aria-hidden="true"></span>
             <span class="op-trace op-trace--t" aria-hidden="true"></span><span class="op-trace op-trace--r" aria-hidden="true"></span><span class="op-trace op-trace--b" aria-hidden="true"></span><span class="op-trace op-trace--l" aria-hidden="true"></span>
             <span class="op-card-type" aria-hidden="true"><span>{s.p.client}</span></span>
-            <span class="op-card-index" aria-hidden="true">{String(s.k + 1).padStart(2, '0')}<i>/{String(collage.length).padStart(2, '0')}</i></span>
+            <span class="op-card-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}<i>/{String(collage.length).padStart(2, '0')}</i></span>
             <span class="op-card-meta">
               <b>{s.p.client}</b>
               <span>{fr ? s.p.name_fr : s.p.name_en}</span>
@@ -1296,9 +1285,9 @@ const HOME_ROWS = [
   .op-offer-list { list-style: none; margin: calc(70.4 * var(--u)) 0 0 calc(190.9 * var(--u)); padding: 0; width: calc(1109.6 * var(--u)); }
   .op-offer-list li + li { margin-top: calc(34.4 * var(--u)); }
 
-  /* offres : trois colonnes égales (Création, Andaman Signal, AI Endorsement) */
+  /* offres en forme de logo : deux colonnes, Création en haut à gauche, contact en bas à gauche, AI Endorsement en bas à droite */
   @media (min-width: 821px) {
-    .op-offer-list--logo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(150 * var(--u)); align-items: stretch; width: calc(1180 * var(--u)); margin-left: calc(130 * var(--u)); }
+    .op-offer-list--logo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(120 * var(--u)); align-items: stretch; }
     .op-offer-list--logo li + li { margin-top: 0; }
     .op-offer-list--logo .op-offer { height: 100%; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: calc(24 * var(--u)); row-gap: calc(14 * var(--u)); min-height: 0; padding-bottom: calc(26 * var(--u)); }
     .op-offer-list--logo .op-offer h3 { grid-column: 1; grid-row: 1; }
