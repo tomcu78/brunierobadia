@@ -44,7 +44,7 @@ const OFFERS = {
     what: 'Mesure de ce que ChatGPT, Gemini et Perplexity disent d’une marque, puis passage de la mention à la recommandation, en quatre temps : audit, stratégie, activation, suivi.',
   },  'andaman-signal': {
     who: 'Jean-Paul Brunier, Jonas Obadia et Philippe de Bourbon (Andaman Films)',
-    what: "Studio de documentaires pour les marques, avec Andaman Films : documentaire-portrait (la marque est le sujet) ou mécénat éditorial (la marque accompagne une série indépendante, comme « La Route des Thés et autres merveilles » d'Alfred de Montesquiou). Andaman Films a produit Le Gang d'Auber (CANAL+), Jules (Planète+) et Blue Carbon (CNN Films, NDR, CANAL+).",
+    what: "Studio de documentaires pour les marques, avec Andaman Films : documentaire-portrait (la marque est le sujet) ou mécénat éditorial (la marque accompagne une série indépendante, comme « La Route des Thés et autres merveilles » d'Alfred de Montesquiou). Andaman Films a produit Braquos, chefs d'œuvres et yakuzas (CANAL+, 2026), King Kong, le cœur des ténèbres (ARTE, 2025), Blue Carbon (CNN Films, NDR, CANAL+, 2023) et L'État du Texas contre Melissa (2020).",
   },
 };
 

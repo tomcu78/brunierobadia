@@ -190,22 +190,6 @@ const service = {
     </article>
   </div>
 
-  {/* l'autre offre : les deux se complètent (même marque, mêmes associés) */}
-  <section class="offer-pair">
-    <div class="wrap">
-      <p class="offer-pair-k">L'offre complémentaire</p>
-      <a class="offer-pair-card" href={localizePath(`/offres/${other.slug}`, lang)}>
-        <img src={other.slug === 'creation' ? '/brand/sphere-rouge-jour.webp' : '/brand/sphere-corail-jour.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />
-        <span class="offer-pair-txt">
-          <b>{other.fr.title}</b>
-          <span>{isAndaman ? 'Un documentaire porte loin quand la marque est déjà claire et singulière. La création et la direction artistique en posent les bases : identité, campagnes, édition, par les mêmes associés.' : other.slug === 'creation'
-            ? 'Pour être recommandée par les IA, une marque doit d’abord être claire, singulière et cohérente. La création et la direction artistique en posent les bases : identité, campagnes, édition. Les mêmes associés portent les deux offres.'
-            : 'Une marque bien dessinée doit aussi être bien citée. AI Endorsement prolonge ce travail : ChatGPT, Gemini et Perplexity connaissent votre marque et la recommandent. Les mêmes associés portent les deux offres.'}</span>
-        </span>
-        <i class="arw arw--right" aria-hidden="true"></i>
-      </a>
-    </div>
-  </section>
 
   {faqItems.length > 0 && (
     <section class="offer-faq">

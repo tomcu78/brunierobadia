@@ -31,6 +31,16 @@ const T = {
       { name: 'La relève invisible', text: 'Suivre apprentis, techniciens et chercheurs qui préparent l’avenir d’une maison, jusqu’à leur premier objet.' },
       { name: 'Ce qui se construit avant que ça n’existe', text: 'Documenter la genèse d’un projet, d’une collection ou d’un lieu, du chantier ou du laboratoire jusqu’au premier objet.' },
     ],
+    filmsK: 'Andaman Films · filmographie',
+    filmsTitle: 'Des films réalisés pour le cinéma et la télévision.',
+    filmsText: 'Andaman Films développe et produit des documentaires et des séries depuis 2020, pour CANAL+, ARTE, CNN Films, NDR et Planète+. Le même savoir-faire, mis au service des marques.',
+    films: [
+      { year: '2026', href: 'https://www.unifrance.org/film/65938/braquos-chefs-d-oeuvres-et-yakuzas', link: 'Fiche Unifrance', title: 'Braquos, chefs d’œuvres et yakuzas', fmt: 'Série documentaire · 4 × 26’', on: 'CANAL+', by: 'Réalisation Jérôme Pierrat', text: 'Quatre jeunes voyous de la banlieue parisienne partent vendre des toiles de maître volées à la mafia japonaise, et en profitent pour faire le braquage du siècle à Tokyo.' },
+      { year: '2025', href: 'https://ilcinemaritrovato.it/en/film/king-kong-le-coeur-des-tenebres/', link: 'Festival de Bologne', title: 'King Kong, le cœur des ténèbres', fmt: 'Documentaire · 52’', on: 'ARTE', by: 'Réalisation Laurent Herbiet', text: 'Le voyage qui a mené au tournage du King Kong de 1933. Sélectionné aux festivals de Pessac, d’Alès et Il Cinema Ritrovato de Bologne.' },
+      { year: '2023', href: 'https://youtu.be/v6MaDvzGnfs', link: 'Bande-annonce', title: 'Blue Carbon', fmt: 'Documentaire · 90’', on: 'CNN Films · NDR · CANAL+', by: 'Réalisation Nicolas Brown', text: 'Les écosystèmes marins qui stockent le carbone, racontés en musique avec Jayda G.' },
+      { year: '2020', href: 'https://tribecafilm.com/films/state-of-texas-vs-melissa-2020', link: 'Tribeca Festival', title: 'L’État du Texas contre Melissa', fmt: 'Long métrage documentaire · 1 h 37', on: 'CNN Films · CANAL+ · NDR', by: 'Réalisation Sabrina Van Tassel', text: 'Melissa Lucio, première femme hispano-américaine condamnée à mort au Texas, et une affaire bien plus complexe qu’il n’y paraît. Sorti en salles en 2021.' },
+      { year: '', title: 'Jules', fmt: 'Série documentaire · 5 × 52’', on: 'Planète+', by: '', text: '' },
+    ],
     big: 'Signaux.',
     manifestoTitle: 'Plus qu’une histoire, des signaux.',
     manifesto: 'Une pratique marginale. Un mot qui revient. Un geste qui s’éteint. Une tendance qui émerge. Nous montrons ce que les marques font, plutôt que ce qu’elles vendent, avec l’exigence du documentaire d’auteur.',
@@ -95,6 +105,16 @@ const T = {
       { name: 'The invisible next generation', text: 'Following the apprentices, technicians and researchers preparing a house’s future, up to their first object.' },
       { name: 'What is built before it exists', text: 'Documenting the genesis of a project, a collection or a place, from the building site or the lab to the first object.' },
     ],
+    filmsK: 'Andaman Films · filmography',
+    filmsTitle: 'Films made for cinema and television.',
+    filmsText: 'Since 2020, Andaman Films has developed and produced documentaries and series for CANAL+, ARTE, CNN Films, NDR and Planète+. The same craft, now in the service of brands.',
+    films: [
+      { year: '2026', href: 'https://www.unifrance.org/film/65938/braquos-chefs-d-oeuvres-et-yakuzas', link: 'Unifrance page', title: 'Braquos, chefs d’œuvres et yakuzas', fmt: 'Documentary series · 4 × 26’', on: 'CANAL+', by: 'Directed by Jérôme Pierrat', text: 'Four young hoodlums from the Paris suburbs set out to sell stolen masterpieces to the Japanese mafia, and pull off the heist of the century in Tokyo.' },
+      { year: '2025', href: 'https://ilcinemaritrovato.it/en/film/king-kong-le-coeur-des-tenebres/', link: 'Bologna festival', title: 'King Kong: Heart of Darkness', fmt: 'Documentary · 52’', on: 'ARTE', by: 'Directed by Laurent Herbiet', text: 'The journey that led to the making of the 1933 King Kong. Selected at the Pessac, Alès and Il Cinema Ritrovato (Bologna) festivals.' },
+      { year: '2023', href: 'https://youtu.be/v6MaDvzGnfs', link: 'Trailer', title: 'Blue Carbon', fmt: 'Documentary · 90’', on: 'CNN Films · NDR · CANAL+', by: 'Directed by Nicolas Brown', text: 'The marine ecosystems that store carbon, told through music with Jayda G.' },
+      { year: '2020', href: 'https://tribecafilm.com/films/state-of-texas-vs-melissa-2020', link: 'Tribeca Festival', title: 'The State of Texas vs. Melissa', fmt: 'Feature documentary · 1 h 37', on: 'CNN Films · CANAL+ · NDR', by: 'Directed by Sabrina Van Tassel', text: 'Melissa Lucio, the first Hispanic woman sentenced to death in Texas, and a case far more complex than it seems. Released in cinemas in 2021.' },
+      { year: '', title: 'Jules', fmt: 'Documentary series · 5 × 52’', on: 'Planète+', by: '', text: '' },
+    ],
     big: 'Signals.',
     manifestoTitle: 'More than a story: signals.',
     manifesto: 'A marginal practice. A word that keeps coming back. A gesture fading away. A trend emerging. We show what brands do rather than what they sell, with the rigour of auteur documentary.',
@@ -145,6 +165,7 @@ const T = {
 }[lang];
 
 const ORB = '/brand/sphere-rose-jour.webp';
+const ORBS3 = ['/brand/sphere-rose-jour.webp', '/brand/sphere-corail-jour.webp', '/brand/sphere-rouge-jour.webp'];
 const pad = (i) => String(i + 1).padStart(2, '0');
 ---
 <div class="oai oas">
@@ -155,11 +176,15 @@ const pad = (i) => String(i + 1).padStart(2, '0');
         <p class="oai-kicker">{T.whatKicker}</p>
         <h2 class="oai-title">{T.whatTitle}</h2>
       </div>
-      <p class="oai-text">{T.whatText}</p>
     </div>
-    <ol class="oas-two">
-      {T.what.map((t, i) => (
+    {/* les trois angles de la présentation, portés par les trois boules de la marque (rose, corail, rouge) */}
+    <ol class="oas-signal">
+      {T.angles.map((t, i) => (
         <li style={`--i:${i}`}>
+          <div class="oai-stage oas-stage" aria-hidden="true">
+            <span class="oai-shadow"></span>
+            <span class="oai-orb"><img src={ORBS3[i]} srcset={`${ORBS3[i].replace('.webp', '-128.webp')} 128w, ${ORBS3[i].replace('.webp', '-256.webp')} 256w, ${ORBS3[i]} 480w`} sizes="160px" alt="" width="480" height="480" loading="lazy" decoding="async" /></span>
+          </div>
           <span class="oai-num">{pad(i)}</span>
           <h3>{t.name}</h3>
           <p>{t.text}</p>
@@ -168,53 +193,30 @@ const pad = (i) => String(i + 1).padStart(2, '0');
     </ol>
   </section>
 
-  <!-- 3. Le manifeste, sur bande bordeaux -->
-  <section class="oai-stat" data-oai-reveal>
-    <img class="oai-stat-orb" src="/brand/sphere-rose-560.webp" alt="" width="560" height="560" loading="lazy" aria-hidden="true" />
-    <p class="oai-big">{T.big}</p>
-    <div class="oai-stat-copy">
-      <h2>{T.manifestoTitle}</h2>
-      <p>{T.manifesto}</p>
-      <span class="oai-kicker">{T.manifestoK}</span>
+  <!-- 2. La filmographie d'Andaman Films, sur bande bordeaux : la réalisation d'abord, comme un générique -->
+  <section class="oas-films" data-oai-reveal>
+    <div class="oas-films-head">
+      <div>
+        <p class="oai-kicker">{T.filmsK}</p>
+        <h2 class="oai-title">{T.filmsTitle}</h2>
+      </div>
     </div>
-  </section>
-
-  <!-- 4. Deux voies -->
-  <section class="oai-offer oas-ways" data-oai-reveal>
-    <p class="oai-kicker">{T.waysKicker}</p>
-    <h2 class="oai-title">{T.waysTitle}</h2>
-    <ol class="oas-two">
-      {T.ways.map((w, i) => (
+    <ol class="oas-reel">
+      {T.films.map((f, i) => (
         <li style={`--i:${i}`}>
-          <span class="oai-num">{w.tag}</span>
-          <h3>{w.name}</h3>
-          <p>{w.text}</p>
+          <span class="oas-year">{f.year || '—'}</span>
+          <div class="oas-film">
+            <h3>{f.title}</h3>
+          </div>
+          <div class="oas-credits">
+            <b>{f.on}</b>
+            {f.href && <a href={f.href} target="_blank" rel="noopener">{f.link}<i class="arw arw--diag" aria-hidden="true"></i></a>}
+          </div>
         </li>
       ))}
     </ol>
-    <p class="oas-note">{T.waysNote} {T.seriesNote}</p>
   </section>
 
-  <!-- 8. Comment nous travaillons -->
-  <section class="oai-offer oas-steps" data-oai-reveal>
-    <p class="oai-kicker">{T.stepsKicker}</p>
-    <h2 class="oai-title">{T.stepsTitle}</h2>
-    <ol class="oas-four">
-      {T.steps.map((it, i) => (
-        <li style={`--i:${i}`}>
-          <span class="oai-num">{pad(i)}</span>
-          <h3>{it.name}</h3>
-          <p>{it.text}</p>
-        </li>
-      ))}
-    </ol>
-    <div class="oai-offer-foot">
-      <p>{T.next}</p>
-      <a class="oai-btn" href={localizePath('/contact', lang)}>
-        <span>{T.cta}</span><i class="arw arw--diag" aria-hidden="true"></i>
-      </a>
-    </div>
-  </section>
 </div>
 <script>
   // apparition des sections au défilement (même mécanique que la page AI Endorsement)
@@ -478,5 +480,83 @@ const pad = (i) => String(i + 1).padStart(2, '0');
     .oas ol.oas-two > li, .oas ol.oas-four > li { padding-left: 0 !important; border-left: 0 !important; }
     .oas-series { grid-template-columns: 1fr; }
     .oas-series h3 { grid-row: auto; }
+  }
+
+  /* filmographie : bande bordeaux pleine largeur, lignes de générique (année, titre, format, diffuseur, réalisation) */
+  .oas-films {
+    border-image: conic-gradient(var(--bordeaux) 0 0) fill 0 // 0 100vmax !important;
+    color: #fff; position: relative; isolation: isolate; overflow: clip; overflow-clip-margin: 100vmax;
+    margin-top: clamp(100px, 10vw, 160px); padding: clamp(80px, 8vw, 130px) 0;
+  }
+  .oas-films .oai-kicker { color: rgba(255, 255, 255, 0.55); }
+  .oas-films .oai-title { color: #fff; max-width: 18ch; }
+  .oas-films .oai-text { color: rgba(255, 255, 255, 0.8); }
+  .oas-films-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 112px); align-items: end; }
+  .oas-films-head .oai-text { margin-top: 0 !important; }
+  .oas-films-orb { position: absolute; z-index: -1; right: clamp(-120px, -6vw, -40px); top: clamp(40px, 6vw, 90px); width: clamp(240px, 28vw, 420px); mix-blend-mode: screen; opacity: 0.85; pointer-events: none; animation: oai-spin 70s linear infinite; }
+  .oas-reel { list-style: none; margin: clamp(56px, 6vw, 96px) 0 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.9); }
+  .oas-reel > li { display: grid; grid-template-columns: clamp(64px, 7vw, 110px) minmax(0, 7fr) minmax(0, 4fr); gap: clamp(16px, 3vw, 48px); align-items: baseline; padding: clamp(18px, 1.8vw, 26px) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+  .oas-year { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.55); }
+  .oas-film h3 { font-size: clamp(22px, 2.3vw, 34px); letter-spacing: -0.05em; line-height: 1; color: #fff; }
+  .oas-film p { margin-top: 14px !important; max-width: 56ch; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: rgba(255, 255, 255, 0.72); }
+  .oas-credits { display: grid; gap: 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+  .oas-credits b { font-weight: 400; color: #fff; }
+  .oas-manifesto { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 96px); align-items: end; margin-top: clamp(80px, 8vw, 130px); }
+  .oas-big { font-weight: 700; font-size: clamp(64px, 9vw, 140px); letter-spacing: -0.06em; line-height: 0.85; white-space: nowrap; }
+  .oas-manifesto h2 { font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.04em; line-height: 1.08; color: #fff; }
+  .oas-manifesto div p { margin-top: 18px !important; max-width: 420px; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: rgba(255, 255, 255, 0.8); }
+  .oas .oas-films + .oai-offer { padding-top: clamp(100px, 10vw, 160px); }
+  .is-pending :is(.oas-films-head, .oas-manifesto) { opacity: 0; translate: 0 24px; }
+  .is-in :is(.oas-films-head, .oas-manifesto) { opacity: 1; translate: 0 0; transition: opacity 1000ms ease, translate 1200ms var(--ease); }
+  .is-pending .oas-reel > li { opacity: 0; translate: 0 18px; }
+  .is-in .oas-reel > li { opacity: 1; translate: 0 0; transition: opacity 0.9s ease, translate 0.9s var(--ease); transition-delay: calc(0.3s + var(--i) * 0.12s); }
+  @media (max-width: 760px) {
+    .oas-films-head, .oas-manifesto { grid-template-columns: 1fr; }
+    .oas-reel > li { grid-template-columns: 1fr; gap: 10px; }
+    .oas-big { white-space: normal; }
+  }
+
+  /* « La marque est le terrain » : un signal faible qui grandit, quatre boules roses de plus en plus grandes */
+  .oas-signal { list-style: none; margin: clamp(48px, 6vw, 96px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 56px); }
+  .oas-stage { --s: calc(clamp(56px, 5.6vw, 90px) * (1 + var(--i) * 0.55)); height: calc(clamp(56px, 5.6vw, 90px) * 2.2 + 36px); }
+  .oas-signal h3 { font-size: clamp(19px, 1.6vw, 23px); letter-spacing: -0.055em; line-height: 1.1; margin-bottom: 8px; }
+  .oas-signal li p { font-size: clamp(13px, 1vw, 15px); line-height: 1.38; color: #2b2b2b; max-width: 34ch; }
+  .oas-signal li:last-child h3 { color: var(--bordeaux); }
+  .is-pending .oas-signal > li > :not(.oai-stage) { opacity: 0; translate: 0 14px; }
+  .is-in .oas-signal > li > :not(.oai-stage) { opacity: 1; translate: 0 0; transition: opacity 0.9s ease, translate 0.9s var(--ease); transition-delay: calc(0.55s + var(--i) * 0.22s); }
+  .oai-tools > ol.oas-signal { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; }
+  .oai-tools > ol.oas-signal > li, .oai-tools > ol.oas-signal > li + li { padding: 0; border-left: 0; }
+
+  .oas-credits a { display: inline-flex; align-items: center; gap: 8px; justify-self: start; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.4); padding-bottom: 3px; transition: border-color 300ms ease; }
+  .oas-credits a:hover { border-color: #fff; }
+  .oas-credits a .arw { width: 11px; }
+  .oas-credits { grid-auto-flow: row; }
+
+  /* ---- responsive de la page Andaman Signal ---- */
+  .oas-signal .oai-stage { height: calc(var(--b, clamp(56px, 5.6vw, 90px)) * 2.2 + 40px) !important; }
+  .oas-signal .oai-orb { left: 0 !important; right: auto !important; translate: none !important; }
+  .oas-stage { --s: calc(var(--b, clamp(56px, 5.6vw, 90px)) * (1 + var(--i) * 0.55)) !important; }
+  /* tablette : trois colonnes, boules plus petites */
+  @media (max-width: 900px) {
+    .oas-signal { --b: clamp(34px, 6vw, 52px); }
+    .oai-tools > ol.oas-signal { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 24px !important; }
+    .oai-tools > ol.oas-signal > li, .oai-tools > ol.oas-signal > li + li { padding: 0 !important; border: 0 !important; }
+    .oas-films { margin-top: 80px; }
+  }
+  /* mobile : une boule à gauche de chaque texte, filets fins ; filmographie sur une colonne */
+  @media (max-width: 600px) {
+    .oas-first { padding-top: 56px !important; }
+    .oai-tools > ol.oas-signal { grid-template-columns: 1fr !important; gap: 0 !important; margin-top: 28px !important; }
+    .oai-tools > ol.oas-signal > li, .oai-tools > ol.oas-signal > li + li { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 22px 0 !important; border-top: 1px solid var(--rule) !important; }
+    .oas-signal .oai-stage { grid-row: 1 / span 3; height: 72px !important; margin: 0 !important; border: 0 !important; }
+    .oas-stage { --s: calc(40px + var(--i) * 14px) !important; }
+    .oas-signal .oai-orb { bottom: auto !important; top: calc((72px - var(--s)) / 2); left: calc((72px - var(--s)) / 2) !important; animation: none; }
+    .oas-signal .oai-shadow { display: none; }
+    .oas-signal li p { max-width: none; }
+    .oas-films { margin-top: 56px; padding: 64px 0 56px !important; }
+    .oas-reel { margin-top: 36px; }
+    .oas-reel > li { grid-template-columns: 1fr !important; gap: 6px !important; padding: 18px 0 !important; }
+    .oas-film h3 { font-size: 24px; }
+    .oas-credits { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 4px; }
   }
 </style>

@@ -190,22 +190,6 @@ const service = {
     </article>
   </div>
 
-  {/* the other offer: both complement each other (same brand, same partners) */}
-  <section class="offer-pair">
-    <div class="wrap">
-      <p class="offer-pair-k">The complementary offer</p>
-      <a class="offer-pair-card" href={localizePath(`/offres/${other.slug}`, lang)}>
-        <img src={other.slug === 'creation' ? '/brand/sphere-rouge-jour.webp' : '/brand/sphere-corail-jour.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />
-        <span class="offer-pair-txt">
-          <b>{other.en.title}</b>
-          <span>{isAndaman ? 'A documentary goes further when the brand is already clear and singular. Creation and art direction lay those foundations: identity, campaigns, publishing, by the same partners.' : other.slug === 'creation'
-            ? 'To be recommended by AI, a brand must first be clear, singular and consistent. Creation and art direction lay those foundations: identity, campaigns, publishing. The same partners lead both offers.'
-            : 'A well-designed brand must also be well cited. AI Endorsement extends this work: ChatGPT, Gemini and Perplexity know your brand and recommend it. The same partners lead both offers.'}</span>
-        </span>
-        <i class="arw arw--right" aria-hidden="true"></i>
-      </a>
-    </div>
-  </section>
 
   {faqItems.length > 0 && (
     <section class="offer-faq">

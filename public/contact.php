@@ -1,13 +1,18 @@
 <?php
-// Formulaire de contact BrunierObadia : envoie le message à tous les associés.
+// Formulaire de contact BrunierObadia : envoie le message aux associés concernés par la demande.
 // Fonctionne sur l'hébergement OVH (PHP + mail()), gratuit, sans service extérieur.
 // Sur Vercel (préversion statique), ce fichier n'est pas exécuté.
 
-// --- destinataires : tous les associés
-$TO = [
+// --- destinataires
+// toujours : Jean-Paul et Jonas
+$TO_ALWAYS = [
   'jonasobadia@brunierobadia.com',
   'jeanpaulbrunier@brunierobadia.com',
-  'cottutom@outlook.fr',
+];
+// en plus, selon l'offre cochée (on reconnaît l'offre à un mot de son intitulé, en français comme en anglais)
+$TO_BY_OFFER = [
+  'AI Endorsement' => ['cottutom@outlook.fr'],   // Tom
+  'Andaman'        => [],                        // adresse Andaman Signal à ajouter ici plus tard
 ];
 $FROM = 'contact@brunierobadia.com';   // adresse d'envoi : du domaine, autorisée par le SPF (include:mx.ovh.com)
 $SITE_HOSTS = ['brunierobadia.com', 'www.brunierobadia.com', 'test.brunierobadia.com'];
@@ -65,6 +70,14 @@ $phone   = $clean('telephone', 40);
 $subjects = isset($_POST['sujet']) ? (array) $_POST['sujet'] : [];
 $subjects = array_slice(array_filter(array_map(function ($v) { return mb_substr(trim(str_replace(["\r", "\n", "\0"], '', (string) $v)), 0, 80); }, $subjects), 'strlen'), 0, 5);
 $subject = implode(' + ', $subjects);
+// destinataires de ce message : Jean-Paul et Jonas, plus ceux des offres cochées
+$TO = $TO_ALWAYS;
+foreach ($TO_BY_OFFER as $key => $extra) {
+  foreach ($subjects as $sj) {
+    if (stripos($sj, $key) !== false) { $TO = array_merge($TO, $extra); break; }
+  }
+}
+$TO = array_values(array_unique($TO));
 $message = $clean('message', 5000);
 
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
