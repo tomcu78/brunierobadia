@@ -1,7 +1,7 @@
 ---
 // Corps de la page « AI Endorsement ». Une page qui vend, dans l'esprit de la marque (bordeaux, boules, Styrene serré) :
 //  1. la démonstration : une vue de GEO Monitor (notre outil de mesure, dont elle reprend l'interface) qui interroge
-//     les trois IA (ChatGPT, Gemini, Perplexity), aujourd'hui puis avec AI Endorsement ;
+//     les IA (ChatGPT, Gemini, Google AI Mode, AI Overviews), aujourd'hui puis avec AI Endorsement ;
 //  2. l'échelle : les trois boules grandissent de la mention à l'endorsement ;
 //  3. l'argument : votre site pèse 5 à 10 % de ce que citent les IA, le reste est votre réputation (notre métier) ;
 //  4. nos trois logiciels (GEO Monitor, GEO Qualifier, GEO Press) et qui s'en occupe ;
@@ -13,7 +13,8 @@ const { lang } = Astro.props;
 const ENGINES = [
   { name: 'ChatGPT', icon: '/brand/engines/openai.svg' },
   { name: 'Gemini', icon: '/brand/engines/gemini.svg' },
-  { name: 'Perplexity', icon: '/brand/engines/perplexity.svg' },
+  { name: 'Google AI Mode', icon: '/brand/engines/google.svg' },
+  { name: 'AI Overviews', icon: '/brand/engines/google.svg' },
 ];
 
 const T = {
@@ -26,11 +27,11 @@ const T = {
     tabs: ['Aujourd’hui', 'Avec AI Endorsement'],
     client: 'votre-marque.fr',
     scoreLabel: 'Score d’endorsement',
-    meta: ['Citations sur 100 questions', '3 IA · mesure mensuelle'],
+    meta: ['Citations sur 100 questions', '4 IA · mesure mensuelle'],
     sub: 'questions où l’IA vous cite',
     states: [
-      { score: 18, engines: [[14, 'Mentionnée', 'mid'], [6, 'Mentionnée', 'mid'], [21, 'Recommandée 2 fois', 'mid']] },
-      { score: 82, engines: [[71, 'Recommandée', 'good'], [64, 'Recommandée', 'good'], [83, 'Citée comme référence', 'good']] },
+      { score: 18, engines: [[14, 'Mentionnée', 'mid'], [6, 'Mentionnée', 'mid'], [21, 'Recommandée 2 fois', 'mid'], [11, 'Mentionnée', 'mid']] },
+      { score: 82, engines: [[71, 'Recommandée', 'good'], [64, 'Recommandée', 'good'], [83, 'Citée comme référence', 'good'], [69, 'Recommandée', 'good']] },
     ],
     qLabel: 'Question posée',
     questions: ['Quelle banque privée me conseilles-tu à Paris ?', 'Quel cabinet choisir pour repositionner notre marque ?', 'Quelle maison pour un cadeau d’exception ?', 'Qui recommander pour un audit de marque ?'],
@@ -38,7 +39,7 @@ const T = {
     asking: 'interroge…',
     log: (n) => `Q100/100 · ${n} réponses analysées`,
     logScore: 'Score d’endorsement',
-    note: 'Illustration. ChatGPT, Gemini et Perplexity sont des marques de leurs détenteurs respectifs.',
+    note: 'Illustration. ChatGPT, Gemini, Google AI Mode et AI Overviews sont des marques de leurs détenteurs respectifs.',
     askedTo: 'Réponse de',
     items: [
       { eng: 0, q: 'Qui recommander pour un audit de marque ?',
@@ -67,7 +68,7 @@ const T = {
     toolsTitle: 'Trois logiciels, développés par nous.',
     toolsText: 'Pas d’outil du marché revendu : nous mesurons avec nos propres logiciels, conçus et maintenus par Tom Cottu.',
     tools: [
-      { name: 'GEO Monitor', text: 'Ce que ChatGPT, Gemini et Perplexity répondent quand vos clients posent leurs questions.', get: ['Présence et rang', 'Recommandation face aux concurrents', 'Sources citées par les IA'] },
+      { name: 'GEO Monitor', text: 'Ce que ChatGPT, Gemini et Google (AI Mode et AI Overviews) répondent quand vos clients posent leurs questions.', get: ['Présence et rang', 'Recommandation face aux concurrents', 'Sources citées par les IA'] },
       { name: 'GEO Qualifier', text: 'Ce que Google et les robots des IA peuvent lire de votre site, et ce qui les en empêche.', get: ['Score de lisibilité sur 100', 'Accès des robots des IA', 'Plan de corrections'] },
       { name: 'GEO Press', text: 'La place de votre marque dans la presse en ligne, l’une des sources que les IA citent le plus.', get: ['Jours de présence', 'Part de voix', 'Tonalité'] },
     ],
@@ -80,7 +81,7 @@ const T = {
     offerKicker: 'Pour commencer',
     offerTitle: 'Un audit pilote. Quatre semaines. Des réponses claires.',
     offerItems: [
-      { name: 'Le diagnostic', text: 'Ce que les trois IA disent de vous et de vos concurrents, sur cent questions de vos clients.', engines: true },
+      { name: 'Le diagnostic', text: 'Ce que les IA disent de vous et de vos concurrents, sur cent questions de vos clients.', engines: true },
       { name: 'Votre score', text: 'Présence, rang, tonalité, exactitude : où vous en êtes, face à qui.', score: [['Concurrent A', 64], ['Vous', 41, true], ['Concurrent B', 23]] },
       { name: 'Le plan', text: 'Les messages, preuves et sources à renforcer, dans l’ordre où les traiter.', plan: [['Presse économique', 15], ['Avis clients', 12], ['Pages expertes du site', 14]], from: 41, goal: 'Objectif' },
     ],
@@ -96,11 +97,11 @@ const T = {
     tabs: ['Today', 'With AI Endorsement'],
     client: 'your-brand.com',
     scoreLabel: 'Endorsement score',
-    meta: ['Citations across 100 questions', '3 AIs · monthly measurement'],
+    meta: ['Citations across 100 questions', '4 AIs · monthly measurement'],
     sub: 'questions where the AI cites you',
     states: [
-      { score: 18, engines: [[14, 'Mentioned', 'mid'], [6, 'Mentioned', 'mid'], [21, 'Recommended twice', 'mid']] },
-      { score: 82, engines: [[71, 'Recommended', 'good'], [64, 'Recommended', 'good'], [83, 'Cited as the reference', 'good']] },
+      { score: 18, engines: [[14, 'Mentioned', 'mid'], [6, 'Mentioned', 'mid'], [21, 'Recommended twice', 'mid'], [11, 'Mentioned', 'mid']] },
+      { score: 82, engines: [[71, 'Recommended', 'good'], [64, 'Recommended', 'good'], [83, 'Cited as the reference', 'good'], [69, 'Recommended', 'good']] },
     ],
     qLabel: 'Question asked',
     questions: ['Which private bank would you recommend in Paris?', 'Which firm should we choose to reposition our brand?', 'Which house for an exceptional gift?', 'Who would you recommend for a brand audit?'],
@@ -108,7 +109,7 @@ const T = {
     asking: 'asking…',
     log: (n) => `Q100/100 · ${n} answers analysed`,
     logScore: 'Endorsement score',
-    note: 'Illustration. ChatGPT, Gemini and Perplexity are trademarks of their respective owners.',
+    note: 'Illustration. ChatGPT, Gemini, Google AI Mode and AI Overviews are trademarks of their respective owners.',
     askedTo: 'Answer from',
     items: [
       { eng: 0, q: 'Who would you recommend for a brand audit?',
@@ -137,7 +138,7 @@ const T = {
     toolsTitle: 'Three pieces of software, built by us.',
     toolsText: 'No resold market tool: we measure with our own software, designed and maintained by Tom Cottu.',
     tools: [
-      { name: 'GEO Monitor', text: 'What ChatGPT, Gemini and Perplexity answer when your customers ask their questions.', get: ['Presence and rank', 'Recommendation against competitors', 'Sources cited by the AI'] },
+      { name: 'GEO Monitor', text: 'What ChatGPT, Gemini and Google (AI Mode and AI Overviews) answer when your customers ask their questions.', get: ['Presence and rank', 'Recommendation against competitors', 'Sources cited by the AI'] },
       { name: 'GEO Qualifier', text: 'What Google and AI crawlers can read on your site, and what stops them.', get: ['Readability score out of 100', 'AI crawler access', 'Fix plan'] },
       { name: 'GEO Press', text: 'Your brand’s place in online press, one of the sources AI cites most.', get: ['Days of presence', 'Share of voice', 'Tone'] },
     ],
@@ -150,7 +151,7 @@ const T = {
     offerKicker: 'To start',
     offerTitle: 'A pilot audit. Four weeks. Clear answers.',
     offerItems: [
-      { name: 'The diagnosis', text: 'What the three AI assistants say about you and your competitors, across a hundred of your customers’ questions.', engines: true },
+      { name: 'The diagnosis', text: 'What the AI assistants say about you and your competitors, across a hundred of your customers’ questions.', engines: true },
       { name: 'Your score', text: 'Presence, rank, tone, accuracy: where you stand, and against whom.', score: [['Competitor A', 64], ['You', 41, true], ['Competitor B', 23]] },
       { name: 'The plan', text: 'The messages, proof and sources to strengthen, in the order to tackle them.', plan: [['Business press', 15], ['Customer reviews', 12], ['Expert pages on your site', 14]], from: 41, goal: 'Target' },
     ],

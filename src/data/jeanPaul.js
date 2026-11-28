@@ -40,7 +40,7 @@ export const JP = {
         {
           h: 'Chez BrunierObadia',
           p: [
-            'Il conseille directions générales et comités exécutifs sur leur stratégie de marque. Il accompagne la création avec Jonas Obadia et pilote AI Endorsement avec Tom Cottu : la mesure et l’amélioration de ce que ChatGPT, Gemini et Perplexity disent d’une marque.',
+            'Il conseille directions générales et comités exécutifs sur leur stratégie de marque. Il accompagne la création avec Jonas Obadia et pilote AI Endorsement avec Tom Cottu : la mesure et l’amélioration de ce que ChatGPT, Gemini et Google (AI Mode et AI Overviews) disent d’une marque.',
           ],
           links: [
             ['BrunierObadia Création & Direction artistique', '/offres/creation'],
@@ -107,7 +107,7 @@ export const JP = {
         {
           h: 'At BrunierObadia',
           p: [
-            'He advises chief executives and executive committees on brand strategy. He works on creation with Jonas Obadia and steers AI Endorsement with Tom Cottu: measuring and improving what ChatGPT, Gemini and Perplexity say about a brand.',
+            'He advises chief executives and executive committees on brand strategy. He works on creation with Jonas Obadia and steers AI Endorsement with Tom Cottu: measuring and improving what ChatGPT, Gemini and Google (AI Mode and AI Overviews) say about a brand.',
           ],
           links: [
             ['BrunierObadia Creation & Art Direction', '/offres/creation'],

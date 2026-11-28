@@ -129,7 +129,7 @@ export const offers = [
       scope: 'De la mention à l\'endorsement dans les réponses des IA',
       lead: 'Jean-Paul Brunier · Tom Cottu',
       deliverables: [
-        'Audit : ce que ChatGPT, Gemini et Perplexity disent de votre marque et de vos concurrents',
+        'Audit : ce que ChatGPT, Gemini et Google (AI Mode et AI Overviews) disent de votre marque et de vos concurrents',
         'Score d\'endorsement : présence, rang, tonalité, exactitude',
         'Carte des questions où vous êtes absent et plan d\'action priorisé',
         'Stratégie : les messages, les preuves et les sources à renforcer',
@@ -145,7 +145,7 @@ export const offers = [
       scope: 'From mention to endorsement in AI answers',
       lead: 'Jean-Paul Brunier · Tom Cottu',
       deliverables: [
-        'Audit: what ChatGPT, Gemini and Perplexity say about your brand and your competitors',
+        'Audit: what ChatGPT, Gemini and Google (AI Mode and AI Overviews) say about your brand and your competitors',
         'Endorsement score: presence, rank, tone, accuracy',
         'Map of the questions where you are absent, and a prioritised action plan',
         'Strategy: the messages, proof and sources to strengthen',

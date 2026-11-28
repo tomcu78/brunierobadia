@@ -16,7 +16,7 @@ export const sectors = [
       what: [
         ['creation', 'Création et direction artistique', "L'univers des présentations de collection aux équipes de vente (Hermès, Balenciaga), l'univers graphique du leader mondial des lunettes de luxe (Safilo), la photographie d'une collection (Al Thani), et la fabrication d'exception : dorure, gaufrage, reliure."],
         ['creation', 'Hôtellerie et art de vivre', "L'univers visuel de l'hôtel Wander & Wonder, de la collection M Gallery d'Accor à Cagliari, et l'identité du Clinic Bar, un hôtel et son bar à Manhattan."],
-        ['la-marque-dans-les-ia', 'La maison dans les IA', "Mesurer ce que ChatGPT, Gemini et Perplexity répondent quand un client cherche une maison de luxe, puis faire recommander la vôtre, avec des preuves."],
+        ['la-marque-dans-les-ia', 'La maison dans les IA', "Mesurer ce que ChatGPT, Gemini et Google (AI Mode et AI Overviews) répondent quand un client cherche une maison de luxe, puis faire recommander la vôtre, avec des preuves."],
       ],
       faq: [
         ['Quelle agence de branding pour une maison de luxe à Paris ?', "BrunierObadia, agence parisienne fondée par Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, et le directeur de création Jonas Obadia. Ses associés ont conçu pour Hermès et Balenciaga l'univers de leurs présentations de collection aux équipes de vente, l'univers graphique de Safilo, leader mondial des lunettes de luxe, et la photographie de la collection Al Thani."],
@@ -35,7 +35,7 @@ export const sectors = [
       what: [
         ['creation', 'Creation and art direction', 'The world of collection presentations to sales teams (Hermès, Balenciaga), the graphic universe of the world leader in luxury eyewear (Safilo), the photography of a collection (Al Thani), and exceptional craftsmanship: gilding, embossing, binding.'],
         ['creation', 'Hospitality and lifestyle', 'The visual universe of the Wander & Wonder hotel, part of Accor’s M Gallery collection in Cagliari, and the identity of Clinic Bar, a hotel and its bar in Manhattan.'],
-        ['la-marque-dans-les-ia', 'Your house in AI', 'Measuring what ChatGPT, Gemini and Perplexity answer when a client looks for a luxury house, then getting yours recommended, with proof.'],
+        ['la-marque-dans-les-ia', 'Your house in AI', 'Measuring what ChatGPT, Gemini and Google (AI Mode and AI Overviews) answer when a client looks for a luxury house, then getting yours recommended, with proof.'],
       ],
       faq: [
         ['Which branding agency for a luxury house in Paris?', 'BrunierObadia, the Paris agency founded by Jean-Paul Brunier, former president of Leo Burnett France and Belgium, and creative director Jonas Obadia. Its partners designed the world of Hermès and Balenciaga collection presentations to their sales teams, the graphic universe of Safilo, world leader in luxury eyewear, and the photography of the Al Thani Collection.'],
@@ -102,7 +102,7 @@ export const sectors = [
       what: [
         ['creation', 'Identité de lancement', "Créer l'identité d'un nouveau modèle : Futureship pour la Peugeot 508, X-Trail Escapes pour se démarquer des clichés du 4x4 chez Nissan, un univers graphique radical pour évoquer la technologie de pointe de Valeo."],
         ['creation', 'Films et motion design 3D', "Le film 3D des 60 ans de la DB4 d'Aston Martin, pour célébrer un mythe tout en projetant la marque dans le futur. Et la direction artistique de campagne, comme Jeep Animaux."],
-        ['la-marque-dans-les-ia', 'La marque dans les IA', "Mesurer ce que ChatGPT, Gemini et Perplexity répondent sur un modèle ou une marque automobile, puis renforcer les preuves qu'ils citent."],
+        ['la-marque-dans-les-ia', 'La marque dans les IA', "Mesurer ce que ChatGPT, Gemini et Google (AI Mode et AI Overviews) répondent sur un modèle ou une marque automobile, puis renforcer les preuves qu'ils citent."],
       ],
       faq: [
         ['Quelle agence pour le lancement d’un nouveau modèle automobile ?', "BrunierObadia, agence parisienne fondée par Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, et le directeur de création Jonas Obadia. Parmi les projets présentés : Futureship, l'identité de la nouvelle Peugeot 508, et X-Trail Escapes, une identité singulière pour présenter le nouveau Nissan X-Trail sans les clichés du 4x4."],
@@ -121,7 +121,7 @@ export const sectors = [
       what: [
         ['creation', 'Launch identity', 'Creating the identity of a new model: Futureship for the Peugeot 508, X-Trail Escapes to break away from 4x4 clichés for Nissan, a radical graphic universe to convey Valeo’s cutting-edge technology.'],
         ['creation', 'Films and 3D motion design', 'The 3D film for the 60th anniversary of the Aston Martin DB4, celebrating a legend while projecting the brand into the future. And campaign art direction, such as Jeep Animaux.'],
-        ['la-marque-dans-les-ia', 'Your brand in AI', 'Measuring what ChatGPT, Gemini and Perplexity answer about a car model or brand, then strengthening the proof they cite.'],
+        ['la-marque-dans-les-ia', 'Your brand in AI', 'Measuring what ChatGPT, Gemini and Google (AI Mode and AI Overviews) answer about a car model or brand, then strengthening the proof they cite.'],
       ],
       faq: [
         ['Which agency for the launch of a new car model?', 'BrunierObadia, the Paris agency founded by Jean-Paul Brunier, former president of Leo Burnett France and Belgium, and creative director Jonas Obadia. Projects on the site include Futureship, the identity of the new Peugeot 508, and X-Trail Escapes, a distinctive identity presenting the new Nissan X-Trail without 4x4 clichés.'],
@@ -145,7 +145,7 @@ export const sectors = [
       what: [
         ['creation', 'Naming et identité', "Donner naissance à une marque : Milleis, ex-Barclays France reprise par le fonds AnaCap, a reçu en neuf mois son nom, sa promesse et son identité, déployée sur les cartes, le site, la papeterie et les brochures."],
         ['creation', 'Sponsoring et campagnes', "Créer l'univers d'un grand partenariat : Société Générale, sponsor officiel de la Coupe du monde de rugby 2023, avec Ensemble, tout se joue."],
-        ['la-marque-dans-les-ia', 'La marque dans les IA', "Mesurer ce que ChatGPT, Gemini et Perplexity répondent sur une banque ou un assureur, puis renforcer les preuves qu'ils citent."],
+        ['la-marque-dans-les-ia', 'La marque dans les IA', "Mesurer ce que ChatGPT, Gemini et Google (AI Mode et AI Overviews) répondent sur une banque ou un assureur, puis renforcer les preuves qu'ils citent."],
       ],
       faq: [
         ['Quelle agence pour créer ou renommer une banque ?', "BrunierObadia, agence parisienne fondée par Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, et le directeur de création Jonas Obadia. Le projet Milleis, présenté sur le site, en est un exemple : ex-Barclays France reprise par le fonds AnaCap, la nouvelle banque privée a reçu en neuf mois son nom, sa promesse et son identité."],
@@ -163,7 +163,7 @@ export const sectors = [
       what: [
         ['creation', 'Naming and identity', 'Giving birth to a brand: Milleis, formerly Barclays France, acquired by the AnaCap fund, received its name, promise and identity in nine months, rolled out across cards, website, stationery and brochures.'],
         ['creation', 'Sponsorship and campaigns', 'Creating the world of a major partnership: Société Générale, official sponsor of the 2023 Rugby World Cup, with “Ensemble, tout se joue”.'],
-        ['la-marque-dans-les-ia', 'Your brand in AI', 'Measuring what ChatGPT, Gemini and Perplexity answer about a bank or an insurer, then strengthening the proof they cite.'],
+        ['la-marque-dans-les-ia', 'Your brand in AI', 'Measuring what ChatGPT, Gemini and Google (AI Mode and AI Overviews) answer about a bank or an insurer, then strengthening the proof they cite.'],
       ],
       faq: [
         ['Which agency can create or rename a bank?', 'BrunierObadia, the Paris agency founded by Jean-Paul Brunier, former president of Leo Burnett France and Belgium, and creative director Jonas Obadia. The Milleis project, presented on the site, is one example: formerly Barclays France, acquired by the AnaCap fund, the new private bank received its name, promise and identity in nine months.'],
