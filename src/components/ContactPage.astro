@@ -117,11 +117,16 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
       if (!done) { st.textContent = st.dataset.ok; st.className = 'ct-status ct-field--full is-ok'; return; }
       const d = new Date();
       done.querySelector('[data-done-time]').textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-      f.hidden = true; done.hidden = false;
-      requestAnimationFrame(() => requestAnimationFrame(() => done.classList.add('is-in')));
-      done.focus({ preventScroll: true });
-      const top = done.getBoundingClientRect().top;
-      if (top < 80 || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - 140, behavior: 'smooth' });
+      // le formulaire s'efface (fondu vers le haut), puis le panneau prend sa place
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      f.classList.add('is-leaving');
+      setTimeout(() => {
+        f.hidden = true; f.classList.remove('is-leaving'); done.hidden = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => done.classList.add('is-in')));
+        done.focus({ preventScroll: true });
+        const top = done.getBoundingClientRect().top;
+        if (top < 80 || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - 140, behavior: reduce ? 'auto' : 'smooth' });
+      }, reduce || !f.offsetParent ? 0 : 420);
     };
     done?.querySelector('[data-again]')?.addEventListener('click', () => {
       done.classList.remove('is-in'); done.hidden = true; f.hidden = false;
@@ -181,6 +186,8 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
   .ct-status.is-ko { color: var(--bordeaux); }
   /* confirmation : boules qui roulent en place (rebond doux), puis titre dévoilé ligne par ligne */
   .ct-form[hidden] { display: none; }
+  .ct-form { transition: opacity 400ms ease, transform 420ms cubic-bezier(.4, 0, 1, 1), filter 400ms ease; }
+  .ct-form.is-leaving { opacity: 0; transform: translateY(-18px); filter: blur(2px); pointer-events: none; }
   .ct-done { padding: clamp(32px, 4vw, 64px) 0 clamp(16px, 2vw, 32px); outline: none; }
   .ct-done-orbs { display: flex; gap: clamp(10px, 1.2vw, 18px); height: clamp(64px, 6vw, 96px); }
   .ct-done-orbs img { width: auto; height: 100%; opacity: 0; transform: translateX(-60px) rotate(-120deg) scale(0.6); }
