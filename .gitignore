@@ -27,5 +27,5 @@ lighthouse-seo.json
 # Polices Styrene d'essai (usage privé uniquement, jamais en ligne)
 public/fonts/styrene/
 
-# Réglages locaux de Claude Code
+# Réglages locaux de l’éditeur
 .claude/

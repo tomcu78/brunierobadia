@@ -18,4 +18,12 @@ for (const f of files) {
   if (corpus.includes(basename(f))) continue;                     // référencé quelque part : on garde
   bytes += statSync(f).size; unlinkSync(f); n++;
 }
+// logos clients : le site affiche leur version normalisée (/logos/norm/), jamais l'original ; un original
+// que rien ne référence n'est pas envoyé
+const normMap = JSON.parse(readFileSync('src/data/logoNorm.json', 'utf8'));
+for (const src of Object.keys(normMap)) {
+  const f = join(DIST, src);
+  if (!existsSync(f) || corpus.includes(basename(f))) continue;
+  bytes += statSync(f).size; unlinkSync(f); n++;
+}
 console.log(`prune-dist : ${n} originaux retirés, ${(bytes / 1e6).toFixed(1)} Mo gagnés`);
