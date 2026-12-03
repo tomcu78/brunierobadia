@@ -85,7 +85,7 @@ const href = (slug) => localizePath(`/projets/${slug}`, lang);
         const logo = logos[key(b.name)];
         const ls = logo && logoSize(logo.src, 44);   // poids visuel égal pour tous les logos
         const inner = logo
-          ? <><img src={ls ? ls.src : logo.src} alt="" width={ls?.w} height={ls?.h} style={ls ? `--lh:${ls.size}` : ''} loading={i < 24 ? 'eager' : 'lazy'} decoding="async" class={logo.dark ? 'is-light' : ''} /><span class="cl-cap">{b.name}</span></>
+          ? <><img src={ls ? ls.src : logo.src} alt="" width={ls?.w ?? logo.w} height={ls?.h ?? logo.h} style={ls ? `--lh:${ls.size}` : ''} loading={i < 24 ? 'eager' : 'lazy'} decoding="async" class={logo.dark ? 'is-light' : ''} /><span class="cl-cap">{b.name}</span></>
           : <span class="cl-name">{b.name}</span>;
         return (
           <li data-s={b.sectors.join(' ')} class={slug ? 'has-case' : ''} style={`--i:${i}`}>

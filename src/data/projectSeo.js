@@ -27,6 +27,6 @@ export const projectSeo = {
   'ullens-foundation-if-only-for-a-second': { fr: 'Fondation Ullens : If Only for a Second', en: 'Ullens Foundation: If Only for a Second' },
   'samsung-generations': { fr: 'Samsung : direction artistique', en: 'Samsung: art direction' },
   'atlantic-heat-is-life': { fr: 'Atlantic : direction artistique de Heat is Life', en: 'Atlantic: art direction for Heat is Life' },
-  'k-s-brasil-identite-visuelle-site-web': { fr: 'K&S Brasil : identité visuelle et site web', en: 'K&S Brasil: visual identity and website' },
+  'k-s-brasil-identite-visuelle-site-web': { fr: 'K&S Brasil : identité visuelle et site web', en: 'K&S Brasil: brand identity and website' },
   'wander-wonder-hotel-accor-m-gallery-cagliari': { fr: 'MGallery Cagliari : identité de l’hôtel Wander & Wonder', en: 'Accor MGallery Cagliari: Wander & Wonder hotel identity' },
 };

@@ -31,8 +31,8 @@ const relEn = localizePath(path, 'en');
 const brandSuffix = ` – ${SITE.name}`;
 let pageTitle = !title ? (lang === 'fr' ? `${SITE.name} – Branding et direction artistique, Paris` : `${SITE.name} – ${SITE.tagline[lang]}`) : title.includes(SITE.name) || title.length + brandSuffix.length > 60 ? title : `${title}${brandSuffix}`;
 if (pageTitle.length > 60 && pageTitle.endsWith(brandSuffix)) pageTitle = pageTitle.slice(0, -brandSuffix.length);
-// description : 160 caractères au plus, coupée sur un mot (au-delà, Google tronque au hasard)
-const description = rawDescription.length <= 160 ? rawDescription : rawDescription.slice(0, 157).replace(/[\s,;:–-]+\S*$/, '') + '…';
+// description : 145 caractères au plus, coupée sur un mot (au-delà, Google tronque au hasard)
+const description = rawDescription.length <= 145 ? rawDescription : rawDescription.slice(0, 142).replace(/[\s,;:–-]+\S*$/, '') + '…';
 const ogImage = image.startsWith('http') ? image : abs(image);
 const home = localizePath('/', lang);
 const nav = [

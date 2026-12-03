@@ -85,7 +85,7 @@ const offerTitle = (slug) => offers.find((o) => o.slug === slug)?.[lang]?.title 
       const logo = logos[key(b.name)];
       return (
         <li>{logo
-          ? <><img src={logo.src} alt="" loading="lazy" decoding="async" class={logo.dark ? 'is-light' : ''} /><span class="cl-cap">{b.name}</span></>
+          ? <><img src={logo.src} alt="" width={logo.w} height={logo.h} loading="lazy" decoding="async" class={logo.dark ? 'is-light' : ''} /><span class="cl-cap">{b.name}</span></>
           : <span class="cl-name">{b.name}</span>}
         </li>
       );
