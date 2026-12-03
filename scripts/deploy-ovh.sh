@@ -53,6 +53,4 @@ lftp --env-password -u "$FTP_USER" "sftp://$FTP_HOST" -e "$LFTP_SET mkdir -p $RE
 unset LFTP_PASSWORD FTP_PASS
 
 echo
-echo "Envoi terminé. L'ancien site (www/) est intact."
-echo "Étape suivante : tester ${REMOTE_DIR}/ sur l'adresse de test, puis basculer dans le Multisite OVH"
-echo "(voir 04_Site_Web/MISE-EN-LIGNE-OVH.md)."
+echo "Envoi terminé : le site en ligne (https://www.brunierobadia.com) est à jour."
