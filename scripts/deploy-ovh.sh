@@ -18,26 +18,41 @@ if ! command -v lftp >/dev/null 2>&1; then
   exit 1
 fi
 
-read -r -p "Serveur FTP OVH (ex. ftp.cluster0XX.hosting.ovh.net) : " FTP_HOST
-read -r -p "Identifiant FTP : " FTP_USER
-read -r -p "Dossier de destination sur le serveur [site-2026] : " REMOTE_DIR
-REMOTE_DIR=${REMOTE_DIR:-site-2026}
+read -r -p "Serveur FTP OVH [ftp.cluster129.hosting.ovh.net] : " FTP_HOST
+FTP_HOST=${FTP_HOST:-ftp.cluster129.hosting.ovh.net}
+read -r -p "Identifiant FTP [bruniei] : " FTP_USER
+FTP_USER=${FTP_USER:-bruniei}
+read -r -p "Dossier de destination sur le serveur [brunierobadia] : " REMOTE_DIR
+REMOTE_DIR=${REMOTE_DIR:-brunierobadia}
 if [ "$REMOTE_DIR" = "www" ]; then
   echo "Par sécurité, ce script n'écrit pas dans www/ (l'ancien site). Choisissez un autre dossier."
   exit 1
 fi
-read -r -s -p "Mot de passe FTP (rien ne s'affiche) : " FTP_PASS; echo
+# mot de passe : lu dans le trousseau du Mac (élément « MDP OVH »), sinon demandé
+FTP_PASS=$(security find-generic-password -a "$FTP_USER" -s "MDP OVH" -w 2>/dev/null || true)
+if [ -z "$FTP_PASS" ]; then read -r -s -p "Mot de passe FTP (rien ne s'affiche) : " FTP_PASS; echo; else echo "Mot de passe FTP lu dans le trousseau."; fi
 
 echo "→ Construction du site…"
 npm run build >/dev/null
 test -f dist/index.html && test -f dist/.htaccess && test -f dist/contact.php || { echo "dist/ incomplet : arrêt."; exit 1; }
 
-echo "→ Envoi dans $REMOTE_DIR/ (fichiers cachés compris)…"
 export LFTP_PASSWORD="$FTP_PASS"
-lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "mkdir -p $REMOTE_DIR; mirror -R --no-perms --verbose=0 --exclude-glob .DS_Store dist $REMOTE_DIR; cls -a $REMOTE_DIR/.htaccess; bye"
+# SFTP (port 22) : chiffré, plus fiable que le FTP simple ; 4 fichiers à la fois ; on réessaie si la connexion lâche
+LFTP_SET="set sftp:auto-confirm yes; set net:timeout 20; set net:max-retries 5; set net:reconnect-interval-base 3;"
+# sauvegarde complète de l'ancien site (www/) sur le Mac, une seule fois, avant tout envoi
+BACKUP="$HOME/Desktop/BrunierObadia/90_Archives/Ancien-site-www_serveur-OVH"
+if [ -z "$(find "$BACKUP" -type f 2>/dev/null | head -1)" ]; then
+  echo "→ Sauvegarde de l'ancien site (www/) dans ${BACKUP}…"
+  mkdir -p "$BACKUP"
+  lftp --env-password -u "$FTP_USER" "sftp://$FTP_HOST" -e "$LFTP_SET mirror --parallel=4 --no-perms --verbose=0 www \"$BACKUP\"; bye" || { echo "Sauvegarde impossible : arrêt, rien n'a été envoyé."; exit 1; }
+  echo "   $(find "$BACKUP" -type f | wc -l | tr -d ' ') fichiers sauvegardés."
+fi
+
+echo "→ Envoi dans ${REMOTE_DIR}/ (fichiers cachés compris)…"
+lftp --env-password -u "$FTP_USER" "sftp://$FTP_HOST" -e "$LFTP_SET mkdir -p $REMOTE_DIR; mirror -R --parallel=4 --only-newer --no-perms --verbose=0 --exclude-glob .DS_Store dist $REMOTE_DIR; cls -a ${REMOTE_DIR}/.htaccess; bye"
 unset LFTP_PASSWORD FTP_PASS
 
 echo
 echo "Envoi terminé. L'ancien site (www/) est intact."
-echo "Étape suivante : tester $REMOTE_DIR/ sur l'adresse de test, puis basculer dans le Multisite OVH"
+echo "Étape suivante : tester ${REMOTE_DIR}/ sur l'adresse de test, puis basculer dans le Multisite OVH"
 echo "(voir 04_Site_Web/MISE-EN-LIGNE-OVH.md)."
