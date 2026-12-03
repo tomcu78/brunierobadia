@@ -9,7 +9,7 @@ export const sectors = [
     projects: ['hermes-maison-hermes-les-podiums', 'balenciaga-global-retail-meeting-2023', 'safilo-group-oeil-pour-oeil', 'al-thani-collection-comment-saisir-une-passion-eclectique', 'wander-wonder-hotel-accor-m-gallery-cagliari', 'clinic-bar-nyc-brand-design'],
     fr: {
       nav: 'Luxe et joaillerie',
-      title: 'Branding et direction artistique pour le luxe, Paris',
+      title: 'Direction artistique pour les maisons de luxe, Paris',
       desc: "L'agence de Jean-Paul Brunier (ex-Leo Burnett France) : identité, direction artistique et édition pour le luxe : Hermès, Balenciaga, Safilo, la collection Al Thani.",
       h1: 'Luxe, joaillerie et art de vivre',
       lead: "BrunierObadia est une agence parisienne de branding et de direction artistique pour les maisons de luxe, fondée par Jean-Paul Brunier, ancien président de Leo Burnett France et Belgique, et le directeur de création Jonas Obadia. Ses associés ont travaillé pour Hermès, Balenciaga, Cartier, Dior, Chanel et Guerlain.",
@@ -28,7 +28,7 @@ export const sectors = [
     },
     en: {
       nav: 'Luxury and jewellery',
-      title: 'Branding agency for luxury and jewellery houses in Paris',
+      title: 'Art direction for luxury and jewellery houses, Paris',
       desc: 'The agency of Jean-Paul Brunier (ex-Leo Burnett France): identity, art direction and publishing for luxury: Hermès, Balenciaga, Safilo, the Al Thani Collection.',
       h1: 'Luxury, jewellery and lifestyle',
       lead: 'BrunierObadia is a Paris branding and art direction agency for luxury houses, founded by Jean-Paul Brunier, former president of Leo Burnett France and Belgium, and creative director Jonas Obadia. Its partners have worked for Hermès, Balenciaga, Cartier, Dior, Chanel and Guerlain.',

@@ -98,6 +98,7 @@ let n = 1;
         {deliverables && <div><dt>{L.deliv}</dt><dd>{deliverables}</dd></div>}
       </dl>
       <div class="cs-text">
+        <h2 class="sr-only">{lang === 'fr' ? `Le projet ${project.client}` : `The ${project.client} project`}</h2>
         {paragraphs.length ? paragraphs.map((p) => <p>{p}</p>) : <p>{title}. {L.fallback}</p>}
         <a class="btn" href={localizePath('/contact', lang)}>{L.cta} <span class="ico" aria-hidden="true">↗</span></a>
       </div>
