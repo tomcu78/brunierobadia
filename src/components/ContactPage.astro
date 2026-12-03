@@ -11,10 +11,10 @@ const T = {
     title: 'Parlons de votre marque.',
     lead: 'Un projet, une marque à construire, ou une question sur sa place dans les réponses des IA : votre message arrive directement chez les associés.',
     form: { k: 'Écrire aux associés', name: 'Nom', company: 'Société', email: 'E-mail', phone: 'Téléphone', subject: 'Sujet', multi: 'plusieurs choix possibles', message: 'Votre message', optional: 'facultatif', send: 'Envoyer le message', sending: 'Envoi…',
-      subjects: ['BrunierObadia Création & Direction artistique', 'BrunierObadia AI Endorsement', 'Andaman Signal', 'Autre demande'],
+      subjects: ['BrunierObadia Création & Direction artistique', 'BrunierObadia AI Endorsement', 'BrunierObadia Andaman Signal', 'Autre demande'],
       to: 'Votre message est envoyé à Jonas Obadia, Jean-Paul Brunier et Tom Cottu. Vos coordonnées servent uniquement à vous répondre et sont conservées au plus trois ans.',
       privacy: 'Politique de confidentialité',
-      ok: 'Merci, votre message a bien été envoyé aux associés.', ko: 'L’envoi a échoué. Appelez-nous au 01 89 71 33 00.' },
+      ok: 'Merci, votre message a bien été envoyé aux associés.', doneK: 'Message envoyé', doneT: 'Bien reçu.', doneP: 'Votre message est entre les mains des associés. Nous vous répondons par e-mail, à l’adresse que vous nous avez laissée.', again: 'Écrire un autre message', ko: 'L’envoi a échoué. Appelez-nous au 01 89 71 33 00.' },
     address: 'Adresse',
     phone: 'Téléphone',
     offers: 'Nos offres',
@@ -24,10 +24,10 @@ const T = {
     title: 'Let’s talk about your brand.',
     lead: 'A project, a brand to build, or a question about its place in AI answers: your message goes straight to the partners.',
     form: { k: 'Write to the partners', name: 'Name', company: 'Company', email: 'E-mail', phone: 'Phone', subject: 'Subject', multi: 'more than one possible', message: 'Your message', optional: 'optional', send: 'Send message', sending: 'Sending…',
-      subjects: ['BrunierObadia Creation & Art Direction', 'BrunierObadia AI Endorsement', 'Andaman Signal', 'Other request'],
+      subjects: ['BrunierObadia Creation & Art Direction', 'BrunierObadia AI Endorsement', 'BrunierObadia Andaman Signal', 'Other request'],
       to: 'Your message is sent to Jonas Obadia, Jean-Paul Brunier and Tom Cottu. Your details are only used to reply to you and are kept for three years at most.',
       privacy: 'Privacy policy',
-      ok: 'Thank you, your message has been sent to the partners.', ko: 'Sending failed. Please call us at +33 1 89 71 33 00.' },
+      ok: 'Thank you, your message has been sent to the partners.', doneK: 'Message sent', doneT: 'Received.', doneP: 'Your message is now with the partners. We will reply by e-mail, to the address you left us.', again: 'Write another message', ko: 'Sending failed. Please call us at +33 1 89 71 33 00.' },
     address: 'Address',
     phone: 'Phone',
     offers: 'Our offers',
@@ -72,6 +72,16 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
     </div>
     <p class="ct-status ct-field--full" role="status" aria-live="polite" data-status data-ok={T.form.ok} data-ko={T.form.ko}></p>
   </form>
+  {/* confirmation après envoi : les trois boules de la marque arrivent, puis le titre se dévoile */}
+  <div class="ct-done" data-done hidden tabindex="-1">
+    <div class="ct-done-orbs" aria-hidden="true">
+      {['rose', 'corail', 'rouge'].map((c, i) => <img src={`/brand/sphere-${c}-jour-128.webp`} alt="" width="128" height="128" style={`--i:${i}`} />)}
+    </div>
+    <p class="ct-done-k">{T.form.doneK} · <span data-done-time></span></p>
+    <p class="ct-done-t"><span>{T.form.doneT}</span></p>
+    <p class="ct-done-p">{T.form.doneP}</p>
+    <button class="ct-again" type="button" data-again>{T.form.again} <i class="arw arw--right" aria-hidden="true"></i></button>
+  </div>
 </section>
 
 <section class="ct-info">
@@ -102,7 +112,22 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
     const st = f.querySelector('[data-status]'), btn = f.querySelector('.ct-send'), lbl = btn.querySelector('span');
     const t0 = performance.now();                                   // temps passé sur le formulaire (indépendant de l'horloge de l'ordinateur)
     const q = new URLSearchParams(location.search);
-    if (q.has('envoye')) { st.textContent = st.dataset.ok; st.className = 'ct-status ct-field--full is-ok'; }
+    const done = document.querySelector('[data-done]');
+    const showDone = () => {
+      if (!done) { st.textContent = st.dataset.ok; st.className = 'ct-status ct-field--full is-ok'; return; }
+      const d = new Date();
+      done.querySelector('[data-done-time]').textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      f.hidden = true; done.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => done.classList.add('is-in')));
+      done.focus({ preventScroll: true });
+      const top = done.getBoundingClientRect().top;
+      if (top < 80 || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - 140, behavior: 'smooth' });
+    };
+    done?.querySelector('[data-again]')?.addEventListener('click', () => {
+      done.classList.remove('is-in'); done.hidden = true; f.hidden = false;
+      f.querySelector('input[name="nom"]')?.focus();
+    });
+    if (q.has('envoye')) showDone();
     if (q.has('erreur')) { st.textContent = st.dataset.ko; st.className = 'ct-status ct-field--full is-ko'; }
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -111,7 +136,7 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
         f.querySelector('[data-t]').value = String(Math.round(performance.now() - t0));
         const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
         const j = await r.json().catch(() => null);
-        if (r.ok && j && j.ok) { f.reset(); st.textContent = j.message || st.dataset.ok; st.classList.add('is-ok'); }
+        if (r.ok && j && j.ok) { f.reset(); st.textContent = ''; showDone(); }
         else { st.textContent = (j && j.message) || st.dataset.ko; st.classList.add('is-ko'); }
       } catch { st.textContent = st.dataset.ko; st.classList.add('is-ko'); }
       btn.disabled = false; lbl.textContent = btn.dataset.label;
@@ -154,6 +179,29 @@ const ORBS = { creation: '/brand/sphere-rouge-jour.webp', 'la-marque-dans-les-ia
   .ct-status { margin: 18px 0 0; min-height: 1.4em; font-size: 15px; }
   .ct-status.is-ok { color: #1f7a3d; }
   .ct-status.is-ko { color: var(--bordeaux); }
+  /* confirmation : boules qui roulent en place (rebond doux), puis titre dévoilé ligne par ligne */
+  .ct-form[hidden] { display: none; }
+  .ct-done { padding: clamp(32px, 4vw, 64px) 0 clamp(16px, 2vw, 32px); outline: none; }
+  .ct-done-orbs { display: flex; gap: clamp(10px, 1.2vw, 18px); height: clamp(64px, 6vw, 96px); }
+  .ct-done-orbs img { width: auto; height: 100%; opacity: 0; transform: translateX(-60px) rotate(-120deg) scale(0.6); }
+  .ct-done.is-in .ct-done-orbs img { animation: ctOrb 900ms cubic-bezier(.34, 1.4, .64, 1) forwards, ctBreathe 4.2s ease-in-out 1.2s infinite; animation-delay: calc(var(--i) * 110ms), calc(1.2s + var(--i) * 0.4s); }
+  @keyframes ctOrb { 0% { opacity: 0; transform: translateX(-60px) rotate(-120deg) scale(0.6); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  @keyframes ctBreathe { 0%, 100% { transform: none; } 50% { transform: translateY(-4px) scale(1.03); } }
+  .ct-done-k { margin: clamp(28px, 3vw, 44px) 0 0 !important; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bordeaux); opacity: 0; transition: opacity 500ms ease 380ms; }
+  .ct-done-t { margin: 14px 0 0 !important; overflow: hidden; font-family: var(--sans); font-size: clamp(2.4rem, 1.2rem + 4.4vw, 5.4rem); letter-spacing: -0.05em; line-height: 1; color: var(--ink); }
+  .ct-done-t span { display: inline-block; transform: translateY(105%); transition: transform 900ms cubic-bezier(.16, 1, .3, 1) 420ms; }
+  .ct-done-p { margin: 22px 0 0 !important; max-width: 52ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: #2b2b2b; opacity: 0; transform: translateY(10px); transition: opacity 600ms ease 700ms, transform 600ms cubic-bezier(.16, 1, .3, 1) 700ms; }
+  .ct-done.is-in .ct-done-k { opacity: 1; }
+  .ct-done.is-in .ct-done-t span { transform: none; }
+  .ct-done.is-in .ct-done-p { opacity: 1; transform: none; }
+  .ct-again { display: inline-flex; align-items: center; gap: 14px; margin-top: 32px; padding: 0 0 6px; border: 0; border-bottom: 1px solid var(--ink); background: none; font-family: var(--sans-a); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); cursor: pointer; opacity: 0; transition: opacity 500ms ease 950ms, color 200ms ease, border-color 200ms ease; }
+  .ct-again .arw { width: 15px; transition: transform 220ms ease; }
+  .ct-again:hover { color: var(--bordeaux); border-color: var(--bordeaux); }
+  .ct-again:hover .arw { transform: translateX(3px); }
+  .ct-done.is-in .ct-again { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .ct-done *, .ct-done-orbs img { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
   .ct-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   @media (max-width: 800px) { .ct-form { grid-template-columns: minmax(0, 1fr); } .ct-send { width: 100%; } }
 

@@ -6,11 +6,12 @@
 // --- destinataires
 // toujours : Jean-Paul et Jonas
 $TO_ALWAYS = [
-  'cottutom@outlook.fr',   // Tom (seul destinataire pour l'instant)
+  'jonasobadia@brunierobadia.com',
+  'jeanpaulbrunier@brunierobadia.com',
 ];
 // en plus, selon l'offre cochée (on reconnaît l'offre à un mot de son intitulé, en français comme en anglais)
 $TO_BY_OFFER = [
-  'AI Endorsement' => [],
+  'AI Endorsement' => ['cottutom@outlook.fr'],   // Tom
   'Andaman'        => [],                        // adresse Andaman Signal à ajouter ici plus tard
 ];
 $FROM = 'contact@brunierobadia.com';   // adresse d'envoi : du domaine, autorisée par le SPF (include:mx.ovh.com)
