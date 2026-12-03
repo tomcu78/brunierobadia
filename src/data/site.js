@@ -167,7 +167,7 @@ export const offers = [
     code: 'DISCIPLINE // 03',
     accent: '#fe0073',
     fr: {
-      title: 'Andaman Signal',
+      title: 'BrunierObadia Andaman Signal',
       text: 'Plus qu’une histoire, des signaux. Un studio de documentaires pour les marques qui veulent montrer ce qu’elles font, plutôt que ce qu’elles vendent, avec Andaman Films.',
       scope: 'Le documentaire de marque, avec Andaman Films',
       lead: 'Jean-Paul Brunier · Jonas Obadia · Philippe de Bourbon',
@@ -182,7 +182,7 @@ export const offers = [
       standard: 'Un objet documentaire, jamais un habillage publicitaire',
     },
     en: {
-      title: 'Andaman Signal',
+      title: 'BrunierObadia Andaman Signal',
       text: 'More than a story: signals. A documentary studio for brands that want to show what they do rather than what they sell, with Andaman Films.',
       scope: 'Brand documentaries, with Andaman Films',
       lead: 'Jean-Paul Brunier · Jonas Obadia · Philippe de Bourbon',

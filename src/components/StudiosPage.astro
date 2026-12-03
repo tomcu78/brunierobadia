@@ -83,7 +83,7 @@ const T = {
       person: {
         kicker: 'Associé · Andaman Films',
         name: 'Philippe de Bourbon',
-        role: 'Co-fondateur d’Andaman Signal',
+        role: 'Co-fondateur de BrunierObadia Andaman Signal',
         bio: [
           'Andaman Films, fondée en 2020, développe et produit des documentaires unitaires et des séries pour le cinéma et la télévision.',
           '« Une marque ne se raconte plus : elle se donne à voir, elle donne à penser et à s’émouvoir. »',
@@ -167,7 +167,7 @@ const T = {
       person: {
         kicker: 'Partner · Andaman Films',
         name: 'Philippe de Bourbon',
-        role: 'Co-founder of Andaman Signal',
+        role: 'Co-founder of BrunierObadia Andaman Signal',
         bio: [
           'Andaman Films, founded in 2020, develops and produces one-off documentaries and series for cinema and television.',
           '“A brand no longer tells its story: it lets itself be seen, it makes people think and feel.”',
@@ -268,16 +268,8 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   </article>
 </section>
 
-<!-- Andaman Signal : le studio de documentaires fondé avec Andaman Films, même mise en page que Jonas et Tom -->
+<!-- Philippe de Bourbon, associé Andaman Films -->
 <section class="st-duo" data-st-reveal>
-  <article class="st-mate" id="andaman-signal">
-    <p class="st-kicker">{T.andaman.kicker}</p>
-    <h2 class="st-mate-name">{T.andaman.name}</h2>
-    <p class="st-role">{T.andaman.role}</p>
-    <div class="st-mate-bio">{T.andaman.bio.map((b) => <p>{b}</p>)}</div>
-    <p class="st-focus">{T.andaman.focus}</p>
-    <p class="st-mate-k"><a class="st-mate-link" href={localizePath('/offres/andaman-signal', lang)}>{T.andaman.cta} →</a></p>
-  </article>
   <article class="st-mate" id="philippe-de-bourbon">
     <p class="st-kicker">{T.andaman.person.kicker}</p>
     <h2 class="st-mate-name">{T.andaman.person.name}</h2>

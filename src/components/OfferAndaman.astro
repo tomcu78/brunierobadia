@@ -32,6 +32,9 @@ const T = {
       { name: 'Ce qui se construit avant que ça n’existe', text: 'Documenter la genèse d’un projet, d’une collection ou d’un lieu, du chantier ou du laboratoire jusqu’au premier objet.' },
     ],
     filmsK: 'Andaman Films · filmographie',
+    pK: 'Associé · Andaman Films',
+    pRole: 'Co-fondateur de BrunierObadia Andaman Signal',
+    pBio: ['Philippe de Bourbon dirige Andaman Films, fondée en 2020, qui développe et produit des documentaires unitaires et des séries pour le cinéma et la télévision.', '« Une marque ne se raconte plus : elle se donne à voir, elle donne à penser et à s’émouvoir. »'],
     filmsTitle: 'Des films réalisés pour le cinéma et la télévision.',
     filmsText: 'Andaman Films développe et produit des documentaires et des séries depuis 2020, pour CANAL+, ARTE, CNN Films, NDR et Planète+. Le même savoir-faire, mis au service des marques.',
     films: [
@@ -106,6 +109,9 @@ const T = {
       { name: 'What is built before it exists', text: 'Documenting the genesis of a project, a collection or a place, from the building site or the lab to the first object.' },
     ],
     filmsK: 'Andaman Films · filmography',
+    pK: 'Partner · Andaman Films',
+    pRole: 'Co-founder of BrunierObadia Andaman Signal',
+    pBio: ['Philippe de Bourbon runs Andaman Films, founded in 2020, which develops and produces one-off documentaries and series for cinema and television.', '“A brand no longer tells its story: it lets itself be seen, it makes people think and feel.”'],
     filmsTitle: 'Films made for cinema and television.',
     filmsText: 'Since 2020, Andaman Films has developed and produced documentaries and series for CANAL+, ARTE, CNN Films, NDR and Planète+. The same craft, now in the service of brands.',
     films: [
@@ -215,6 +221,18 @@ const pad = (i) => String(i + 1).padStart(2, '0');
         </li>
       ))}
     </ol>
+  </section>
+
+  <!-- 3. Philippe de Bourbon, associé Andaman Films -->
+  <section class="oai-tools oas-person" data-oai-reveal>
+    <div class="oai-tools-head">
+      <div>
+        <p class="oai-kicker">{T.pK}</p>
+        <h2 class="oai-title">Philippe de Bourbon</h2>
+        <p class="oas-person-role">{T.pRole}</p>
+      </div>
+      <div class="oas-person-bio">{T.pBio.map((b) => <p class="oai-text">{b}</p>)}</div>
+    </div>
   </section>
 
 </div>
@@ -493,6 +511,9 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   .oas-films .oai-text { color: rgba(255, 255, 255, 0.8); }
   .oas-films-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 112px); align-items: end; }
   .oas-films-head .oai-text { margin-top: 0 !important; }
+  .oas-person-role { margin-top: 14px !important; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .oas-person-bio .oai-text { margin-top: 0 !important; }
+  .oas-person-bio .oai-text + .oai-text { margin-top: 18px !important; font-style: italic; }
   .oas-films-orb { position: absolute; z-index: -1; right: clamp(-120px, -6vw, -40px); top: clamp(40px, 6vw, 90px); width: clamp(240px, 28vw, 420px); mix-blend-mode: screen; opacity: 0.85; pointer-events: none; animation: oai-spin 70s linear infinite; }
   .oas-reel { list-style: none; margin: clamp(56px, 6vw, 96px) 0 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.9); }
   .oas-reel > li { display: grid; grid-template-columns: clamp(64px, 7vw, 110px) minmax(0, 7fr) minmax(0, 4fr); gap: clamp(16px, 3vw, 48px); align-items: baseline; padding: clamp(18px, 1.8vw, 26px) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
